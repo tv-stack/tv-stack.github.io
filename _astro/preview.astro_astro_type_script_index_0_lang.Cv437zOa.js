@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/stage.Zh79mLyc.js","_astro/solid.BoXjhXGv.js","_astro/Theme.BuPyPq6x.js","_astro/preload-helper.C_TS3VOc.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.C_TS3VOc.js";var t=document.createElement(`canvas`).getContext(`webgl`);t===null?Object.assign(globalThis,{__renderCanvas__:!0}):t.getExtension(`WEBGL_lose_context`)?.loseContext(),await e(()=>import(`./stage.Zh79mLyc.js`),__vite__mapDeps([0,1,2,3]));
