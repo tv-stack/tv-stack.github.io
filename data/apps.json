@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "ott",
+    "stack": "tvui",
+    "name": { "en": "OTT demo", "vi": "Ứng dụng OTT mẫu" },
+    "description": {
+      "en": "A streaming app made from @tvui-kit/block screen blocks: profiles, home rails, a title's page with episodes, a player, search and settings.",
+      "vi": "Một ứng dụng xem phim ghép từ các block màn hình của @tvui-kit/block: hồ sơ, các hàng phim ở trang chủ, trang phim với các tập, trình phát, tìm kiếm và cài đặt."
+    },
+    "image": "/tvui/apps/ott/home.jpg",
+    "tags": ["TV · 1920×1080", "Remote + mouse", "@tvui-kit/block"],
+    "about": { "en": "/tvui/apps/ott", "vi": "/tvui/vi/apps/ott" },
+    "preview": "/tvui/apps/ott/preview/",
+    "source": "https://github.com/tv-stack/tvui/tree/main/apps/ott"
+  }
+]

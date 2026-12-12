@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tvui",
+    "name": "tvui",
+    "url": { "en": "/tvui/", "vi": "/tvui/vi/" },
+    "logo": "/tvui/favicon.svg",
+    "description": {
+      "en": "A UI kit for TV apps: components driven by the remote control (arrows, OK, Back), drawn on a 1920×1080 stage, with an optional pointer and touch. Written for Solid 2.",
+      "vi": "Bộ giao diện cho ứng dụng TV: các component điều khiển bằng remote (phím mũi tên, OK, Back), vẽ trên khung 1920×1080, có thể dùng thêm chuột và cảm ứng. Viết cho Solid 2."
+    },
+    "tags": ["Solid 2", "TV · 1920×1080", "Remote + pointer", "@tvui-kit"],
+    "source": "https://github.com/tv-stack/tvui"
+  }
+]
