@@ -12,7 +12,7 @@ The core and `@js-stack/api/auth` use only `fetch`, `AbortController`, `Response
 
 The built files run on Chromium 68 (webOS and Tizen TVs): the build lowers newer syntax, and the code calls no built-in newer than Chromium 68 (`pnpm legacy` checks both). `fetch` with `AbortController` is in Chromium 66 and later.
 
-`@tanstack/solid-query` and its `@tanstack/query-core` ship newer syntax (`?.`, `??`): an app for old engines builds them with its own target (the [`@js-stack/micro/vite`](/micro/build-preset) preset does).
+`@tanstack/solid-query` and its `@tanstack/query-core` ship newer syntax (`?.`, `??`): an app for old engines builds them with its own target (the [TV preset](/micro/old-engines) of `@js-stack/micro/vite`, `preset: "tv"`, does).
 
 ## Other frameworks {#frameworks}
 

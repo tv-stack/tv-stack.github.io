@@ -1,10 +1,10 @@
 ---
 title: Preset build
-description: "@js-stack/micro/vite: @module-federation/vite với singleton, manifest và output Chromium 68 được đặt sẵn."
+description: "@js-stack/micro/vite: @module-federation/vite với singleton của framework và manifest được đặt sẵn, cùng một preset tuỳ chọn cho TV."
 order: 4
 ---
 
-`@js-stack/micro/vite` là `@module-federation/vite` với các mặc định của tv-stack. Dùng nó cho host và cho từng mini app.
+`@js-stack/micro/vite` là `@module-federation/vite` với các mặc định của js-stack. Dùng nó cho host và cho từng mini app, với bất kỳ framework nào.
 
 ```js
 // vite.config.js of the host
@@ -29,26 +29,50 @@ export default defineConfig({
 });
 ```
 
-## `microFederation(options)` đặt những gì
+Với ứng dụng chạy trên TV hoặc engine cũ khác, thêm `preset: "tv"` vào cả hai: xem [Chạy trên TV và engine cũ](/micro/old-engines).
+
+## `microFederation(options)` đặt những gì {#sets}
 
 Nó nhận mọi tuỳ chọn của `@module-federation/vite` và đặt:
 
-- `shared`: mỗi dependency trong package.json của ứng dụng khớp với danh sách singleton, thành một singleton với `requiredVersion` lấy từ package.json (với range `workspace:`, là `^` cộng phiên bản đã cài). Các mục bạn tự đặt trong `shared` thắng các mục này. Danh sách là `DEFAULT_SINGLETONS`: `solid-js`, `@solidjs/web`, `@solidjs/universal`, `@solidtv/solid`, `@solidtv/renderer`, `@tvui-kit/*`. Đổi nó bằng `singletons`.
+- `shared`: mỗi dependency (hoặc peer dependency) trong package.json của ứng dụng khớp với danh sách singleton, thành một singleton với `requiredVersion` lấy từ package.json (với range `workspace:`, là `^` cộng phiên bản đã cài). Framework mà ứng dụng không phụ thuộc thì không được chia sẻ. Các mục bạn tự đặt trong `shared` thắng các mục này.
+- Danh sách là `DEFAULT_SINGLETONS`, chỉ gồm runtime của framework: `solid-js`, `@solidjs/*`, `react`, `react-dom`, `vue`. Đổi nó bằng `singletons`.
 - `manifest: true` (xuất `mf-manifest.json`), `dts: false`, `filename: "remoteEntry.js"`.
-- `build.target`: `"chrome68"` (`TV_TARGET`) trừ khi config Vite đã đặt. Đổi bằng `buildTarget`, hoặc `false` để dùng mặc định của Vite.
-- Các script mà plugin federation xuất ra dưới dạng file thường (bootstrap của host) được hạ xuống cùng target; Vite không tự hạ những file đó.
-- `LEGACY_POLYFILLS` là script đầu tiên của `index.html` (xem [Engine TV cũ](/micro/old-engines)). `polyfills: false` bỏ chúng đi.
+- Các script mà plugin federation xuất ra dưới dạng file thường (bootstrap của host) được hạ xuống `build.target` của Vite; Vite không tự hạ những file đó.
 
-## Tuỳ chọn thêm
+Nó để `build.target` cho Vite (mặc định của Vite, hoặc giá trị config của bạn đặt) và không thêm polyfill nào, trừ khi bạn yêu cầu.
 
-| Tuỳ chọn | Tác dụng |
-| --- | --- |
-| `singletons` | Tên package (hoặc mẫu `@scope/*`) chia sẻ dạng singleton. Mặc định `DEFAULT_SINGLETONS`. |
-| `root` | Thư mục chứa package.json cần đọc. Mặc định thư mục hiện tại. |
-| `buildTarget` | `build.target` khi config Vite không đặt. Mặc định `"chrome68"`; `false` để dùng mặc định của Vite. |
-| `polyfills` | Đặt `LEGACY_POLYFILLS` đầu tiên trong `index.html`. Mặc định `true`. |
+## Tuỳ chọn {#options}
 
-`sharedSingletons({ root, singletons })` chỉ trả về config `shared`, cho config tự gọi `federation()`.
+| Tuỳ chọn | Tác dụng | Mặc định |
+| --- | --- | --- |
+| `preset` | `"tv"`: các mặc định cho TV và engine cũ (xem [Chạy trên TV và engine cũ](/micro/old-engines)). Các tuỳ chọn bên dưới thắng nó. | không có |
+| `singletons` | Tên package (hoặc mẫu `@scope/*`) chia sẻ dạng singleton. Thay cả danh sách. | `DEFAULT_SINGLETONS`; với `"tv"`, thêm `TV_SINGLETONS` |
+| `buildTarget` | `build.target` khi config Vite không đặt. `false` để dùng mặc định của Vite. | `false`; với `"tv"`, `"chrome68"` (`TV_TARGET`) |
+| `polyfills` | Đặt `LEGACY_POLYFILLS` đầu tiên trong `index.html`. | `false`; với `"tv"`, `true` |
+| `root` | Thư mục chứa package.json cần đọc. | thư mục hiện tại |
+
+`sharedSingletons({ root, singletons, preset })` chỉ trả về config `shared`, cho config tự gọi `federation()`.
+
+## Framework khác {#frameworks}
+
+Mini app React hay Vue được build theo cùng cách: `react`, `react-dom` và `vue` được chia sẻ khi ứng dụng phụ thuộc vào chúng, và `mount` trong entry của nó render vào target mà host đưa.
+
+```tsx
+// src/entry.tsx of a React mini app
+import { createRoot } from "react-dom/client";
+import { defineMiniApp } from "@js-stack/micro/remote";
+import { News } from "./News";
+
+export default defineMiniApp<{ city?: string }>({
+  meta: { name: "news", version: "1.4.0" },
+  mount(target, { props }) {
+    const root = createRoot(target as HTMLElement);
+    root.render(<News city={props.city} />);
+    return () => root.unmount();
+  },
+});
+```
 
 ## JSX của Solid
 

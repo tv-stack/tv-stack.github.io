@@ -58,7 +58,7 @@ A mini app that is updated with [`@tv-stack/hot-update`](/hot-update/mini-app-bu
 
 - Build it with the preset and upload `dist/` to any static host. Give the host the URL of `mf-manifest.json`.
 - Set Vite's `base` to the absolute URL the files are served from (`https://cdn.example.com/news/1.4.0/`), so its chunks load from there and not from the host's origin.
-- Serve it with CORS (`Access-Control-Allow-Origin`) when the host runs on another origin. A TV app's packaged host is usually on `file://` or a custom scheme (it sends `Origin: null`), so allow that origin too.
+- Serve it with CORS (`Access-Control-Allow-Origin`) when the host runs on another origin. A packaged host (a TV or desktop app) is often on `file://` or a custom scheme (it sends `Origin: null`), so allow that origin too.
 - One folder per version (`/news/1.4.0/`) lets the host switch versions with `update` and keeps old versions available to hosts that still use them.
 
 ## Shared dependencies

@@ -4,7 +4,7 @@ description: Create the host, register mini apps, load and mount them, and rende
 order: 2
 ---
 
-The host is the TV app's shell. It is built with no remotes: it registers mini apps at runtime, by name and manifest URL.
+The host is the app's shell (on a TV, the app installed from the store). It is built with no remotes: it registers mini apps at runtime, by name and manifest URL.
 
 ```ts
 import { createMicroHost } from "@js-stack/micro";

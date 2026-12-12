@@ -12,7 +12,7 @@ Phần lõi và `@js-stack/api/auth` chỉ dùng `fetch`, `AbortController`, `Re
 
 Các file đã build chạy được trên Chromium 68 (TV webOS và Tizen): bản build hạ cú pháp mới xuống, và code không gọi built-in nào mới hơn Chromium 68 (`pnpm legacy` kiểm tra cả hai). `fetch` với `AbortController` có từ Chromium 66.
 
-`@tanstack/solid-query` và `@tanstack/query-core` của nó dùng cú pháp mới (`?.`, `??`): ứng dụng cho engine cũ build chúng với target của riêng mình (preset [`@js-stack/micro/vite`](/micro/build-preset) làm việc này).
+`@tanstack/solid-query` và `@tanstack/query-core` của nó dùng cú pháp mới (`?.`, `??`): ứng dụng cho engine cũ build chúng với target của riêng mình ([preset TV](/micro/old-engines) của `@js-stack/micro/vite`, `preset: "tv"`, làm việc này).
 
 ## Framework khác {#frameworks}
 

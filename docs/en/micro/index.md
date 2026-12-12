@@ -1,12 +1,12 @@
 ---
 title: "@js-stack/micro"
-description: A small layer on Module Federation for TV apps: a host loads mini apps that are built and deployed on their own, at runtime, from their manifest URL.
+description: Micro-frontends on Module Federation for any JavaScript app: a host loads mini apps that are built and deployed on their own, at runtime, from their manifest URL.
 order: 1
 nav: "@js-stack/micro"
 source: https://github.com/tv-stack/stack
 ---
 
-A **host** (the TV app's shell) loads **mini apps** (federation remotes) that are built and deployed on their own, at runtime, from the URL of their `mf-manifest.json`. Host and mini apps share one copy of the singletons (`solid-js`, `@solidjs/web`, `@tvui-kit/*`, ...).
+Micro-frontends on Module Federation for any JavaScript app. A **host** (the app's shell) loads **mini apps** (federation remotes) that are built and deployed on their own, at runtime, from the URL of their `mf-manifest.json`. Host and mini apps share one copy of the framework runtime (`solid-js`, `react`, `vue`, ...). The host API is framework-free; a helper renders a mini app inside a Solid tree. TV apps turn on a preset for old engines: see [Running on TVs and old engines](/micro/old-engines).
 
 ## What it adds to the federation runtime
 
@@ -15,11 +15,11 @@ A **host** (the TV app's shell) loads **mini apps** (federation remotes) that ar
 - **Errors and fallbacks**: typed errors (`MicroError` with a `code`), a fallback entry per mini app or for the whole host, an `onError` hook. See [Errors](/micro/errors).
 - **Plugins**: one object carries the host's own hooks around a mini app load and any hook of the federation runtime (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), so another package can rewrite URLs, serve from a local cache, verify signatures or roll back. [`@tv-stack/hot-update`](/hot-update/) is such a plugin. See [Plugin hooks](/micro/plugin-hooks).
 - **Mini app convention**: `defineMiniApp` and an exposed `./entry` (`@js-stack/micro/remote`). See [Mini app](/micro/mini-app).
-- **Build preset**: `@module-federation/vite` with the singletons filled in from package.json, a manifest, and output for Chromium 68 (`@js-stack/micro/vite`). See [Build preset](/micro/build-preset).
+- **Build preset**: `@module-federation/vite` with the singletons filled in from package.json and a manifest (`@js-stack/micro/vite`). `preset: "tv"` adds output for Chromium 68 and polyfills. See [Build preset](/micro/build-preset).
 
 ## When to use it
 
-Use it when a TV app is made of parts that different teams build, test and deploy on their own schedule, while the app installed from the store stays the same: the host is built with no remotes and registers them at runtime, so a mini app is deployed (and updated) without rebuilding the host.
+Use it when an app (a web app, a TV app, a packaged desktop app) is made of parts that different teams build, test and deploy on their own schedule, while the shell stays the same: the host is built with no remotes and registers them at runtime, so a mini app is deployed (and updated) without rebuilding the host.
 
 You may not need it for a single app built and released as one bundle: then the federation runtime (about 21 KB min+gzip) and the extra requests buy nothing.
 
@@ -62,6 +62,7 @@ Each optional part is its own subpath, so an app pays only for what it imports:
 | `@js-stack/micro/solid` | the host, to render a mini app in Solid | about 80 B more |
 | `@js-stack/micro/remote` | a mini app's entry | about 130 B (nothing of the host side) |
 | `@js-stack/micro/vite` | `vite.config.js` (Node only) | not shipped to the browser |
+| `@js-stack/micro/polyfills` | the legacy polyfills' source, a string | about 380 B more (the TV preset inlines it in `index.html`) |
 
 The federation runtime (`@module-federation/runtime`, about 21 KB min+gzip) is in every host already: the build plugin puts it there. `pnpm size` in the repository measures the numbers above.
 
@@ -82,6 +83,6 @@ pnpm dev
 
 ## Requirements {#requirements}
 
-- The packages are ESM only and ship syntax and built-ins Chromium 68 runs.
+- The packages are ESM only and ship syntax and built-ins Chromium 68 runs, so they work in current browsers and on TVs alike. An app's own output follows its Vite config, or Chromium 68 with `preset: "tv"`.
 - Node 22.12 or later and pnpm 10 to develop the repository; any bundler that understands package `exports` to use the packages (the build preset is for Vite).
 - The packages are not published to npm yet.

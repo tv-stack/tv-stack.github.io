@@ -1,10 +1,10 @@
 ---
 title: Build preset
-description: "@js-stack/micro/vite: @module-federation/vite with the singletons, a manifest and Chromium 68 output set for you."
+description: "@js-stack/micro/vite: @module-federation/vite with the framework singletons and a manifest set for you, and an opt-in preset for TVs."
 order: 4
 ---
 
-`@js-stack/micro/vite` is `@module-federation/vite` with the tv-stack defaults. Use it for the host and for each mini app.
+`@js-stack/micro/vite` is `@module-federation/vite` with the js-stack defaults. Use it for the host and for each mini app, whatever the framework.
 
 ```js
 // vite.config.js of the host
@@ -29,26 +29,50 @@ export default defineConfig({
 });
 ```
 
-## What `microFederation(options)` sets
+For an app that runs on TVs or other old engines, add `preset: "tv"` to both: see [Running on TVs and old engines](/micro/old-engines).
+
+## What `microFederation(options)` sets {#sets}
 
 It takes every option of `@module-federation/vite` and sets:
 
-- `shared`: each dependency of the app's package.json that matches the singleton list, as a singleton with `requiredVersion` from package.json (for a `workspace:` range, `^` and the installed version). Entries you put in `shared` win over these. The list is `DEFAULT_SINGLETONS`: `solid-js`, `@solidjs/web`, `@solidjs/universal`, `@solidtv/solid`, `@solidtv/renderer`, `@tvui-kit/*`. Change it with `singletons`.
+- `shared`: each dependency (or peer dependency) of the app's package.json that matches the singleton list, as a singleton with `requiredVersion` from package.json (for a `workspace:` range, `^` and the installed version). A framework the app does not depend on is not shared. Entries you put in `shared` win over these.
+- The list is `DEFAULT_SINGLETONS`, framework runtimes only: `solid-js`, `@solidjs/*`, `react`, `react-dom`, `vue`. Change it with `singletons`.
 - `manifest: true` (emit `mf-manifest.json`), `dts: false`, `filename: "remoteEntry.js"`.
-- `build.target`: `"chrome68"` (`TV_TARGET`) unless the Vite config sets one. Change it with `buildTarget`, or `false` for Vite's default.
-- The scripts the federation plugin emits as plain files (the host's bootstrap) are lowered to the same target; Vite does not lower those by itself.
-- `LEGACY_POLYFILLS` as the first script of `index.html` (see [Old TV engines](/micro/old-engines)). `polyfills: false` leaves them out.
+- The scripts the federation plugin emits as plain files (the host's bootstrap) are lowered to Vite's `build.target`; Vite does not lower those by itself.
 
-## Extra options
+It leaves `build.target` to Vite (its default, or what your config sets) and adds no polyfills, unless you ask for them.
 
-| Option | What it does |
-| --- | --- |
-| `singletons` | The package names (or `@scope/*` patterns) shared as singletons. Default `DEFAULT_SINGLETONS`. |
-| `root` | The folder of the package.json to read. Default the current directory. |
-| `buildTarget` | `build.target` when the Vite config sets none. Default `"chrome68"`; `false` for Vite's default. |
-| `polyfills` | Put `LEGACY_POLYFILLS` first in `index.html`. Default `true`. |
+## Options {#options}
 
-`sharedSingletons({ root, singletons })` returns the `shared` config alone, for a config that calls `federation()` itself.
+| Option | What it does | Default |
+| --- | --- | --- |
+| `preset` | `"tv"`: the defaults for TVs and old engines (see [Running on TVs and old engines](/micro/old-engines)). The options below win over it. | none |
+| `singletons` | The package names (or `@scope/*` patterns) shared as singletons. Replaces the whole list. | `DEFAULT_SINGLETONS`; with `"tv"`, plus `TV_SINGLETONS` |
+| `buildTarget` | `build.target` when the Vite config sets none. `false` leaves Vite's default. | `false`; with `"tv"`, `"chrome68"` (`TV_TARGET`) |
+| `polyfills` | Put `LEGACY_POLYFILLS` first in `index.html`. | `false`; with `"tv"`, `true` |
+| `root` | The folder of the package.json to read. | the current directory |
+
+`sharedSingletons({ root, singletons, preset })` returns the `shared` config alone, for a config that calls `federation()` itself.
+
+## Other frameworks {#frameworks}
+
+A React or Vue mini app is built the same way: `react`, `react-dom` and `vue` are shared when the app depends on them, and its entry's `mount` renders into the target the host gives.
+
+```tsx
+// src/entry.tsx of a React mini app
+import { createRoot } from "react-dom/client";
+import { defineMiniApp } from "@js-stack/micro/remote";
+import { News } from "./News";
+
+export default defineMiniApp<{ city?: string }>({
+  meta: { name: "news", version: "1.4.0" },
+  mount(target, { props }) {
+    const root = createRoot(target as HTMLElement);
+    root.render(<News city={props.city} />);
+    return () => root.unmount();
+  },
+});
+```
 
 ## Solid JSX
 
