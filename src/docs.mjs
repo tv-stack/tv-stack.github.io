@@ -1,7 +1,7 @@
 // The docs pages: docs/<lang>/<path>.md becomes the page /<lang>/<path> (English without the
 // prefix), docs/<lang>/<path>/index.md the page /<lang>/<path>/. Today they hold the docs of the
-// tv-stack/stack repository's packages: docs/en/micro (/micro/) and docs/en/hot-update
-// (/hot-update/).
+// tv-stack/stack repository's packages: docs/en/micro (/micro/), docs/en/hot-update
+// (/hot-update/) and docs/en/api (/api/).
 //
 // Each top folder is one group of one shared sidebar: groups ordered by their index.md's `order`,
 // in a group its index.md first, the rest by `order`. Frontmatter:

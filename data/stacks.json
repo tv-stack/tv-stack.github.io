@@ -36,5 +36,18 @@
     },
     "tags": ["Signed updates", "Rollback", "Tizen · webOS · Android TV", "@tv-stack/hot-update"],
     "source": "https://github.com/tv-stack/stack/tree/main/packages/hot-update"
+  },
+  {
+    "id": "api",
+    "name": "api",
+    "url": { "en": "/api/", "vi": "/vi/api/" },
+    "docs": true,
+    "logo": "/logos/api.svg",
+    "description": {
+      "en": "@js-stack/api is a small HTTP client on fetch for any JavaScript project: timeouts, cancellation, one error type, auth with one shared token refresh, and Solid hooks on solid-query.",
+      "vi": "@js-stack/api là một HTTP client nhỏ trên fetch cho mọi dự án JavaScript: timeout, huỷ request, một kiểu lỗi, auth với một lần refresh token dùng chung, và hook Solid trên solid-query."
+    },
+    "tags": ["fetch", "Any JS runtime", "Auth refresh", "@js-stack/api"],
+    "source": "https://github.com/tv-stack/stack/tree/main/packages/api"
   }
 ]
