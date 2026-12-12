@@ -3,7 +3,7 @@
 // every missing path as the site's 404.html (with a 404 status). Pass a stack's built site to serve
 // it under its own path too, as the org's Pages do (each project site has its own 404.html).
 //
-//   node src/serve.mjs [--port 4400] [/tvui=../tvui/website/dist ...]
+//   node src/serve.mjs [--port 4400] [/tv-ui=../tv-ui/website/dist ...]
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";

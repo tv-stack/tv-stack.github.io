@@ -1,8 +1,9 @@
 {
   "paths": {
-    "/apps/ott": "/tvui/apps/ott",
-    "/vi/apps/ott": "/tvui/vi/apps/ott",
-    "/apps/ott/preview/": "/tvui/apps/ott/preview/"
+    "/apps/ott": "/tv-ui/apps/ott",
+    "/vi/apps/ott": "/tv-ui/vi/apps/ott",
+    "/apps/ott/preview/": "/tv-ui/apps/ott/preview/",
+    "/tvui/": "/tv-ui/"
   },
-  "fallback": "/tvui"
+  "fallback": "/tv-ui"
 }

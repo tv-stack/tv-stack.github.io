@@ -24,7 +24,7 @@ plugins: [
 
 - `build.target: "chrome68"` (`TV_TARGET`), unless the Vite config sets one, and the federation plugin's own scripts lowered to it.
 - `LEGACY_POLYFILLS` as the first script of `index.html`. It defines what Solid 2 and the federation runtime call and Chromium 68 lacks, each only when missing (table below). A mini app runs on the host's page and needs nothing more; its own `index.html` gets them too, for running it alone.
-- The TV singletons on top of the framework ones: `TV_SINGLETONS`, which are `@solidtv/solid`, `@solidtv/renderer` and `@tvui-kit/*`.
+- The TV singletons on top of the framework ones: `TV_SINGLETONS`, which are `@solidtv/solid`, `@solidtv/renderer` and `@tv-ui/*`.
 
 | Built-in | In Chromium since |
 | --- | --- |

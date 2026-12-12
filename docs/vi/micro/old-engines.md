@@ -24,7 +24,7 @@ plugins: [
 
 - `build.target: "chrome68"` (`TV_TARGET`), trừ khi config Vite đã đặt, và hạ các script riêng của plugin federation xuống target đó.
 - `LEGACY_POLYFILLS` là script đầu tiên của `index.html`. Nó định nghĩa những gì Solid 2 và runtime federation gọi mà Chromium 68 thiếu, mỗi thứ chỉ khi chưa có (bảng bên dưới). Mini app chạy trên trang của host và không cần thêm gì; `index.html` riêng của nó cũng có polyfill, để chạy nó một mình.
-- Các singleton của TV, thêm vào các singleton của framework: `TV_SINGLETONS`, gồm `@solidtv/solid`, `@solidtv/renderer` và `@tvui-kit/*`.
+- Các singleton của TV, thêm vào các singleton của framework: `TV_SINGLETONS`, gồm `@solidtv/solid`, `@solidtv/renderer` và `@tv-ui/*`.
 
 | Built-in | Có trong Chromium từ |
 | --- | --- |

@@ -63,4 +63,4 @@ Mini app được cập nhật bằng [`@tv-stack/hot-update`](/hot-update/mini-
 
 ## Dependency dùng chung
 
-Mini app chạy trên bản của host cho mọi singleton dùng chung (`solid-js`, `@solidjs/web`, renderer, `@tvui-kit/*`). Hãy build nó với các phiên bản mà host có: mini app có `requiredVersion` mà phiên bản của host không đáp ứng sẽ bị từ chối (xem [Quy tắc tương thích](/micro/compat)). Dependency mà host không chia sẻ được bundle cùng mini app.
+Mini app chạy trên bản của host cho mọi singleton dùng chung (`solid-js`, `@solidjs/web`, renderer, `@tv-ui/*`). Hãy build nó với các phiên bản mà host có: mini app có `requiredVersion` mà phiên bản của host không đáp ứng sẽ bị từ chối (xem [Quy tắc tương thích](/micro/compat)). Dependency mà host không chia sẻ được bundle cùng mini app.

@@ -63,4 +63,4 @@ A mini app that is updated with [`@tv-stack/hot-update`](/hot-update/mini-app-bu
 
 ## Shared dependencies
 
-The mini app runs on the host's copy of every shared singleton (`solid-js`, `@solidjs/web`, the renderer, `@tvui-kit/*`). Build it against versions the host has: a mini app whose `requiredVersion` the host's version does not meet is refused (see [Compat rules](/micro/compat)). A dependency the host does not share is bundled with the mini app.
+The mini app runs on the host's copy of every shared singleton (`solid-js`, `@solidjs/web`, the renderer, `@tv-ui/*`). Build it against versions the host has: a mini app whose `requiredVersion` the host's version does not meet is refused (see [Compat rules](/micro/compat)). A dependency the host does not share is bundled with the mini app.
