@@ -70,7 +70,7 @@ const pick = (v, l) => (v && typeof v === "object" ? v[l] ?? v[DEFAULT] : v);
 const stackOf = (id) => stacks.find((s) => s.id === id);
 
 // The light / dark choice: "theme" in localStorage holds "light", "dark" or "system", the same key
-// and values the tvui site uses, so one choice carries across the whole origin.
+// and values the tv-ui site uses, so one choice carries across the whole origin.
 const themeBoot = `(function(d){try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")d.setAttribute("data-theme",v)}catch(e){}})(document.documentElement)`;
 const themeToggle = `(function(d){var b=document.getElementById("theme");if(!b)return;b.hidden=false;b.addEventListener("click",function(){var c=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}})})(document.documentElement)`;
 
@@ -206,8 +206,8 @@ function stub(to) {
 // The 404 page. Before anything is drawn, its script sends an old URL on:
 // 1. a path under a key of data/redirects.json "paths" (longest first): "/a/" maps /a/<rest> to
 //    <to><rest>; "/a" maps /a and /a/ only;
-// 2. any other path to <fallback><path>: the tvui docs were served at the root before they moved to
-//    /tvui, so their old links land there; the stack's own 404 page answers what it does not have.
+// 2. any other path to <fallback><path>: the tv-ui docs were served at the root before they moved to
+//    /tv-ui, so their old links land there; the stack's own 404 page answers what it does not have.
 //    It does not do this for a reader who came from <fallback>/... (that site sent them here), so
 //    the two sites can never bounce a URL between them.
 function notFound() {
@@ -275,7 +275,7 @@ if (check && stale.length) {
 }
 
 // Internal links: every href and src on this origin must name a file this build writes, except
-// under the path of a stack whose site is built elsewhere (tvui: its own repository checks it). A
+// under the path of a stack whose site is built elsewhere (tv-ui: its own repository checks it). A
 // #fragment must name an id on the page it points at.
 const own = new Set([...files.keys()]);
 const builtHere = (s) => [...own].some((f) => `/${f}`.startsWith(s));

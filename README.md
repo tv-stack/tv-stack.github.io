@@ -7,8 +7,8 @@ the site root: `@js-stack/micro` at `/micro/`, `@tv-stack/hot-update` at `/hot-u
 English, and Vietnamese under `/vi/`; light and dark.
 
 GitHub Pages serves the `main` branch as it is (Settings > Pages: Deploy from a branch, `main`,
-`/ (root)`). tvui publishes its own site under its own path from its own repository
-(https://tv-stack.github.io/tvui/, deployed by tv-stack/tvui). The docs of
+`/ (root)`). tv-ui publishes its own site under its own path from its own repository
+(https://tv-stack.github.io/tv-ui/, deployed by tv-stack/tv-ui). The docs of
 [tv-stack/stack](https://github.com/tv-stack/stack) are built here, from `docs/`. Nothing else writes to this
 repository; change it through pull requests.
 
@@ -82,14 +82,16 @@ stack's own site; this repository only links to them.
 
 ### Redirects
 
-The tvui docs and its OTT app were served at the root before they moved to `/tvui`. To keep those
-links working:
+The tv-ui docs and its OTT app were served at the root, then at `/tvui` (the repository was
+tv-stack/tvui), before they moved to `/tv-ui`. To keep those links working:
 
 - `data/redirects.json` `paths`: `"/a": "/b"` sends `/a` and `/a/` to `/b`; a key that ends in `/`
-  sends everything under it (`"/apps/ott/preview/": "/tvui/apps/ott/preview/"` keeps the app's deep
+  sends everything under it (`"/apps/ott/preview/": "/tv-ui/apps/ott/preview/"` keeps the app's deep
   links). The build writes a small page for each key, and `404.html` handles the paths under them.
-- `fallback` (`/tvui`): `404.html` sends any other missing path to `/tvui<path>`, where tvui's own
-  404 page answers what it does not have. It never does this for a reader who came from `/tvui/...`,
+- `"/tvui/": "/tv-ui/"` sends every page of the site's former path, and its deep links, to the same page
+  under `/tv-ui`.
+- `fallback` (`/tv-ui`): `404.html` sends any other missing path to `/tv-ui<path>`, where tv-ui's own
+  404 page answers what it does not have. It never does this for a reader who came from `/tv-ui/...`,
   so the two sites cannot send a URL back and forth.
 
 The query string and the `#fragment` are kept.
@@ -134,9 +136,9 @@ translation (or a translation no English page, or another order), and on a broke
 
 ```bash
 node src/serve.mjs                                   # http://localhost:4400/
-# With tvui's site under /tvui, as on GitHub (build tvui first, in its repository:
-#   SITE_URL=http://localhost:4400 BASE_PATH=/tvui pnpm --filter "website..." build)
-node src/serve.mjs /tvui=../tvui/website/dist
+# With tv-ui's site under /tv-ui, as on GitHub (build tv-ui first, in its repository:
+#   SITE_URL=http://localhost:4400 BASE_PATH=/tv-ui pnpm --filter "website..." build)
+node src/serve.mjs /tv-ui=../tv-ui/website/dist
 ```
 
-`--port <n>` picks another port (rebuild tvui with the same `SITE_URL`).
+`--port <n>` picks another port (rebuild tv-ui with the same `SITE_URL`).
