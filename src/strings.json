@@ -31,8 +31,7 @@
     "docsNext": "Next",
     "docsEdit": "Edit this page",
     "docsCopy": "Copy",
-    "docsCopied": "Copied",
-    "openDocs": "Docs"
+    "docsCopied": "Copied"
   },
   "vi": {
     "languageName": "Tiếng Việt",
@@ -66,7 +65,6 @@
     "docsNext": "Trang sau",
     "docsEdit": "Sửa trang này",
     "docsCopy": "Sao chép",
-    "docsCopied": "Đã chép",
-    "openDocs": "Tài liệu"
+    "docsCopied": "Đã chép"
   }
 }

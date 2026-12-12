@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi" data-copy="Sao chép" data-copied="Đã chép">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Các phần khớp với nhau thế nào · @tv-stack/hot-update · tv-stack</title>
+<meta name="description" content="Gói trên store, CDN và IndexedDB, và những gì xảy ra mỗi lần mở ứng dụng và khi chạy ngầm.">
+<link rel="canonical" href="https://tv-stack.github.io/vi/hot-update/how-it-works"><link rel="alternate" hreflang="en" href="https://tv-stack.github.io/hot-update/how-it-works"><link rel="alternate" hreflang="vi" href="https://tv-stack.github.io/vi/hot-update/how-it-works">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")d.setAttribute("data-theme",v)}catch(e){}})(document.documentElement)</script>
+<style>:root{--bg:oklch(1 0 0);--fg:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--mfg:oklch(0.556 0 0);--border:oklch(0.922 0 0);--canvas:oklch(0.979 0 0);--subtle:oklch(0.45 0 0);--frame:oklch(0.145 0 0 / 0.15);--blue:oklch(0.55 0.23 262);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}}
+:root[data-theme=dark]{--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:1.5rem}
+.top{position:sticky;top:0;z-index:10;height:56px;background:color-mix(in oklch,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;gap:1.5rem;height:100%}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:1.25rem;font-size:14px}
+.nav a{color:var(--subtle);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--fg)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:.75rem;font-size:14px}
+.lang{color:var(--subtle);text-decoration:none}
+.lang:hover{color:var(--fg)}
+.icon{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--border);background:transparent;color:var(--fg);cursor:pointer}
+.icon:hover{background:var(--muted)}
+.icon[hidden]{display:none}
+.kicker{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.hero>.wrap,.band>.wrap{padding-block:5rem}
+.band{border-top:1px solid var(--border)}
+h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:1.25rem 0}
+.lead{color:var(--subtle);font-size:1.08rem;max-width:36rem;margin:0 0 2.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.25rem}
+.card{display:flex;flex-direction:column;gap:.85rem;border:1px solid var(--border);background:var(--bg)}
+.card p{margin:0;color:var(--subtle)}
+.stack{padding:1.5rem}
+.stack-head{display:flex;align-items:center;gap:.85rem}
+.logo{width:40px;height:40px;padding:6px;border:1px solid var(--border)}
+.logo.mono{display:grid;place-items:center;font-weight:600;text-transform:lowercase}
+.card h2,.card h3{margin:0;font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
+.card h2 a,.card h3 a,.group h2 a{text-decoration:none}
+.card h2 a:hover,.card h3 a:hover,.group h2 a:hover{text-decoration:underline}
+.app{gap:0}
+.app img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}
+.app-body{display:flex;flex-direction:column;gap:.85rem;padding:1.25rem}
+.group+.group{margin-top:3rem}
+.group h2{margin:0;font-size:1.6rem;font-weight:500;letter-spacing:-.03em}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{padding:.15rem .5rem;border:1px solid var(--border);color:var(--mfg);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.btn{display:inline-flex;align-items:center;height:2.5rem;padding-inline:1.25rem;border:1px solid var(--fg);font-size:15px;text-decoration:none}
+.btn:hover{background:var(--muted)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.foot{border-top:1px solid var(--border)}
+.foot-in{display:flex;justify-content:space-between;padding-block:2rem;font-size:14px;color:var(--subtle)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr) 200px;gap:2.5rem}
+.side,.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-x:hidden;overflow-y:auto;padding-block:2rem;scrollbar-width:thin;overflow-wrap:anywhere}
+.side ul,.toc ul,.mobile-nav ul,.mobile-toc ul{list-style:none;margin:0;padding:0}
+.side-group+.side-group{margin-top:1.5rem}
+.side-group .kicker{margin-bottom:.5rem}
+.side a,.mobile-nav a{display:block;padding:4px 0;font-size:14px;line-height:20px;color:var(--subtle);text-decoration:none}
+.side a:hover,.mobile-nav a:hover,.toc a:hover,.mobile-toc a:hover{color:var(--fg)}
+.side a[aria-current],.mobile-nav a[aria-current]{color:var(--fg);font-weight:500}
+.toc .kicker{margin-bottom:.625rem}
+.toc ul,.mobile-toc ul{border-left:1px solid var(--border)}
+.toc a,.mobile-toc a{display:block;padding:3px 0 3px 12px;font-size:13px;line-height:20px;color:var(--subtle);text-decoration:none}
+.toc .l3 a,.mobile-toc .l3 a{padding-left:24px}
+.doc{min-width:0;max-width:46rem;padding-block:2.5rem 4rem;color:var(--subtle);font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.doc h1{color:var(--fg);font-size:2rem;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:.5rem 0 .75rem}
+.standfirst{font-size:1.05rem;margin:0 0 1.75rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.doc h2,.doc h3{color:var(--fg);font-weight:500;scroll-margin-top:72px}
+.doc h2{font-size:1.25rem;letter-spacing:-.01em;margin:3rem 0 .75rem}
+.doc h3{font-size:1rem;margin:2rem 0 .5rem}
+.doc .anchor{color:inherit;text-decoration:none}
+.doc .anchor:hover{text-decoration:underline;text-decoration-color:var(--border)}
+.doc strong{color:var(--fg)}
+.doc p a,.doc li a,.doc td a,.doc-foot a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.doc p a:hover,.doc li a:hover,.doc td a:hover,.doc-foot a:hover{text-decoration-color:currentColor}
+.doc code{font-family:"Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;font-size:.85em;padding:.15em .3em;background:var(--muted);color:var(--fg);overflow-wrap:anywhere}
+.doc ul,.doc ol{padding-left:1.25rem}
+.doc li+li{margin-top:.3rem}
+.doc li>ul,.doc li>ol{margin:.3rem 0}
+.doc pre{position:relative;margin:1.25rem 0;padding:14px 16px;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font:13px/1.7 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}
+.doc pre code{padding:0;background:none;font-size:inherit}
+.doc pre .c{color:var(--mfg)}
+.doc pre .s{color:oklch(0.5 0.13 150)}
+.doc pre .k{color:var(--blue)}
+.doc .copy{position:absolute;top:.5rem;right:.5rem;padding:.15rem .5rem;border:1px solid var(--border);background:var(--bg);color:var(--subtle);font:12px/1.5 ui-sans-serif,system-ui,sans-serif;cursor:pointer;opacity:0}
+.doc pre:hover .copy,.doc .copy:focus-visible{opacity:1}
+.table{margin:1.25rem 0}
+.doc table{width:100%;border-collapse:collapse;border:1px solid var(--border);background:var(--bg);font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 16px;border-bottom:1px solid var(--border);overflow-wrap:break-word}
+.doc td code{overflow-wrap:break-word}
+.doc th{font-size:13px;font-weight:400;color:var(--subtle)}
+.doc td{color:var(--fg)}
+.mobile-nav,.mobile-toc{display:none;margin:0 0 1.25rem;border:1px solid var(--border);background:var(--bg)}
+.mobile-nav summary,.mobile-toc summary{padding:.6rem .9rem;cursor:pointer;font-size:14px;color:var(--fg)}
+.mobile-nav nav{padding:0 .9rem .9rem}
+.mobile-toc ul{margin:0 .9rem .9rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem}
+.pager a{display:flex;flex-direction:column;gap:.25rem;padding:1rem;border:1px solid var(--border);color:var(--fg);text-decoration:none;min-width:0}
+.pager a:hover{border-color:var(--frame)}
+.pager .next{text-align:right}
+.doc-foot{margin-top:2rem;font-size:13px;color:var(--mfg)}
+.figure{margin:1.5rem 0;padding:1rem;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5}
+.figure .caption{margin-top:.75rem;color:var(--mfg);font-size:13px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.75rem;align-items:stretch}
+.lane{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lane-title{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.box{padding:.6rem .75rem;border:1px solid var(--border);background:var(--canvas);min-width:0}
+.box b{display:block;font-weight:500;color:var(--fg)}
+.box span{color:var(--subtle);font-size:13px}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25rem;color:var(--mfg);font-size:12px;text-align:center;max-width:9rem}
+.arrow::before{content:"⇄";font-size:1.25rem;color:var(--fg)}
+.arrow.right::before{content:"→"}
+.arrow.left::before{content:"←"}
+.doc .steps,.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:.5rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start;margin:0}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--frame);font:12px/1 "Geist Mono Variable",ui-monospace,monospace;color:var(--fg)}
+.steps li .box{margin:0}
+.steps .group-title{grid-column:1/-1;margin-top:.5rem}
+.steps .group-title::before{display:none}
+@media (max-width:1100px){.docs{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}.mobile-toc{display:block}}
+@media (max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobile-nav{display:block}.doc{padding-top:1.5rem}.lanes{grid-template-columns:minmax(0,1fr)}.arrow{max-width:none;flex-direction:row}.arrow::before{content:"⇅"}.arrow.right::before,.arrow.left::before{content:"↓"}}
+@media (max-width:640px){.doc pre{font-size:12px;padding:12px}.doc table,.doc thead,.doc tbody,.doc tr,.doc th,.doc td{display:block}.doc thead{display:none}.doc tr{border-bottom:1px solid var(--border)}.doc tr:last-child{border-bottom:0}.doc td{border-bottom:0;padding:4px 12px}.doc td:first-child{padding-top:10px}.doc td:last-child{padding-bottom:10px}.doc td::before{content:attr(data-label);display:block;font-size:12px;color:var(--mfg)}.doc td[data-label=""]::before{display:none}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}.foot-in{flex-wrap:wrap;gap:.5rem}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="/vi/"><img src="/favicon.svg" alt="" width="22" height="22">tv-stack</a>
+<nav class="nav" aria-label="Trang"><a href="/vi/">Dự án</a><a href="/vi/apps">Ứng dụng</a></nav>
+<div class="tools">
+<a class="lang" href="/hot-update/how-it-works" hreflang="en" lang="en">English</a>
+<button id="theme" class="icon" type="button" aria-label="Chuyển giữa giao diện sáng và tối" title="Chuyển giữa giao diện sáng và tối" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+</div>
+</div></header>
+<main><div class="wrap docs">
+<aside class="side" aria-label="Các trang"><nav><div class="side-group"><div class="kicker">@tv-stack/micro</div><ul><li><a href="/vi/micro/">Tổng quan</a></li><li><a href="/vi/micro/install">Cài đặt</a></li><li><a href="/vi/micro/host">Host</a></li><li><a href="/vi/micro/mini-app">Mini app</a></li><li><a href="/vi/micro/build-preset">Preset build</a></li><li><a href="/vi/micro/plugin-hooks">Hook của plugin</a></li><li><a href="/vi/micro/compat">Quy tắc tương thích</a></li><li><a href="/vi/micro/errors">Lỗi</a></li><li><a href="/vi/micro/old-engines">Engine TV cũ</a></li><li><a href="/vi/micro/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/vi/hot-update/">Tổng quan</a></li><li><a href="/vi/hot-update/how-it-works" aria-current="page">Các phần khớp với nhau thế nào</a></li><li><a href="/vi/hot-update/shell">Shell</a></li><li><a href="/vi/hot-update/mini-app-build">Build của mini app</a></li><li><a href="/vi/hot-update/releases">Bản phát hành và CLI</a></li><li><a href="/vi/hot-update/keys">Khoá và xoay vòng khoá</a></li><li><a href="/vi/hot-update/channels">Kênh, tỷ lệ triển khai và công tắc ngắt</a></li><li><a href="/vi/hot-update/launch">Chọn phiên bản khi mở ứng dụng</a></li><li><a href="/vi/hot-update/verification">Cách mọi chunk được kiểm tra</a></li><li><a href="/vi/hot-update/signatures">Chữ ký và hash</a></li><li><a href="/vi/hot-update/storage">Lưu trữ</a></li><li><a href="/vi/hot-update/platforms">Nền tảng</a></li><li><a href="/vi/hot-update/store-policies">Chính sách của store</a></li><li><a href="/vi/hot-update/old-engines">Engine TV cũ</a></li><li><a href="/vi/hot-update/statuses">Trạng thái và lỗi</a></li><li><a href="/vi/hot-update/limits">Giới hạn</a></li></ul></div></nav></aside>
+<article class="doc">
+<details class="mobile-nav"><summary>Các trang</summary><nav><div class="side-group"><div class="kicker">@tv-stack/micro</div><ul><li><a href="/vi/micro/">Tổng quan</a></li><li><a href="/vi/micro/install">Cài đặt</a></li><li><a href="/vi/micro/host">Host</a></li><li><a href="/vi/micro/mini-app">Mini app</a></li><li><a href="/vi/micro/build-preset">Preset build</a></li><li><a href="/vi/micro/plugin-hooks">Hook của plugin</a></li><li><a href="/vi/micro/compat">Quy tắc tương thích</a></li><li><a href="/vi/micro/errors">Lỗi</a></li><li><a href="/vi/micro/old-engines">Engine TV cũ</a></li><li><a href="/vi/micro/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/vi/hot-update/">Tổng quan</a></li><li><a href="/vi/hot-update/how-it-works" aria-current="page">Các phần khớp với nhau thế nào</a></li><li><a href="/vi/hot-update/shell">Shell</a></li><li><a href="/vi/hot-update/mini-app-build">Build của mini app</a></li><li><a href="/vi/hot-update/releases">Bản phát hành và CLI</a></li><li><a href="/vi/hot-update/keys">Khoá và xoay vòng khoá</a></li><li><a href="/vi/hot-update/channels">Kênh, tỷ lệ triển khai và công tắc ngắt</a></li><li><a href="/vi/hot-update/launch">Chọn phiên bản khi mở ứng dụng</a></li><li><a href="/vi/hot-update/verification">Cách mọi chunk được kiểm tra</a></li><li><a href="/vi/hot-update/signatures">Chữ ký và hash</a></li><li><a href="/vi/hot-update/storage">Lưu trữ</a></li><li><a href="/vi/hot-update/platforms">Nền tảng</a></li><li><a href="/vi/hot-update/store-policies">Chính sách của store</a></li><li><a href="/vi/hot-update/old-engines">Engine TV cũ</a></li><li><a href="/vi/hot-update/statuses">Trạng thái và lỗi</a></li><li><a href="/vi/hot-update/limits">Giới hạn</a></li></ul></div></nav></details>
+<div class="kicker">@tv-stack/hot-update</div>
+<h1>Các phần khớp với nhau thế nào</h1>
+<p class="standfirst">Gói trên store, CDN và IndexedDB, và những gì xảy ra mỗi lần mở ứng dụng và khi chạy ngầm.</p>
+<details class="mobile-toc"><summary>Trong trang này</summary><ul><li class="l2"><a href="#khi-mo-ung-dung">Khi mở ứng dụng</a></li><li class="l2"><a href="#sau-do-chay-ngam">Sau đó, chạy ngầm</a></li><li class="l2"><a href="#viec-dien-ra-o-dau">Việc diễn ra ở đâu</a></li></ul></details>
+<p>Có ba nơi giữ các phiên bản của một mini app:</p>
+<ul><li><strong>gói trên store</strong>, do store của TV cài: code của shell và <strong>bản có sẵn</strong> của mỗi mini app, kèm manifest đã ký,</li><li><strong>CDN</strong>, bất kỳ host tĩnh nào có bật CORS: manifest đã ký của các kênh và mọi file của mọi phiên bản, theo hash nội dung,</li><li><strong>IndexedDB</strong> trên TV: các phiên bản đã tải về, file của chúng lưu theo SHA-256.</li></ul>
+<div class="figure"><div class="lanes">
+<div class="lane"><div class="lane-title">Gói trên store</div><div class="box"><b>index.html, code của shell</b><span>host + hot-update; các khoá công khai</span></div><div class="box"><b>builtin/news/</b><span><code>builtin.json</code> + <code>files/</code>: bản có sẵn (1.0.0)</span></div><div class="box"><b>Config</b><span>CSP cho phép <code>blob:</code> và CDN</span></div></div>
+<div class="arrow left">fetch</div>
+<div class="lane"><div class="lane-title">CDN tĩnh (bật CORS)</div><div class="box"><b>news/production.json, news/beta.json</b><span>manifest đã ký của các kênh, cache ngắn</span></div><div class="box"><b>news/files/&lt;sha256&gt;.js|.css|.png</b><span>mọi file theo nội dung, cache vĩnh viễn</span></div><div class="box"><b>news/versions/&lt;version&gt;.json</b><span>từng phiên bản đã build, chưa ký</span></div></div>
+</div><div class="caption">Thư mục CDN do <code>hot-update build</code> và <code>publish</code> ghi, trong CI, bằng khoá bí mật.</div></div>
+<h2 id="khi-mo-ung-dung"><a class="anchor" href="#khi-mo-ung-dung">Khi mở ứng dụng</a></h2>
+<ol class="steps">
+<li><div class="box"><b>Chọn phiên bản</b><span>phiên bản đang chờ trở thành phiên bản dùng; phiên bản lỗi bị quay lại; nếu không thì bản có sẵn (xem <a href="/vi/hot-update/launch">Chọn phiên bản khi mở ứng dụng</a>).</span></div></li>
+<li><div class="box"><b>Kiểm tra lại</b><span>nạp các file của phiên bản đã chọn, kiểm tra mọi SHA-256 và chữ ký của manifest.</span></div></li>
+<li><div class="box"><b>Chạy từ các byte đã kiểm tra</b><span>tạo module <code>blob:</code> từ các file; runtime federation import entry (xem <a href="/vi/hot-update/verification">Cách mọi chunk được kiểm tra</a>).</span></div></li>
+</ol>
+<h2 id="sau-do-chay-ngam"><a class="anchor" href="#sau-do-chay-ngam">Sau đó, chạy ngầm</a></h2>
+<ol class="steps">
+<li><div class="box"><b>Kiểm tra kênh</b><span>tải <code>&lt;channel&gt;.json</code>, kiểm tra chữ ký, tỷ lệ triển khai, công tắc ngắt và tương thích.</span></div></li>
+<li><div class="box"><b>Tải về</b><span>tải các file chưa có, kiểm tra từng file, lưu lại; trạng thái thành <code>ready</code> cho lần mở sau.</span></div></li>
+<li><div class="box"><b>Báo sẵn sàng</b><span>mini app đang chạy gọi <code>markReady()</code>: nó trở thành phiên bản tốt gần nhất, và các phiên bản không còn gì trỏ tới bị xoá.</span></div></li>
+</ol>
+<h2 id="viec-dien-ra-o-dau"><a class="anchor" href="#viec-dien-ra-o-dau">Việc diễn ra ở đâu</a></h2>
+<div class="table"><table><thead><tr><th>Bước</th><th>Hàm</th></tr></thead><tbody><tr><td data-label="Bước">Chọn phiên bản khi mở</td><td data-label="Hàm"><code>decideLaunch</code> (thuần, được export)</td></tr><tr><td data-label="Bước">Kiểm tra có cần cập nhật store</td><td data-label="Hàm"><code>needsStoreUpdate</code> (<code>minShell</code> và <code>checkShared</code> của micro)</td></tr><tr><td data-label="Bước">Kiểm tra manifest</td><td data-label="Hàm">chữ ký, cấu trúc, ứng dụng, kênh, <code>seq</code></td></tr><tr><td data-label="Bước">Nạp code</td><td data-label="Hàm">các hook <code>beforeLoadApp</code>, <code>fetch</code> và <code>loadEntry</code> của plugin</td></tr><tr><td data-label="Bước">Lưu trữ</td><td data-label="Hàm"><code>indexedDbStore()</code> (database <code>tv-stack-hot-update</code>)</td></tr><tr><td data-label="Bước">Công cụ phát hành</td><td data-label="Hàm">CLI <code>hot-update</code> và <code>@tv-stack/hot-update/node</code></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Trang trước và trang sau"><a class="prev" href="/vi/hot-update/"><span class="kicker">Trang trước</span><span>@tv-stack/hot-update</span></a><a class="next" href="/vi/hot-update/shell"><span class="kicker">Trang sau</span><span>Shell</span></a></nav>
+<p class="doc-foot"><a href="https://github.com/tv-stack/tv-stack.github.io/blob/main/docs/vi/hot-update/how-it-works.md">Sửa trang này</a> · <a href="https://github.com/tv-stack/stack">Mã nguồn</a></p>
+</article>
+<aside class="toc" aria-label="Trong trang này"><div class="kicker">Trong trang này</div><ul><li class="l2"><a href="#khi-mo-ung-dung">Khi mở ứng dụng</a></li><li class="l2"><a href="#sau-do-chay-ngam">Sau đó, chạy ngầm</a></li><li class="l2"><a href="#viec-dien-ra-o-dau">Việc diễn ra ở đâu</a></li></ul></aside>
+</div></main>
+<footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
+<script>(function(d){var b=document.getElementById("theme");if(!b)return;b.hidden=false;b.addEventListener("click",function(){var c=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}})})(document.documentElement)</script>
+<script>(function(){var t=document.documentElement.getAttribute("data-copy")||"Copy",d=document.documentElement.getAttribute("data-copied")||"Copied";document.querySelectorAll(".doc pre").forEach(function(p){var b=document.createElement("button");b.type="button";b.className="copy";b.textContent=t;b.addEventListener("click",function(){var c=p.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.textContent=d;setTimeout(function(){b.textContent=t},1500)},function(){})});p.appendChild(b)})})()</script></body>
+</html>

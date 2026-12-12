@@ -2,7 +2,7 @@
 
 The tv-stack organisation's homepage, https://tv-stack.github.io/: one card per stack, the
 gallery of every stack's apps at `/apps`, and the docs of the stack repository's packages at
-`/stack/` (`@tv-stack/micro` at `/stack/micro/`, `@tv-stack/hot-update` at `/stack/hot-update/`).
+the site root: `@tv-stack/micro` at `/micro/` and `@tv-stack/hot-update` at `/hot-update/`.
 English, and Vietnamese under `/vi/`; light and dark.
 
 GitHub Pages serves the `main` branch as it is (Settings > Pages: Deploy from a branch, `main`,
@@ -13,20 +13,20 @@ repository; change it through pull requests.
 
 ## Files
 
-| Path                  | What                                                                           |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `data/stacks.json`    | The stacks on the homepage, one entry each                                     |
-| `data/apps.json`      | The apps in the gallery, one entry each, each naming its stack                 |
-| `data/redirects.json` | Old URLs and where they go now                                                 |
-| `src/strings.json`    | The page text, per language                                                    |
-| `docs/<lang>/`        | The docs pages, Markdown, one file per page per language (see Docs below)      |
-| `src/site.css`        | The style, inlined into every page                                             |
-| `src/build.mjs`       | Writes the pages from the above (plain Node 22+, no dependencies)              |
-| `src/docs.mjs`        | The docs pages: sidebar, table of contents, previous and next, the checks      |
-| `src/markdown.mjs`    | The small Markdown renderer the docs use                                       |
-| `src/serve.mjs`       | A local server that answers like Pages                                         |
-| `stack/logo.svg`      | The stack card's logo (a source file, not built)                               |
-| the rest              | Built pages (`index.html`, `apps.html`, `stack/...`, `vi/...`, ...): committed |
+| Path                  | What                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| `data/stacks.json`    | The stacks on the homepage, one entry each                                                       |
+| `data/apps.json`      | The apps in the gallery, one entry each, each naming its stack                                   |
+| `data/redirects.json` | Old URLs and where they go now                                                                   |
+| `src/strings.json`    | The page text, per language                                                                      |
+| `docs/<lang>/`        | The docs pages, Markdown, one file per page per language (see Docs below)                        |
+| `src/site.css`        | The style, inlined into every page                                                               |
+| `src/build.mjs`       | Writes the pages from the above (plain Node 22+, no dependencies)                                |
+| `src/docs.mjs`        | The docs pages: sidebar, table of contents, previous and next, the checks                        |
+| `src/markdown.mjs`    | The small Markdown renderer the docs use                                                         |
+| `src/serve.mjs`       | A local server that answers like Pages                                                           |
+| `logos/`              | Logos of the stacks built here (source files, not built)                                         |
+| the rest              | Built pages (`index.html`, `apps.html`, `micro/...`, `hot-update/...`, `vi/...`, ...): committed |
 
 ## Change the site
 
@@ -53,7 +53,8 @@ Add an entry to `data/stacks.json`:
 }
 ```
 
-`url` is one path, or one per language. `logo` (a square image), `tags` and `source` are optional;
+`url` is one path, or one per language. A stack whose docs are built here (`docs/`) can list them
+instead of the "Open" button: `"docs": [{ "name": "@tv-stack/micro", "url": { "en": "/micro/", "vi": "/vi/micro/" } }]`. `logo` (a square image), `tags` and `source` are optional;
 without a logo the card shows the name's first letters.
 
 ### Add an app
@@ -94,9 +95,10 @@ The query string and the `#fragment` are kept.
 
 ## Docs
 
-`docs/en/stack/` holds the docs of `@tv-stack/micro` and `@tv-stack/hot-update`, and `docs/vi/stack/`
-their Vietnamese translation. `docs/<lang>/<path>.md` becomes the page `/<path>` (English) or
-`/vi/<path>`; an `index.md` is its folder's page (`docs/en/stack/micro/index.md` is `/stack/micro/`).
+`docs/en/micro/` and `docs/en/hot-update/` hold the docs of `@tv-stack/micro` and
+`@tv-stack/hot-update`, and `docs/vi/` their Vietnamese translation. `docs/<lang>/<path>.md` becomes the page `/<path>` (English) or
+`/vi/<path>`; an `index.md` is its folder's page (`docs/en/micro/index.md` is `/micro/`). All docs pages share one sidebar, one group per top
+folder.
 The pages are the long form of the package READMEs in tv-stack/stack: a change to an API, an
 option, a default, an error code or a limit there needs the same change here, in both languages,
 in a pull request to this repository.
@@ -111,10 +113,10 @@ order: 2
 ---
 ```
 
-- `order` places it in the sidebar, within its folder; a folder's `index.md` comes first and its
-  `nav` names the folder's group (`nav: "@tv-stack/micro"`). The top `index.md` may name the
-  repository the docs describe (`source:`), for the "Source" link.
-- Write links as English site paths (`/stack/micro/host#create-micro-host`); on a Vietnamese page
+- `order` places it in the sidebar, within its folder; a folder's `index.md` comes first, its
+  `order` places the folder's group, its `nav` names the group (`nav: "@tv-stack/micro"`) and its
+  `source` names the repository the group documents, for the "Source" link.
+- Write links as English site paths (`/micro/host#create-micro-host`); on a Vietnamese page
   they go to the Vietnamese page. A heading linked from elsewhere gets a fixed id
   (`## Host {#host}`), so the link works in every language.
 - The renderer (`src/markdown.mjs`) knows headings, paragraphs, `**bold**`, `` `code` ``, links,
