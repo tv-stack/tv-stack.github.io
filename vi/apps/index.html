@@ -30,8 +30,6 @@ img{max-width:100%}
 .icon:hover{background:var(--muted)}
 .icon[hidden]{display:none}
 .kicker{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 80%)}
 .hero>.wrap,.band>.wrap{padding-block:5rem}
 .band{border-top:1px solid var(--border)}
 h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:1.25rem 0}
@@ -74,13 +72,13 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 </div></header>
 <main><section class="hero"><div class="wrap">
 <div class="kicker">Xây bằng tv-stack</div>
-<h1>Ứng dụng mẫu</h1>
+<h1>Ứng dụng</h1>
 <p class="lead">Các ứng dụng làm bằng những dự án của tv-stack, để thử ngay trên trình duyệt bằng phím mũi tên hoặc chuột, và để đọc làm ví dụ.</p>
 <section class="group" id="tvui"><h2><a href="/tvui/vi/">tvui</a></h2><div class="grid"><article class="card app">
 <a href="/tvui/vi/apps/ott" tabindex="-1" aria-hidden="true"><img src="/tvui/apps/ott/home.jpg" alt="" width="1280" height="720" loading="lazy"></a>
 <div class="app-body">
 <div class="kicker">tvui</div>
-<h3><a href="/tvui/vi/apps/ott">Ứng dụng OTT mẫu</a></h3>
+<h3><a href="/tvui/vi/apps/ott">OTT</a></h3>
 <p>Một ứng dụng xem phim ghép từ các block màn hình của @tvui-kit/block: hồ sơ, các hàng phim ở trang chủ, trang phim với các tập, trình phát, tìm kiếm và cài đặt.</p>
 <ul class="tags"><li>TV · 1920×1080</li><li>Remote + mouse</li><li>@tvui-kit/block</li></ul>
 <div class="actions"><a class="btn solid" href="/tvui/apps/ott/preview/">Mở bản xem thử</a><a class="btn" href="/tvui/vi/apps/ott">Giới thiệu ứng dụng</a><a class="btn" href="https://github.com/tv-stack/tvui/tree/main/apps/ott">Mã nguồn</a></div>

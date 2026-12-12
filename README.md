@@ -1,7 +1,7 @@
 # tv-stack.github.io
 
 The tv-stack organisation's homepage, https://tv-stack.github.io/: one card per stack, and the
-gallery of every stack's demo apps at `/apps`. English, and Vietnamese under `/vi/`; light and dark.
+gallery of every stack's apps at `/apps`. English, and Vietnamese under `/vi/`; light and dark.
 
 GitHub Pages serves the `main` branch as it is (Settings > Pages: Deploy from a branch, `main`,
 `/ (root)`). Each stack publishes its own site under its own path from its own repository: tvui is
@@ -73,7 +73,7 @@ stack's own site; this repository only links to them.
 
 ### Redirects
 
-The tvui docs and its OTT demo were served at the root before they moved to `/tvui`. To keep those
+The tvui docs and its OTT app were served at the root before they moved to `/tvui`. To keep those
 links working:
 
 - `data/redirects.json` `paths`: `"/a": "/b"` sends `/a` and `/a/` to `/b`; a key that ends in `/`

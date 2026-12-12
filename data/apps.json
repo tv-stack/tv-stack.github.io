@@ -2,7 +2,7 @@
   {
     "slug": "ott",
     "stack": "tvui",
-    "name": { "en": "OTT demo", "vi": "Ứng dụng OTT mẫu" },
+    "name": { "en": "OTT", "vi": "OTT" },
     "description": {
       "en": "A streaming app made from @tvui-kit/block screen blocks: profiles, home rails, a title's page with episodes, a player, search and settings.",
       "vi": "Một ứng dụng xem phim ghép từ các block màn hình của @tvui-kit/block: hồ sơ, các hàng phim ở trang chủ, trang phim với các tập, trình phát, tìm kiếm và cài đặt."
