@@ -59,7 +59,8 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 .foot-in{display:flex;justify-content:space-between;padding-block:2rem;font-size:14px;color:var(--subtle)}
 .foot a{text-decoration:none}
 .foot a:hover{text-decoration:underline}
-@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}</style>
+@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+@media (max-width:359px){.top-in{gap:.75rem}.tools{gap:.5rem}}</style>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -84,10 +85,16 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 <div class="actions"><a class="btn solid" href="/tvui/">Open</a><a class="btn" href="/apps#tvui">Apps (1)</a><a class="btn" href="https://github.com/tv-stack/tvui">Source</a></div>
 </article>
 <article class="card stack">
-<div class="stack-head"><img class="logo" src="/logos/stack.svg" alt="" width="40" height="40"><h2><a href="/micro/">stack</a></h2></div>
-<p>Mini apps and hot updates for TV apps on webOS, Tizen and other TV engines, Chromium 68 and newer. @tv-stack/micro loads separately deployed mini apps on Module Federation; @tv-stack/hot-update ships signed, verified updates of them without a store release, and rolls back a version that does not start.</p>
-<ul class="tags"><li>Module Federation</li><li>Chromium 68+</li><li>Signed updates</li><li>@tv-stack</li></ul>
-<div class="actions"><a class="btn solid" href="/micro/">@tv-stack/micro</a><a class="btn" href="/hot-update/">@tv-stack/hot-update</a><a class="btn" href="https://github.com/tv-stack/stack">Source</a></div>
+<div class="stack-head"><img class="logo" src="/logos/micro.svg" alt="" width="40" height="40"><h2><a href="/micro/">micro</a></h2></div>
+<p>@tv-stack/micro loads mini apps on Module Federation: each one built and deployed on its own, shown inside one host TV app on webOS, Tizen and other TV engines, Chromium 68 and newer.</p>
+<ul class="tags"><li>Module Federation</li><li>Mini apps</li><li>Chromium 68+</li><li>@tv-stack/micro</li></ul>
+<div class="actions"><a class="btn solid" href="/micro/">Docs</a><a class="btn" href="https://github.com/tv-stack/stack/tree/main/packages/micro">Source</a></div>
+</article>
+<article class="card stack">
+<div class="stack-head"><img class="logo" src="/logos/hot-update.svg" alt="" width="40" height="40"><h2><a href="/hot-update/">hot-update</a></h2></div>
+<p>@tv-stack/hot-update ships signed, verified updates of the mini apps to the TV without a store release, and rolls back a version that does not start. On Tizen, webOS and Android TV.</p>
+<ul class="tags"><li>Signed updates</li><li>Rollback</li><li>Tizen · webOS · Android TV</li><li>@tv-stack/hot-update</li></ul>
+<div class="actions"><a class="btn solid" href="/hot-update/">Docs</a><a class="btn" href="https://github.com/tv-stack/stack/tree/main/packages/hot-update">Source</a></div>
 </article></div>
 </div></section></main>
 <footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
