@@ -2,7 +2,8 @@
 
 The tv-stack organisation's homepage, https://tv-stack.github.io/: one card per stack, the
 gallery of every stack's apps at `/apps`, and the docs of the stack repository's packages at
-the site root: `@js-stack/micro` at `/micro/` and `@tv-stack/hot-update` at `/hot-update/`.
+the site root: `@js-stack/micro` at `/micro/`, `@tv-stack/hot-update` at `/hot-update/` and
+`@js-stack/api` at `/api/`.
 English, and Vietnamese under `/vi/`; light and dark.
 
 GitHub Pages serves the `main` branch as it is (Settings > Pages: Deploy from a branch, `main`,
@@ -26,7 +27,7 @@ repository; change it through pull requests.
 | `src/markdown.mjs`    | The small Markdown renderer the docs use                                                         |
 | `src/serve.mjs`       | A local server that answers like Pages                                                           |
 | `logos/`              | Logos of the stacks built here (source files, not built)                                         |
-| the rest              | Built pages (`index.html`, `apps.html`, `micro/...`, `hot-update/...`, `vi/...`, ...): committed |
+| the rest              | Built pages (`index.html`, `apps.html`, `micro/...`, `hot-update/...`, `api/...`, `vi/...`, ...): committed |
 
 ## Change the site
 
@@ -54,7 +55,7 @@ Add an entry to `data/stacks.json`:
 ```
 
 `url` is one path, or one per language. A stack whose `url` is its docs built here (`docs/`) sets
-`"docs": true`: its button reads "Docs" instead of "Open" (`@js-stack/micro` and `@tv-stack/hot-update` each have such a card). `logo` (a square image), `tags` and `source` are optional;
+`"docs": true`: its button reads "Docs" instead of "Open" (`@js-stack/micro`, `@tv-stack/hot-update` and `@js-stack/api` each have such a card). `logo` (a square image), `tags` and `source` are optional;
 without a logo the card shows the name's first letters.
 
 ### Add an app
@@ -95,8 +96,8 @@ The query string and the `#fragment` are kept.
 
 ## Docs
 
-`docs/en/micro/` and `docs/en/hot-update/` hold the docs of `@js-stack/micro` and
-`@tv-stack/hot-update`, and `docs/vi/` their Vietnamese translation. `docs/<lang>/<path>.md` becomes the page `/<path>` (English) or
+`docs/en/micro/`, `docs/en/hot-update/` and `docs/en/api/` hold the docs of `@js-stack/micro`,
+`@tv-stack/hot-update` and `@js-stack/api`, and `docs/vi/` their Vietnamese translation. `docs/<lang>/<path>.md` becomes the page `/<path>` (English) or
 `/vi/<path>`; an `index.md` is its folder's page (`docs/en/micro/index.md` is `/micro/`). All docs pages share one sidebar, one group per top
 folder.
 The pages are the long form of the package READMEs in tv-stack/stack: a change to an API, an
