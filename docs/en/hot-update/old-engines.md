@@ -4,7 +4,7 @@ description: What hot-update needs from Chromium 68, what CI tests, and what onl
 order: 13
 ---
 
-The target is Chromium 68 and newer, like [`@tv-stack/micro`](/micro/old-engines):
+The target is Chromium 68 and newer, like [`@js-stack/micro`](/micro/old-engines):
 
 - The package ships syntax Chromium 68 runs and calls no built-in newer than it (`pnpm legacy`).
 - `blob:` module scripts, `import()` of a `blob:` URL, IndexedDB `getAllKeys`, `TextDecoder` and WebCrypto ECDSA are in Chromium 68. `jsCrypto` needs `BigInt` (Chromium 67).

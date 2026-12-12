@@ -1,12 +1,12 @@
 ---
 title: "@tv-stack/hot-update"
-description: Cập nhật phần web của ứng dụng TV mà không cần phát hành lại trên store, dưới dạng một plugin của host @tv-stack/micro.
+description: Cập nhật phần web của ứng dụng TV mà không cần phát hành lại trên store, dưới dạng một plugin của host @js-stack/micro.
 order: 2
 nav: "@tv-stack/hot-update"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/hot-update` cập nhật **phần web** của một ứng dụng TV (JavaScript, CSS và tài nguyên của nó) mà không cần phát hành lại trên store. Nó là một plugin của host [`@tv-stack/micro`](/micro/): mỗi mini app (một remote của Module Federation) có thể nhận phiên bản mới từ một CDN tĩnh, trong khi shell mà store đã cài giữ nguyên.
+`@tv-stack/hot-update` cập nhật **phần web** của một ứng dụng TV (JavaScript, CSS và tài nguyên của nó) mà không cần phát hành lại trên store. Nó là một plugin của host [`@js-stack/micro`](/micro/): mỗi mini app (một remote của Module Federation) có thể nhận phiên bản mới từ một CDN tĩnh, trong khi shell mà store đã cài giữ nguyên.
 
 ## Nó làm gì
 
@@ -25,7 +25,7 @@ Shell gốc (code riêng của gói trên store: trang host, runtime federation 
 ## Cài đặt
 
 ```bash
-pnpm add @tv-stack/hot-update @tv-stack/micro
+pnpm add @tv-stack/hot-update @js-stack/micro
 ```
 
 CLI `hot-update` đi kèm package (`pnpm exec hot-update --help`).
@@ -36,7 +36,7 @@ Mỗi phần tuỳ chọn là một subpath riêng, nên ứng dụng chỉ tr�
 
 | Import | Dùng cho | Kích thước (min+gzip) |
 | --- | --- | --- |
-| `@tv-stack/hot-update` | shell (host) | khoảng 6.4 KB, cộng thêm vào host `@tv-stack/micro` |
+| `@tv-stack/hot-update` | shell (host) | khoảng 6.4 KB, cộng thêm vào host `@js-stack/micro` |
 | `@tv-stack/hot-update/js-crypto` | engine hoặc trang không có `crypto.subtle` | thêm khoảng 1.9 KB |
 | `@tv-stack/hot-update/node` | script phát hành và CLI `hot-update` (Node) | không gửi xuống trình duyệt |
 

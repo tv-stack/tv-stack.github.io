@@ -9,7 +9,7 @@ Một mini app expose một module, `./entry`, có default export là entry củ
 ```tsx
 // src/entry.tsx
 import { render } from "@solidjs/web";
-import { defineMiniApp } from "@tv-stack/micro/remote";
+import { defineMiniApp } from "@js-stack/micro/remote";
 import { News } from "./News";
 
 export default defineMiniApp<{ city?: string }>({
@@ -29,7 +29,7 @@ Entry cần `mount`, `component`, hoặc cả hai:
 
 - `meta`: `name` (bắt buộc), `version`, `title`, và bất kỳ trường nào của riêng bạn.
 - `mount(target, { props, name })`: vẽ vào `target` (một phần tử DOM, một node của renderer: bất cứ thứ gì host truyền vào) và trả về hàm `unmount`, hoặc promise của hàm đó. Host gọi nó từ `host.mount`.
-- `component`: một component của framework của host. `MiniApp` của `@tv-stack/micro/solid` render nó.
+- `component`: một component của framework của host. `MiniApp` của `@js-stack/micro/solid` render nó.
 
 Host gọi phần mà entry không có sẽ nhận lỗi `INVALID_ENTRY` (xem [Lỗi](/micro/errors)).
 

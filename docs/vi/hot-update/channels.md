@@ -43,6 +43,6 @@ Trỏ một kênh tới số phiên bản của bản có sẵn sẽ đưa thi�
 Trước khi tải về, bản phát hành được kiểm tra với shell:
 
 - `minShell` (`--min-shell` của CLI): `shellVersion` của shell phải ít nhất bằng giá trị này.
-- `shared`: các dependency dùng chung mà mini app được build cùng (từ `mf-manifest.json` của nó), kiểm tra theo quy tắc của `@tv-stack/micro` (`checkShared`, xem [Quy tắc tương thích](/micro/compat)): một singleton mà shell cung cấp phải nằm trong `requiredVersion` của mini app.
+- `shared`: các dependency dùng chung mà mini app được build cùng (từ `mf-manifest.json` của nó), kiểm tra theo quy tắc của `@js-stack/micro` (`checkShared`, xem [Quy tắc tương thích](/micro/compat)): một singleton mà shell cung cấp phải nằm trong `requiredVersion` của mini app.
 
 Khi một trong hai không đạt, trạng thái là `needs-store-update` kèm lý do, không có gì được tải về, và phiên bản hiện tại được giữ. Kiểm tra tương thích riêng của host micro vẫn chạy khi nạp.

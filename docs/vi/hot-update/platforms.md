@@ -8,7 +8,7 @@ Gói trên store phải đi kèm các thiết lập cho phép nó với tới CD
 
 ## Content-Security-Policy
 
-`hot-update csp --cdn https://cdn.example.com --html dist/index.html` in ra policy, với một hash cho mỗi inline script trên trang của shell (các polyfill legacy của `@tv-stack/micro/vite`):
+`hot-update csp --cdn https://cdn.example.com --html dist/index.html` in ra policy, với một hash cho mỗi inline script trên trang của shell (các polyfill legacy của `@js-stack/micro/vite`):
 
 ```text
 default-src 'self'; script-src 'self' blob: 'sha256-…'; style-src 'self' 'unsafe-inline' blob:;

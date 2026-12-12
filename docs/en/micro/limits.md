@@ -1,6 +1,6 @@
 ---
 title: Limits
-description: What @tv-stack/micro does not do, and the versions it is tested with.
+description: What @js-stack/micro does not do, and the versions it is tested with.
 order: 9
 ---
 

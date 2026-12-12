@@ -1,8 +1,8 @@
 ---
-title: "@tv-stack/micro"
+title: "@js-stack/micro"
 description: A small layer on Module Federation for TV apps: a host loads mini apps that are built and deployed on their own, at runtime, from their manifest URL.
 order: 1
-nav: "@tv-stack/micro"
+nav: "@js-stack/micro"
 source: https://github.com/tv-stack/stack
 ---
 
@@ -10,12 +10,12 @@ A **host** (the TV app's shell) loads **mini apps** (federation remotes) that ar
 
 ## What it adds to the federation runtime
 
-- **Host API**: register mini apps by name and manifest URL, load them, mount and unmount them (framework-free), or render them inside a Solid tree (`@tv-stack/micro/solid`). See [Host](/micro/host).
+- **Host API**: register mini apps by name and manifest URL, load them, mount and unmount them (framework-free), or render them inside a Solid tree (`@js-stack/micro/solid`). See [Host](/micro/host).
 - **Compat check**: a mini app that needs newer shared singletons than the host has is refused with a clear error, before any of its code is fetched. See [Compat rules](/micro/compat).
 - **Errors and fallbacks**: typed errors (`MicroError` with a `code`), a fallback entry per mini app or for the whole host, an `onError` hook. See [Errors](/micro/errors).
 - **Plugins**: one object carries the host's own hooks around a mini app load and any hook of the federation runtime (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), so another package can rewrite URLs, serve from a local cache, verify signatures or roll back. [`@tv-stack/hot-update`](/hot-update/) is such a plugin. See [Plugin hooks](/micro/plugin-hooks).
-- **Mini app convention**: `defineMiniApp` and an exposed `./entry` (`@tv-stack/micro/remote`). See [Mini app](/micro/mini-app).
-- **Build preset**: `@module-federation/vite` with the singletons filled in from package.json, a manifest, and output for Chromium 68 (`@tv-stack/micro/vite`). See [Build preset](/micro/build-preset).
+- **Mini app convention**: `defineMiniApp` and an exposed `./entry` (`@js-stack/micro/remote`). See [Mini app](/micro/mini-app).
+- **Build preset**: `@module-federation/vite` with the singletons filled in from package.json, a manifest, and output for Chromium 68 (`@js-stack/micro/vite`). See [Build preset](/micro/build-preset).
 
 ## When to use it
 
@@ -25,7 +25,7 @@ You may not need it for a single app built and released as one bundle: then the 
 
 ## With @tv-stack/hot-update {#with-hot-update}
 
-A TV app installed from a store is a **shell**: a page with a little code of its own. With `@tv-stack/micro` the shell becomes a **host** that loads **mini apps** (the news screen, the player, the settings) at runtime, each built and deployed on its own. With `@tv-stack/hot-update` on top, each mini app can get new versions from a CDN between store releases, safely: signed, verified, and rolled back when a version does not start.
+A TV app installed from a store is a **shell**: a page with a little code of its own. With `@js-stack/micro` the shell becomes a **host** that loads **mini apps** (the news screen, the player, the settings) at runtime, each built and deployed on its own. With `@tv-stack/hot-update` on top, each mini app can get new versions from a CDN between store releases, safely: signed, verified, and rolled back when a version does not start.
 
 <div class="figure"><div class="lanes">
 <div class="lane"><div class="lane-title">Store package</div><div class="box"><b>Shell (host)</b><span><code>createMicroHost</code> + the <code>createHotUpdate</code> plugin</span></div><div class="box"><b>Built-in copies</b><span>one release of each mini app, so the app starts offline</span></div></div>
@@ -33,7 +33,7 @@ A TV app installed from a store is a **shell**: a page with a little code of its
 <div class="lane"><div class="lane-title">Static CDN</div><div class="box"><b>Channel manifests</b><span><code>production.json</code>, <code>beta.json</code>, signed with ECDSA P-256</span></div><div class="box"><b>Files by SHA-256</b><span>every chunk, CSS file and asset of every version</span></div></div>
 </div><div class="caption">The shell ships with the store; mini apps update from the CDN.</div></div>
 
-Use `@tv-stack/micro` alone when you want mini apps deployed from your own servers and loaded live (no offline copy, no signatures). Add `@tv-stack/hot-update` when the app must start offline, every byte that runs must be verified, and a bad version must roll itself back.
+Use `@js-stack/micro` alone when you want mini apps deployed from your own servers and loaded live (no offline copy, no signatures). Add `@tv-stack/hot-update` when the app must start offline, every byte that runs must be verified, and a bad version must roll itself back.
 
 ## How it fits together
 
@@ -58,10 +58,10 @@ Each optional part is its own subpath, so an app pays only for what it imports:
 
 | Import | For | Size (min+gzip, without the federation runtime) |
 | --- | --- | --- |
-| `@tv-stack/micro` | the host | about 1.9 KB |
-| `@tv-stack/micro/solid` | the host, to render a mini app in Solid | about 80 B more |
-| `@tv-stack/micro/remote` | a mini app's entry | about 130 B (nothing of the host side) |
-| `@tv-stack/micro/vite` | `vite.config.js` (Node only) | not shipped to the browser |
+| `@js-stack/micro` | the host | about 1.9 KB |
+| `@js-stack/micro/solid` | the host, to render a mini app in Solid | about 80 B more |
+| `@js-stack/micro/remote` | a mini app's entry | about 130 B (nothing of the host side) |
+| `@js-stack/micro/vite` | `vite.config.js` (Node only) | not shipped to the browser |
 
 The federation runtime (`@module-federation/runtime`, about 21 KB min+gzip) is in every host already: the build plugin puts it there. `pnpm size` in the repository measures the numbers above.
 

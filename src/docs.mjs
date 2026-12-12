@@ -9,7 +9,7 @@
 //   title        the page's title (h1, sidebar, <title>)
 //   description  one sentence under the title and in <meta name="description">
 //   order        its place in the sidebar, within its group (an index.md: the group's place)
-//   nav          (an index.md only) the group's label in the sidebar, e.g. @tv-stack/micro
+//   nav          (an index.md only) the group's label in the sidebar, e.g. @js-stack/micro
 //   source       (an index.md only) the repository the group documents, for the "Source" link
 //
 // Every English page needs the same page in every language, with the same order (checked here).

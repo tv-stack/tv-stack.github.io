@@ -1,15 +1,15 @@
 ---
 title: Build preset
-description: "@tv-stack/micro/vite: @module-federation/vite with the singletons, a manifest and Chromium 68 output set for you."
+description: "@js-stack/micro/vite: @module-federation/vite with the singletons, a manifest and Chromium 68 output set for you."
 order: 4
 ---
 
-`@tv-stack/micro/vite` is `@module-federation/vite` with the tv-stack defaults. Use it for the host and for each mini app.
+`@js-stack/micro/vite` is `@module-federation/vite` with the tv-stack defaults. Use it for the host and for each mini app.
 
 ```js
 // vite.config.js of the host
 import { defineConfig } from "vite";
-import { microFederation } from "@tv-stack/micro/vite";
+import { microFederation } from "@js-stack/micro/vite";
 
 export default defineConfig({
   plugins: [microFederation({ name: "shell" })],

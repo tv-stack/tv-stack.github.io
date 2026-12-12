@@ -1,6 +1,6 @@
 ---
 title: Giới hạn
-description: Những gì @tv-stack/micro không làm, và các phiên bản nó được kiểm thử cùng.
+description: Những gì @js-stack/micro không làm, và các phiên bản nó được kiểm thử cùng.
 order: 9
 ---
 

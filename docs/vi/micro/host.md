@@ -7,7 +7,7 @@ order: 2
 Host là shell của ứng dụng TV. Nó được build không có remote nào: nó đăng ký mini app lúc chạy, theo tên và URL manifest.
 
 ```ts
-import { createMicroHost } from "@tv-stack/micro";
+import { createMicroHost } from "@js-stack/micro";
 
 const host = createMicroHost({
   apps: [
@@ -83,11 +83,11 @@ Cái đầu tiên cho ra một entry sẽ được dùng; nếu không cái nào
 
 ## Solid: `MiniApp` {#solid-miniapp}
 
-`@tv-stack/micro/solid` render `component` của mini app ngay trong cây Solid của host, nên nó dùng chung owner, context và renderer của host:
+`@js-stack/micro/solid` render `component` của mini app ngay trong cây Solid của host, nên nó dùng chung owner, context và renderer của host:
 
 ```tsx
 import { Errored, Loading } from "solid-js";
-import { MiniApp } from "@tv-stack/micro/solid";
+import { MiniApp } from "@js-stack/micro/solid";
 
 <Errored fallback={(err) => <p>{String(err())}</p>}>
   <Loading fallback={<p>Loading…</p>}>

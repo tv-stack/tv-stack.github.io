@@ -8,7 +8,7 @@ The store package must ship with settings that let it reach the CDN and run `blo
 
 ## The Content-Security-Policy
 
-`hot-update csp --cdn https://cdn.example.com --html dist/index.html` prints the policy, with a hash for each inline script of the shell's page (the legacy polyfills of `@tv-stack/micro/vite`):
+`hot-update csp --cdn https://cdn.example.com --html dist/index.html` prints the policy, with a hash for each inline script of the shell's page (the legacy polyfills of `@js-stack/micro/vite`):
 
 ```text
 default-src 'self'; script-src 'self' blob: 'sha256-…'; style-src 'self' 'unsafe-inline' blob:;
