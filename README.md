@@ -53,8 +53,8 @@ Add an entry to `data/stacks.json`:
 }
 ```
 
-`url` is one path, or one per language. A stack whose docs are built here (`docs/`) can list them
-instead of the "Open" button: `"docs": [{ "name": "@tv-stack/micro", "url": { "en": "/micro/", "vi": "/vi/micro/" } }]`. `logo` (a square image), `tags` and `source` are optional;
+`url` is one path, or one per language. A stack whose `url` is its docs built here (`docs/`) sets
+`"docs": true`: its button reads "Docs" instead of "Open" (`@tv-stack/micro` and `@tv-stack/hot-update` each have such a card). `logo` (a square image), `tags` and `source` are optional;
 without a logo the card shows the name's first letters.
 
 ### Add an app

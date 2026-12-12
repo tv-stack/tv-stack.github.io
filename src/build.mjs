@@ -41,7 +41,6 @@ for (const s of stacks) {
   need(s.name, `stack ${s.id}: name is missing`);
   need(typeof s.url === "string" ? s.url : localized(s.url), `stack ${s.id}: url is missing (a path, or one per language)`);
   need(localized(s.description), `stack ${s.id}: description needs ${LOCALES.join(", ")}`);
-  for (const d of s.docs ?? []) need(d.name && (typeof d.url === "string" ? d.url : localized(d.url)), `stack ${s.id}: each docs entry needs a name and a url`);
 }
 const slugs = new Set();
 for (const a of apps) {
@@ -136,7 +135,7 @@ function home(l) {
 <div class="stack-head">${logo}<h2><a href="${esc(url)}">${esc(s.name)}</a></h2></div>
 <p>${esc(s.description[l])}</p>
 ${tags(s.tags)}
-<div class="actions">${s.docs ? s.docs.map((d, i) => button(pick(d.url, l), d.name, i === 0)).join("") : button(url, t.openStack, true)}${count ? button(`${prefix(l)}/apps#${s.id}`, t.stackApps.replace("{n}", count)) : ""}${s.source ? button(s.source, t.source) : ""}</div>
+<div class="actions">${button(url, s.docs ? t.openDocs : t.openStack, true)}${count ? button(`${prefix(l)}/apps#${s.id}`, t.stackApps.replace("{n}", count)) : ""}${s.source ? button(s.source, t.source) : ""}</div>
 </article>`;
     })
     .join("\n");

@@ -49,3 +49,4 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 .foot a{text-decoration:none}
 .foot a:hover{text-decoration:underline}
 @media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+@media (max-width:359px){.top-in{gap:.75rem}.tools{gap:.5rem}}

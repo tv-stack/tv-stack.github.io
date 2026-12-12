@@ -59,7 +59,8 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 .foot-in{display:flex;justify-content:space-between;padding-block:2rem;font-size:14px;color:var(--subtle)}
 .foot a{text-decoration:none}
 .foot a:hover{text-decoration:underline}
-@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}</style>
+@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+@media (max-width:359px){.top-in{gap:.75rem}.tools{gap:.5rem}}</style>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -84,10 +85,16 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 <div class="actions"><a class="btn solid" href="/tvui/vi/">Mở</a><a class="btn" href="/vi/apps#tvui">Ứng dụng (1)</a><a class="btn" href="https://github.com/tv-stack/tvui">Mã nguồn</a></div>
 </article>
 <article class="card stack">
-<div class="stack-head"><img class="logo" src="/logos/stack.svg" alt="" width="40" height="40"><h2><a href="/vi/micro/">stack</a></h2></div>
-<p>Mini app và cập nhật nóng cho ứng dụng TV trên webOS, Tizen và các engine TV khác, từ Chromium 68 trở lên. @tv-stack/micro tải các mini app triển khai riêng trên Module Federation; @tv-stack/hot-update đưa các bản cập nhật đã ký, đã kiểm tra tới TV mà không cần phát hành lại trên store, và tự quay lại khi một phiên bản không khởi động được.</p>
-<ul class="tags"><li>Module Federation</li><li>Chromium 68+</li><li>Signed updates</li><li>@tv-stack</li></ul>
-<div class="actions"><a class="btn solid" href="/vi/micro/">@tv-stack/micro</a><a class="btn" href="/vi/hot-update/">@tv-stack/hot-update</a><a class="btn" href="https://github.com/tv-stack/stack">Mã nguồn</a></div>
+<div class="stack-head"><img class="logo" src="/logos/micro.svg" alt="" width="40" height="40"><h2><a href="/vi/micro/">micro</a></h2></div>
+<p>@tv-stack/micro tải các mini app trên Module Federation: mỗi mini app được build và triển khai riêng, hiển thị bên trong một ứng dụng TV chủ trên webOS, Tizen và các engine TV khác, từ Chromium 68 trở lên.</p>
+<ul class="tags"><li>Module Federation</li><li>Mini apps</li><li>Chromium 68+</li><li>@tv-stack/micro</li></ul>
+<div class="actions"><a class="btn solid" href="/vi/micro/">Tài liệu</a><a class="btn" href="https://github.com/tv-stack/stack/tree/main/packages/micro">Mã nguồn</a></div>
+</article>
+<article class="card stack">
+<div class="stack-head"><img class="logo" src="/logos/hot-update.svg" alt="" width="40" height="40"><h2><a href="/vi/hot-update/">hot-update</a></h2></div>
+<p>@tv-stack/hot-update đưa các bản cập nhật đã ký, đã kiểm tra của mini app tới TV mà không cần phát hành lại trên store, và tự quay lại khi một phiên bản không khởi động được. Trên Tizen, webOS và Android TV.</p>
+<ul class="tags"><li>Signed updates</li><li>Rollback</li><li>Tizen · webOS · Android TV</li><li>@tv-stack/hot-update</li></ul>
+<div class="actions"><a class="btn solid" href="/vi/hot-update/">Tài liệu</a><a class="btn" href="https://github.com/tv-stack/stack/tree/main/packages/hot-update">Mã nguồn</a></div>
 </article></div>
 </div></section></main>
 <footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
