@@ -43,4 +43,4 @@ Với `base` tuyệt đối, CLI cảnh báo: các import dưới base đó đư
 
 ## Hai bản build của một mini app
 
-Mini app chỉ được tải bằng `@tv-stack/micro` thì build với `base` tuyệt đối; để cập nhật nóng, cùng code đó được build với `base: "./"` và các thiết lập trên. Ví dụ trong repository làm vậy trong `examples/host/scripts/release.mjs`: nó build hello bằng `build()` của Vite với các thiết lập ghi đè đó, mỗi phiên bản một lần.
+Mini app chỉ được tải bằng `@js-stack/micro` thì build với `base` tuyệt đối; để cập nhật nóng, cùng code đó được build với `base: "./"` và các thiết lập trên. Ví dụ trong repository làm vậy trong `examples/host/scripts/release.mjs`: nó build hello bằng `build()` của Vite với các thiết lập ghi đè đó, mỗi phiên bản một lần.

@@ -7,7 +7,7 @@ order: 2
 The host is the TV app's shell. It is built with no remotes: it registers mini apps at runtime, by name and manifest URL.
 
 ```ts
-import { createMicroHost } from "@tv-stack/micro";
+import { createMicroHost } from "@js-stack/micro";
 
 const host = createMicroHost({
   apps: [
@@ -83,11 +83,11 @@ The first that gives an entry wins; if none does, the promise rejects with the `
 
 ## Solid: `MiniApp` {#solid-miniapp}
 
-`@tv-stack/micro/solid` renders a mini app's `component` inside the host's own Solid tree, so it shares the host's owner, context and renderer:
+`@js-stack/micro/solid` renders a mini app's `component` inside the host's own Solid tree, so it shares the host's owner, context and renderer:
 
 ```tsx
 import { Errored, Loading } from "solid-js";
-import { MiniApp } from "@tv-stack/micro/solid";
+import { MiniApp } from "@js-stack/micro/solid";
 
 <Errored fallback={(err) => <p>{String(err())}</p>}>
   <Loading fallback={<p>Loading…</p>}>

@@ -43,4 +43,4 @@ An `import()` with a computed specifier is left as it is (the federation runtime
 
 ## Two builds of one mini app
 
-A mini app loaded only with `@tv-stack/micro` is built with an absolute `base`; for hot updates the same code is built with `base: "./"` and the settings above. The repository's example does this in `examples/host/scripts/release.mjs`: it builds hello with Vite's `build()` and those overrides, once per version.
+A mini app loaded only with `@js-stack/micro` is built with an absolute `base`; for hot updates the same code is built with `base: "./"` and the settings above. The repository's example does this in `examples/host/scripts/release.mjs`: it builds hello with Vite's `build()` and those overrides, once per version.

@@ -49,4 +49,4 @@ createHotUpdate({
 | `LOAD_FAILED` | A stored version could not be made into modules (a file missing from the store). It is marked bad; the built-in copy runs in the same launch. |
 | `UNVERIFIED_LOAD` | The federation runtime asked for a file of the release by URL (a classic script or a link) instead of the verified modules. |
 
-When the mini app itself fails to load, the host's usual `MicroError` handling applies (`LOAD_FAILED`, the fallbacks of `@tv-stack/micro`: see [Errors](/micro/errors)).
+When the mini app itself fails to load, the host's usual `MicroError` handling applies (`LOAD_FAILED`, the fallbacks of `@js-stack/micro`: see [Errors](/micro/errors)).

@@ -9,7 +9,7 @@ A mini app exposes one module, `./entry`, whose default export is its entry:
 ```tsx
 // src/entry.tsx
 import { render } from "@solidjs/web";
-import { defineMiniApp } from "@tv-stack/micro/remote";
+import { defineMiniApp } from "@js-stack/micro/remote";
 import { News } from "./News";
 
 export default defineMiniApp<{ city?: string }>({
@@ -29,7 +29,7 @@ The entry needs `mount`, `component`, or both:
 
 - `meta`: `name` (required), `version`, `title`, and any field of your own.
 - `mount(target, { props, name })`: draws into `target` (a DOM element, a renderer node: whatever the host passes) and returns an `unmount` function, or a promise of one. The host calls it from `host.mount`.
-- `component`: a component of the host's framework. `MiniApp` from `@tv-stack/micro/solid` renders it.
+- `component`: a component of the host's framework. `MiniApp` from `@js-stack/micro/solid` renders it.
 
 A host that calls the part an entry lacks gets an `INVALID_ENTRY` error (see [Errors](/micro/errors)).
 

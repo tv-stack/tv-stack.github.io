@@ -1,8 +1,8 @@
 ---
-title: "@tv-stack/micro"
+title: "@js-stack/micro"
 description: Một lớp mỏng trên Module Federation cho ứng dụng TV: host tải lúc chạy các mini app được build và triển khai riêng, từ URL manifest của chúng.
 order: 1
-nav: "@tv-stack/micro"
+nav: "@js-stack/micro"
 source: https://github.com/tv-stack/stack
 ---
 
@@ -10,12 +10,12 @@ Một **host** (shell của ứng dụng TV) tải các **mini app** (remote c�
 
 ## Nó thêm gì cho runtime federation
 
-- **API của host**: đăng ký mini app theo tên và URL manifest, tải, mount và unmount chúng (không phụ thuộc framework), hoặc render chúng trong một cây Solid (`@tv-stack/micro/solid`). Xem [Host](/micro/host).
+- **API của host**: đăng ký mini app theo tên và URL manifest, tải, mount và unmount chúng (không phụ thuộc framework), hoặc render chúng trong một cây Solid (`@js-stack/micro/solid`). Xem [Host](/micro/host).
 - **Kiểm tra tương thích**: một mini app cần singleton dùng chung mới hơn bản host có sẽ bị từ chối với lỗi rõ ràng, trước khi tải bất kỳ code nào của nó. Xem [Quy tắc tương thích](/micro/compat).
 - **Lỗi và bản dự phòng**: lỗi có kiểu (`MicroError` với `code`), một entry dự phòng cho từng mini app hoặc cho cả host, hook `onError`. Xem [Lỗi](/micro/errors).
 - **Plugin**: một object mang cả các hook riêng của host quanh việc tải một mini app và bất kỳ hook nào của runtime federation (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), để một package khác có thể đổi URL, phục vụ từ cache cục bộ, kiểm tra chữ ký hoặc quay lại phiên bản cũ. [`@tv-stack/hot-update`](/hot-update/) là một plugin như vậy. Xem [Hook của plugin](/micro/plugin-hooks).
-- **Quy ước mini app**: `defineMiniApp` và một module `./entry` được expose (`@tv-stack/micro/remote`). Xem [Mini app](/micro/mini-app).
-- **Preset build**: `@module-federation/vite` với các singleton lấy từ package.json, một manifest, và output cho Chromium 68 (`@tv-stack/micro/vite`). Xem [Preset build](/micro/build-preset).
+- **Quy ước mini app**: `defineMiniApp` và một module `./entry` được expose (`@js-stack/micro/remote`). Xem [Mini app](/micro/mini-app).
+- **Preset build**: `@module-federation/vite` với các singleton lấy từ package.json, một manifest, và output cho Chromium 68 (`@js-stack/micro/vite`). Xem [Preset build](/micro/build-preset).
 
 ## Khi nào nên dùng
 
@@ -25,7 +25,7 @@ Có thể bạn không cần nó cho một ứng dụng duy nhất được buil
 
 ## Cùng với @tv-stack/hot-update {#with-hot-update}
 
-Một ứng dụng TV cài từ store là một **shell**: một trang với một ít code riêng. Với `@tv-stack/micro`, shell trở thành **host** tải các **mini app** (màn tin tức, trình phát, phần cài đặt) lúc chạy, mỗi mini app được build và triển khai riêng. Thêm `@tv-stack/hot-update`, mỗi mini app có thể nhận phiên bản mới từ CDN giữa hai lần phát hành trên store, một cách an toàn: đã ký, đã kiểm tra, và tự quay lại khi một phiên bản không khởi động được.
+Một ứng dụng TV cài từ store là một **shell**: một trang với một ít code riêng. Với `@js-stack/micro`, shell trở thành **host** tải các **mini app** (màn tin tức, trình phát, phần cài đặt) lúc chạy, mỗi mini app được build và triển khai riêng. Thêm `@tv-stack/hot-update`, mỗi mini app có thể nhận phiên bản mới từ CDN giữa hai lần phát hành trên store, một cách an toàn: đã ký, đã kiểm tra, và tự quay lại khi một phiên bản không khởi động được.
 
 <div class="figure"><div class="lanes">
 <div class="lane"><div class="lane-title">Gói trên store</div><div class="box"><b>Shell (host)</b><span><code>createMicroHost</code> + plugin <code>createHotUpdate</code></span></div><div class="box"><b>Bản có sẵn</b><span>một bản phát hành của mỗi mini app, để ứng dụng mở được khi không có mạng</span></div></div>
@@ -33,7 +33,7 @@ Một ứng dụng TV cài từ store là một **shell**: một trang với m�
 <div class="lane"><div class="lane-title">CDN tĩnh</div><div class="box"><b>Manifest của các kênh</b><span><code>production.json</code>, <code>beta.json</code>, ký bằng ECDSA P-256</span></div><div class="box"><b>File theo SHA-256</b><span>mọi chunk, file CSS và tài nguyên của mọi phiên bản</span></div></div>
 </div><div class="caption">Shell đi kèm store; mini app cập nhật từ CDN.</div></div>
 
-Dùng riêng `@tv-stack/micro` khi bạn muốn mini app triển khai từ máy chủ của mình và tải trực tiếp (không có bản offline, không có chữ ký). Thêm `@tv-stack/hot-update` khi ứng dụng phải mở được khi không có mạng, mọi byte chạy trên TV phải được kiểm tra, và một phiên bản hỏng phải tự quay lại.
+Dùng riêng `@js-stack/micro` khi bạn muốn mini app triển khai từ máy chủ của mình và tải trực tiếp (không có bản offline, không có chữ ký). Thêm `@tv-stack/hot-update` khi ứng dụng phải mở được khi không có mạng, mọi byte chạy trên TV phải được kiểm tra, và một phiên bản hỏng phải tự quay lại.
 
 ## Các phần khớp với nhau thế nào
 
@@ -58,10 +58,10 @@ Mỗi phần tuỳ chọn là một subpath riêng, nên ứng dụng chỉ tr�
 
 | Import | Dùng cho | Kích thước (min+gzip, không tính runtime federation) |
 | --- | --- | --- |
-| `@tv-stack/micro` | host | khoảng 1.9 KB |
-| `@tv-stack/micro/solid` | host, để render mini app trong Solid | thêm khoảng 80 B |
-| `@tv-stack/micro/remote` | entry của mini app | khoảng 130 B (không kéo theo gì của phía host) |
-| `@tv-stack/micro/vite` | `vite.config.js` (chỉ Node) | không gửi xuống trình duyệt |
+| `@js-stack/micro` | host | khoảng 1.9 KB |
+| `@js-stack/micro/solid` | host, để render mini app trong Solid | thêm khoảng 80 B |
+| `@js-stack/micro/remote` | entry của mini app | khoảng 130 B (không kéo theo gì của phía host) |
+| `@js-stack/micro/vite` | `vite.config.js` (chỉ Node) | không gửi xuống trình duyệt |
 
 Runtime federation (`@module-federation/runtime`, khoảng 21 KB min+gzip) đã có sẵn trong mọi host: plugin build đặt nó vào. `pnpm size` trong repository đo các con số trên.
 

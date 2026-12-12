@@ -49,4 +49,4 @@ createHotUpdate({
 | `LOAD_FAILED` | Một phiên bản đã lưu không tạo thành module được (thiếu file trong kho lưu). Nó bị đánh dấu hỏng; bản có sẵn chạy ngay trong lần mở đó. |
 | `UNVERIFIED_LOAD` | Runtime federation yêu cầu một file của bản phát hành theo URL (classic script hoặc link) thay vì các module đã kiểm tra. |
 
-Khi chính mini app không nạp được, cách xử lý `MicroError` thông thường của host được áp dụng (`LOAD_FAILED`, các bản dự phòng của `@tv-stack/micro`: xem [Lỗi](/micro/errors)).
+Khi chính mini app không nạp được, cách xử lý `MicroError` thông thường của host được áp dụng (`LOAD_FAILED`, các bản dự phòng của `@js-stack/micro`: xem [Lỗi](/micro/errors)).

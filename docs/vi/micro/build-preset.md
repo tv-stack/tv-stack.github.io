@@ -1,15 +1,15 @@
 ---
 title: Preset build
-description: "@tv-stack/micro/vite: @module-federation/vite với singleton, manifest và output Chromium 68 được đặt sẵn."
+description: "@js-stack/micro/vite: @module-federation/vite với singleton, manifest và output Chromium 68 được đặt sẵn."
 order: 4
 ---
 
-`@tv-stack/micro/vite` là `@module-federation/vite` với các mặc định của tv-stack. Dùng nó cho host và cho từng mini app.
+`@js-stack/micro/vite` là `@module-federation/vite` với các mặc định của tv-stack. Dùng nó cho host và cho từng mini app.
 
 ```js
 // vite.config.js of the host
 import { defineConfig } from "vite";
-import { microFederation } from "@tv-stack/micro/vite";
+import { microFederation } from "@js-stack/micro/vite";
 
 export default defineConfig({
   plugins: [microFederation({ name: "shell" })],

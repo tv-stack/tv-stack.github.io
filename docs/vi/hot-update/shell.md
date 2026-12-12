@@ -5,7 +5,7 @@ order: 2
 ---
 
 ```ts
-import { createMicroHost } from "@tv-stack/micro";
+import { createMicroHost } from "@js-stack/micro";
 import { createHotUpdate, webCrypto } from "@tv-stack/hot-update";
 import { jsCrypto } from "@tv-stack/hot-update/js-crypto";
 

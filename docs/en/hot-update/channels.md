@@ -43,6 +43,6 @@ Pointing a channel at the built-in version's number sends devices back to the bu
 Before downloading, a release is checked against the shell:
 
 - `minShell` (the CLI's `--min-shell`): the shell's `shellVersion` must be at least this.
-- `shared`: the shared dependencies the mini app was built against (from its `mf-manifest.json`), checked with the rules of `@tv-stack/micro` (`checkShared`, see [Compat rules](/micro/compat)): a singleton the shell provides must be in the mini app's `requiredVersion`.
+- `shared`: the shared dependencies the mini app was built against (from its `mf-manifest.json`), checked with the rules of `@js-stack/micro` (`checkShared`, see [Compat rules](/micro/compat)): a singleton the shell provides must be in the mini app's `requiredVersion`.
 
 When either fails, the status is `needs-store-update` with the reason, nothing is downloaded, and the current version stays. The micro host's own compat check still runs at load.

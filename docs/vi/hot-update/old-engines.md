@@ -4,7 +4,7 @@ description: hot-update cần gì từ Chromium 68, CI kiểm tra gì, và đi�
 order: 13
 ---
 
-Mục tiêu là Chromium 68 trở lên, giống [`@tv-stack/micro`](/micro/old-engines):
+Mục tiêu là Chromium 68 trở lên, giống [`@js-stack/micro`](/micro/old-engines):
 
 - Package dùng cú pháp Chromium 68 chạy được và không gọi built-in nào mới hơn (`pnpm legacy`).
 - Module script `blob:`, `import()` một URL `blob:`, `getAllKeys` của IndexedDB, `TextDecoder` và ECDSA của WebCrypto đều có trong Chromium 68. `jsCrypto` cần `BigInt` (Chromium 67).
