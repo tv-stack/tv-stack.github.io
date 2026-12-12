@@ -1,0 +1,69 @@
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr) 200px;gap:2.5rem}
+.side,.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-x:hidden;overflow-y:auto;padding-block:2rem;scrollbar-width:thin;overflow-wrap:anywhere}
+.side ul,.toc ul,.mobile-nav ul,.mobile-toc ul{list-style:none;margin:0;padding:0}
+.side-group+.side-group{margin-top:1.5rem}
+.side-group .kicker{margin-bottom:.5rem}
+.side a,.mobile-nav a{display:block;padding:4px 0;font-size:14px;line-height:20px;color:var(--subtle);text-decoration:none}
+.side a:hover,.mobile-nav a:hover,.toc a:hover,.mobile-toc a:hover{color:var(--fg)}
+.side a[aria-current],.mobile-nav a[aria-current]{color:var(--fg);font-weight:500}
+.toc .kicker{margin-bottom:.625rem}
+.toc ul,.mobile-toc ul{border-left:1px solid var(--border)}
+.toc a,.mobile-toc a{display:block;padding:3px 0 3px 12px;font-size:13px;line-height:20px;color:var(--subtle);text-decoration:none}
+.toc .l3 a,.mobile-toc .l3 a{padding-left:24px}
+.doc{min-width:0;max-width:46rem;padding-block:2.5rem 4rem;color:var(--subtle);font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.doc h1{color:var(--fg);font-size:2rem;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:.5rem 0 .75rem}
+.standfirst{font-size:1.05rem;margin:0 0 1.75rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.doc h2,.doc h3{color:var(--fg);font-weight:500;scroll-margin-top:72px}
+.doc h2{font-size:1.25rem;letter-spacing:-.01em;margin:3rem 0 .75rem}
+.doc h3{font-size:1rem;margin:2rem 0 .5rem}
+.doc .anchor{color:inherit;text-decoration:none}
+.doc .anchor:hover{text-decoration:underline;text-decoration-color:var(--border)}
+.doc strong{color:var(--fg)}
+.doc p a,.doc li a,.doc td a,.doc-foot a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.doc p a:hover,.doc li a:hover,.doc td a:hover,.doc-foot a:hover{text-decoration-color:currentColor}
+.doc code{font-family:"Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;font-size:.85em;padding:.15em .3em;background:var(--muted);color:var(--fg);overflow-wrap:anywhere}
+.doc ul,.doc ol{padding-left:1.25rem}
+.doc li+li{margin-top:.3rem}
+.doc li>ul,.doc li>ol{margin:.3rem 0}
+.doc pre{position:relative;margin:1.25rem 0;padding:14px 16px;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font:13px/1.7 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}
+.doc pre code{padding:0;background:none;font-size:inherit}
+.doc pre .c{color:var(--mfg)}
+.doc pre .s{color:oklch(0.5 0.13 150)}
+.doc pre .k{color:var(--blue)}
+.doc .copy{position:absolute;top:.5rem;right:.5rem;padding:.15rem .5rem;border:1px solid var(--border);background:var(--bg);color:var(--subtle);font:12px/1.5 ui-sans-serif,system-ui,sans-serif;cursor:pointer;opacity:0}
+.doc pre:hover .copy,.doc .copy:focus-visible{opacity:1}
+.table{margin:1.25rem 0}
+.doc table{width:100%;border-collapse:collapse;border:1px solid var(--border);background:var(--bg);font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 16px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.doc th{font-size:13px;font-weight:400;color:var(--subtle)}
+.doc td{color:var(--fg)}
+.mobile-nav,.mobile-toc{display:none;margin:0 0 1.25rem;border:1px solid var(--border);background:var(--bg)}
+.mobile-nav summary,.mobile-toc summary{padding:.6rem .9rem;cursor:pointer;font-size:14px;color:var(--fg)}
+.mobile-nav nav{padding:0 .9rem .9rem}
+.mobile-toc ul{margin:0 .9rem .9rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem}
+.pager a{display:flex;flex-direction:column;gap:.25rem;padding:1rem;border:1px solid var(--border);color:var(--fg);text-decoration:none;min-width:0}
+.pager a:hover{border-color:var(--frame)}
+.pager .next{text-align:right}
+.doc-foot{margin-top:2rem;font-size:13px;color:var(--mfg)}
+.figure{margin:1.5rem 0;padding:1rem;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5}
+.figure .caption{margin-top:.75rem;color:var(--mfg);font-size:13px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.75rem;align-items:stretch}
+.lane{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lane-title{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.box{padding:.6rem .75rem;border:1px solid var(--border);background:var(--canvas);min-width:0}
+.box b{display:block;font-weight:500;color:var(--fg)}
+.box span{color:var(--subtle);font-size:13px}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25rem;color:var(--mfg);font-size:12px;text-align:center;max-width:9rem}
+.arrow::before{content:"⇄";font-size:1.25rem;color:var(--fg)}
+.arrow.right::before{content:"→"}
+.arrow.left::before{content:"←"}
+.doc .steps,.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:.5rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start;margin:0}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--frame);font:12px/1 "Geist Mono Variable",ui-monospace,monospace;color:var(--fg)}
+.steps li .box{margin:0}
+.steps .group-title{grid-column:1/-1;margin-top:.5rem}
+.steps .group-title::before{display:none}
+@media (max-width:1100px){.docs{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}.mobile-toc{display:block}}
+@media (max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobile-nav{display:block}.doc{padding-top:1.5rem}.lanes{grid-template-columns:minmax(0,1fr)}.arrow{max-width:none;flex-direction:row}.arrow::before{content:"⇅"}.arrow.right::before,.arrow.left::before{content:"↓"}}
+@media (max-width:640px){.doc pre{font-size:12px;padding:12px}.doc table,.doc thead,.doc tbody,.doc tr,.doc th,.doc td{display:block}.doc thead{display:none}.doc tr{border-bottom:1px solid var(--border)}.doc tr:last-child{border-bottom:0}.doc td{border-bottom:0;padding:4px 12px}.doc td:first-child{padding-top:10px}.doc td:last-child{padding-bottom:10px}.doc td::before{content:attr(data-label);display:block;font-size:12px;color:var(--mfg)}.doc td[data-label=""]::before{display:none}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}.foot-in{flex-wrap:wrap;gap:.5rem}}

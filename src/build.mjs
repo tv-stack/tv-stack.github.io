@@ -7,10 +7,12 @@
 //   node src/build.mjs --check   fail if a committed file differs from what the build writes
 //
 // Sources: data/stacks.json (one entry per stack), data/apps.json (one entry per app, each naming
-// its stack), data/redirects.json (old URLs), src/strings.json (the words, per language).
+// its stack), data/redirects.json (old URLs), src/strings.json (the words, per language), docs/
+// (the docs pages, Markdown per language: see src/docs.mjs).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDocs, readDocs } from "./docs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -19,6 +21,8 @@ const apps = read("data/apps.json");
 const redirects = read("data/redirects.json");
 const strings = read("src/strings.json");
 const css = readFileSync(join(root, "src/site.css"), "utf8").trim();
+// The docs pages' own style, added after the site's on those pages only.
+const docsCss = readFileSync(join(root, "src/docs.css"), "utf8").trim();
 
 // English is the default and has no prefix; every other language lives under /<lang>/.
 const LOCALES = Object.keys(strings);
@@ -52,6 +56,8 @@ for (const [from, to] of Object.entries(redirects.paths ?? {})) {
   need(from.startsWith("/") && to.startsWith("/"), `redirect ${from}: both paths start with /`);
 }
 for (const l of LOCALES) for (const k of Object.keys(strings[DEFAULT])) need(strings[l][k], `src/strings.json: "${k}" is missing in ${l}`);
+const docs = readDocs(root, LOCALES, DEFAULT);
+problems.push(...docs.problems);
 if (problems.length) {
   console.error(`The data has ${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
   process.exit(1);
@@ -71,7 +77,7 @@ const themeToggle = `(function(d){var b=document.getElementById("theme");if(!b)r
 const sun = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
 
 /** A whole page: head, header with the nav and the switches, the main content, the footer. */
-function page({ l, path, title, description, body, head = "", noindex = false }) {
+function page({ l, path, title, description, body, head = "", noindex = false, htmlAttrs = "", scripts = "", style = "" }) {
   const t = strings[l];
   const href = (p) => `${prefix(l)}${p}`;
   const alternates = LOCALES.map((o) => `<link rel="alternate" hreflang="${o}" href="${ORIGIN}${prefix(o)}${path}">`).join("");
@@ -85,7 +91,7 @@ function page({ l, path, title, description, body, head = "", noindex = false })
     .map(([p, label]) => `<a href="${href(p)}"${p === path ? ' aria-current="page"' : ""}>${esc(label)}</a>`)
     .join("");
   return `<!doctype html>
-<html lang="${l}">
+<html lang="${l}"${htmlAttrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -94,7 +100,7 @@ function page({ l, path, title, description, body, head = "", noindex = false })
 ${noindex ? '<meta name="robots" content="noindex">\n' : `<link rel="canonical" href="${ORIGIN}${prefix(l)}${path}">${alternates}\n`}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <script>${themeBoot}</script>
-${head}<style>${css}</style>
+${head}<style>${css}${style}</style>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -108,7 +114,7 @@ ${other ? `<a class="lang" href="${prefix(other)}${path}" hreflang="${other}" la
 <main>${body}</main>
 <footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
 <script>${themeToggle}</script>
-</body>
+${scripts}</body>
 </html>
 `;
 }
@@ -244,6 +250,7 @@ for (const l of LOCALES) {
   put(`${prefix(l)}/`, home(l));
   put(`${prefix(l)}/apps`, gallery(l));
 }
+for (const [path, html] of buildDocs({ byLocale: docs.byLocale, locales: LOCALES, defaultLocale: DEFAULT, strings, page: (o) => page({ ...o, style: `\n${docsCss}` }) })) put(path, html);
 for (const [from, to] of Object.entries(redirects.paths ?? {})) {
   if (from.endsWith("/")) files.set(`${from.slice(1)}index.html`, stub(to));
   else put(from, stub(to));
@@ -267,23 +274,35 @@ if (check && stale.length) {
   process.exit(1);
 }
 
-// Internal links: every href and src on this origin that is not under a stack's own path must name
-// a file this build writes (stacks and their apps are other sites, checked by their own builds).
+// Internal links: every href and src on this origin must name a file this build writes, except
+// under the path of a stack whose site is built elsewhere (tvui: its own repository checks it). A
+// #fragment must name an id on the page it points at.
 const own = new Set([...files.keys()]);
-const stackPaths = stacks.map((s) => pick(s.url, DEFAULT)).filter((u) => u.startsWith("/"));
-const resolves = (p) => {
+const builtHere = (s) => [...own].some((f) => `/${f}`.startsWith(s));
+const elsewhere = stacks.map((s) => pick(s.url, DEFAULT)).filter((u) => u.startsWith("/") && !builtHere(u));
+const fileOf = (p) => {
   const f = p.replace(/^\//, "");
-  if (p.endsWith("/")) return own.has(`${f}index.html`);
-  return own.has(f) || own.has(`${f}.html`) || existsSync(join(root, f));
+  if (p.endsWith("/")) return own.has(`${f}index.html`) ? `${f}index.html` : undefined;
+  if (own.has(f)) return f;
+  if (own.has(`${f}.html`)) return `${f}.html`;
+  return existsSync(join(root, f)) ? f : undefined;
 };
+const idsOf = (file) => new Set([...(files.get(file) ?? "").matchAll(/\sid="([^"]*)"/g)].map((m) => m[1]));
 const broken = [];
 for (const [file, html] of files) {
   for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const u = url.startsWith(ORIGIN) ? url.slice(ORIGIN.length) : url;
+    if (u.startsWith("#")) {
+      if (u.length > 1 && !idsOf(file).has(decodeURIComponent(u.slice(1)))) broken.push(`${file}: ${url} (no such id)`);
+      continue;
+    }
     if (!u.startsWith("/") || u.startsWith("//")) continue;
-    const path = u.split(/[?#]/)[0];
-    if (stackPaths.some((s) => path.startsWith(s))) continue;
-    if (!resolves(path)) broken.push(`${file}: ${url}`);
+    const [path, hash] = u.split("#");
+    const bare = path.split("?")[0];
+    if (elsewhere.some((s) => bare.startsWith(s))) continue;
+    const target = fileOf(bare);
+    if (!target) broken.push(`${file}: ${url}`);
+    else if (hash && target.endsWith(".html") && !idsOf(target).has(decodeURIComponent(hash))) broken.push(`${file}: ${url} (no such id)`);
   }
 }
 if (broken.length) {

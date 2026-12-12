@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-copy="Copy" data-copied="Copied">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@tv-stack/hot-update · @tv-stack/hot-update · tv-stack</title>
+<meta name="description" content="Updates the web part of a TV app without a store release, as a plugin of the @tv-stack/micro host.">
+<link rel="canonical" href="https://tv-stack.github.io/stack/hot-update/"><link rel="alternate" hreflang="en" href="https://tv-stack.github.io/stack/hot-update/"><link rel="alternate" hreflang="vi" href="https://tv-stack.github.io/vi/stack/hot-update/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")d.setAttribute("data-theme",v)}catch(e){}})(document.documentElement)</script>
+<style>:root{--bg:oklch(1 0 0);--fg:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--mfg:oklch(0.556 0 0);--border:oklch(0.922 0 0);--canvas:oklch(0.979 0 0);--subtle:oklch(0.45 0 0);--frame:oklch(0.145 0 0 / 0.15);--blue:oklch(0.55 0.23 262);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}}
+:root[data-theme=dark]{--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:1.5rem}
+.top{position:sticky;top:0;z-index:10;height:56px;background:color-mix(in oklch,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;gap:1.5rem;height:100%}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:1.25rem;font-size:14px}
+.nav a{color:var(--subtle);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--fg)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:.75rem;font-size:14px}
+.lang{color:var(--subtle);text-decoration:none}
+.lang:hover{color:var(--fg)}
+.icon{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--border);background:transparent;color:var(--fg);cursor:pointer}
+.icon:hover{background:var(--muted)}
+.icon[hidden]{display:none}
+.kicker{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.hero>.wrap,.band>.wrap{padding-block:5rem}
+.band{border-top:1px solid var(--border)}
+h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:1.25rem 0}
+.lead{color:var(--subtle);font-size:1.08rem;max-width:36rem;margin:0 0 2.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.25rem}
+.card{display:flex;flex-direction:column;gap:.85rem;border:1px solid var(--border);background:var(--bg)}
+.card p{margin:0;color:var(--subtle)}
+.stack{padding:1.5rem}
+.stack-head{display:flex;align-items:center;gap:.85rem}
+.logo{width:40px;height:40px;padding:6px;border:1px solid var(--border)}
+.logo.mono{display:grid;place-items:center;font-weight:600;text-transform:lowercase}
+.card h2,.card h3{margin:0;font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
+.card h2 a,.card h3 a,.group h2 a{text-decoration:none}
+.card h2 a:hover,.card h3 a:hover,.group h2 a:hover{text-decoration:underline}
+.app{gap:0}
+.app img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}
+.app-body{display:flex;flex-direction:column;gap:.85rem;padding:1.25rem}
+.group+.group{margin-top:3rem}
+.group h2{margin:0;font-size:1.6rem;font-weight:500;letter-spacing:-.03em}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{padding:.15rem .5rem;border:1px solid var(--border);color:var(--mfg);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.btn{display:inline-flex;align-items:center;height:2.5rem;padding-inline:1.25rem;border:1px solid var(--fg);font-size:15px;text-decoration:none}
+.btn:hover{background:var(--muted)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.foot{border-top:1px solid var(--border)}
+.foot-in{display:flex;justify-content:space-between;padding-block:2rem;font-size:14px;color:var(--subtle)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr) 200px;gap:2.5rem}
+.side,.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-x:hidden;overflow-y:auto;padding-block:2rem;scrollbar-width:thin;overflow-wrap:anywhere}
+.side ul,.toc ul,.mobile-nav ul,.mobile-toc ul{list-style:none;margin:0;padding:0}
+.side-group+.side-group{margin-top:1.5rem}
+.side-group .kicker{margin-bottom:.5rem}
+.side a,.mobile-nav a{display:block;padding:4px 0;font-size:14px;line-height:20px;color:var(--subtle);text-decoration:none}
+.side a:hover,.mobile-nav a:hover,.toc a:hover,.mobile-toc a:hover{color:var(--fg)}
+.side a[aria-current],.mobile-nav a[aria-current]{color:var(--fg);font-weight:500}
+.toc .kicker{margin-bottom:.625rem}
+.toc ul,.mobile-toc ul{border-left:1px solid var(--border)}
+.toc a,.mobile-toc a{display:block;padding:3px 0 3px 12px;font-size:13px;line-height:20px;color:var(--subtle);text-decoration:none}
+.toc .l3 a,.mobile-toc .l3 a{padding-left:24px}
+.doc{min-width:0;max-width:46rem;padding-block:2.5rem 4rem;color:var(--subtle);font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.doc h1{color:var(--fg);font-size:2rem;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:.5rem 0 .75rem}
+.standfirst{font-size:1.05rem;margin:0 0 1.75rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.doc h2,.doc h3{color:var(--fg);font-weight:500;scroll-margin-top:72px}
+.doc h2{font-size:1.25rem;letter-spacing:-.01em;margin:3rem 0 .75rem}
+.doc h3{font-size:1rem;margin:2rem 0 .5rem}
+.doc .anchor{color:inherit;text-decoration:none}
+.doc .anchor:hover{text-decoration:underline;text-decoration-color:var(--border)}
+.doc strong{color:var(--fg)}
+.doc p a,.doc li a,.doc td a,.doc-foot a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.doc p a:hover,.doc li a:hover,.doc td a:hover,.doc-foot a:hover{text-decoration-color:currentColor}
+.doc code{font-family:"Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;font-size:.85em;padding:.15em .3em;background:var(--muted);color:var(--fg);overflow-wrap:anywhere}
+.doc ul,.doc ol{padding-left:1.25rem}
+.doc li+li{margin-top:.3rem}
+.doc li>ul,.doc li>ol{margin:.3rem 0}
+.doc pre{position:relative;margin:1.25rem 0;padding:14px 16px;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font:13px/1.7 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}
+.doc pre code{padding:0;background:none;font-size:inherit}
+.doc pre .c{color:var(--mfg)}
+.doc pre .s{color:oklch(0.5 0.13 150)}
+.doc pre .k{color:var(--blue)}
+.doc .copy{position:absolute;top:.5rem;right:.5rem;padding:.15rem .5rem;border:1px solid var(--border);background:var(--bg);color:var(--subtle);font:12px/1.5 ui-sans-serif,system-ui,sans-serif;cursor:pointer;opacity:0}
+.doc pre:hover .copy,.doc .copy:focus-visible{opacity:1}
+.table{margin:1.25rem 0}
+.doc table{width:100%;border-collapse:collapse;border:1px solid var(--border);background:var(--bg);font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 16px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.doc th{font-size:13px;font-weight:400;color:var(--subtle)}
+.doc td{color:var(--fg)}
+.mobile-nav,.mobile-toc{display:none;margin:0 0 1.25rem;border:1px solid var(--border);background:var(--bg)}
+.mobile-nav summary,.mobile-toc summary{padding:.6rem .9rem;cursor:pointer;font-size:14px;color:var(--fg)}
+.mobile-nav nav{padding:0 .9rem .9rem}
+.mobile-toc ul{margin:0 .9rem .9rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem}
+.pager a{display:flex;flex-direction:column;gap:.25rem;padding:1rem;border:1px solid var(--border);color:var(--fg);text-decoration:none;min-width:0}
+.pager a:hover{border-color:var(--frame)}
+.pager .next{text-align:right}
+.doc-foot{margin-top:2rem;font-size:13px;color:var(--mfg)}
+.figure{margin:1.5rem 0;padding:1rem;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5}
+.figure .caption{margin-top:.75rem;color:var(--mfg);font-size:13px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.75rem;align-items:stretch}
+.lane{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lane-title{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.box{padding:.6rem .75rem;border:1px solid var(--border);background:var(--canvas);min-width:0}
+.box b{display:block;font-weight:500;color:var(--fg)}
+.box span{color:var(--subtle);font-size:13px}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25rem;color:var(--mfg);font-size:12px;text-align:center;max-width:9rem}
+.arrow::before{content:"⇄";font-size:1.25rem;color:var(--fg)}
+.arrow.right::before{content:"→"}
+.arrow.left::before{content:"←"}
+.doc .steps,.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:.5rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start;margin:0}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--frame);font:12px/1 "Geist Mono Variable",ui-monospace,monospace;color:var(--fg)}
+.steps li .box{margin:0}
+.steps .group-title{grid-column:1/-1;margin-top:.5rem}
+.steps .group-title::before{display:none}
+@media (max-width:1100px){.docs{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}.mobile-toc{display:block}}
+@media (max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobile-nav{display:block}.doc{padding-top:1.5rem}.lanes{grid-template-columns:minmax(0,1fr)}.arrow{max-width:none;flex-direction:row}.arrow::before{content:"⇅"}.arrow.right::before,.arrow.left::before{content:"↓"}}
+@media (max-width:640px){.doc pre{font-size:12px;padding:12px}.doc table,.doc thead,.doc tbody,.doc tr,.doc th,.doc td{display:block}.doc thead{display:none}.doc tr{border-bottom:1px solid var(--border)}.doc tr:last-child{border-bottom:0}.doc td{border-bottom:0;padding:4px 12px}.doc td:first-child{padding-top:10px}.doc td:last-child{padding-bottom:10px}.doc td::before{content:attr(data-label);display:block;font-size:12px;color:var(--mfg)}.doc td[data-label=""]::before{display:none}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}.foot-in{flex-wrap:wrap;gap:.5rem}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">tv-stack</a>
+<nav class="nav" aria-label="Site"><a href="/">Stacks</a><a href="/apps">Apps</a></nav>
+<div class="tools">
+<a class="lang" href="/vi/stack/hot-update/" hreflang="vi" lang="vi">Tiếng Việt</a>
+<button id="theme" class="icon" type="button" aria-label="Switch between light and dark" title="Switch between light and dark" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+</div>
+</div></header>
+<main><div class="wrap docs">
+<aside class="side" aria-label="Pages"><nav><div class="side-group"><div class="kicker">tv-stack/stack</div><ul><li><a href="/stack/">Overview</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/micro</div><ul><li><a href="/stack/micro/">Overview</a></li><li><a href="/stack/micro/install">Install</a></li><li><a href="/stack/micro/host">Host</a></li><li><a href="/stack/micro/mini-app">Mini app</a></li><li><a href="/stack/micro/build-preset">Build preset</a></li><li><a href="/stack/micro/plugin-hooks">Plugin hooks</a></li><li><a href="/stack/micro/compat">Compat rules</a></li><li><a href="/stack/micro/errors">Errors</a></li><li><a href="/stack/micro/old-engines">Old TV engines</a></li><li><a href="/stack/micro/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/stack/hot-update/" aria-current="page">Overview</a></li><li><a href="/stack/hot-update/how-it-works">How it fits together</a></li><li><a href="/stack/hot-update/shell">Shell</a></li><li><a href="/stack/hot-update/mini-app-build">Mini app build</a></li><li><a href="/stack/hot-update/releases">Releases and the CLI</a></li><li><a href="/stack/hot-update/keys">Keys and rotation</a></li><li><a href="/stack/hot-update/channels">Channels, rollout and kill switch</a></li><li><a href="/stack/hot-update/launch">Choosing the version at launch</a></li><li><a href="/stack/hot-update/verification">How every chunk is verified</a></li><li><a href="/stack/hot-update/signatures">Signatures and hashes</a></li><li><a href="/stack/hot-update/storage">Storage</a></li><li><a href="/stack/hot-update/platforms">Platforms</a></li><li><a href="/stack/hot-update/store-policies">Store policies</a></li><li><a href="/stack/hot-update/old-engines">Old TV engines</a></li><li><a href="/stack/hot-update/statuses">Statuses and errors</a></li><li><a href="/stack/hot-update/limits">Limits</a></li></ul></div></nav></aside>
+<article class="doc">
+<details class="mobile-nav"><summary>Pages</summary><nav><div class="side-group"><div class="kicker">tv-stack/stack</div><ul><li><a href="/stack/">Overview</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/micro</div><ul><li><a href="/stack/micro/">Overview</a></li><li><a href="/stack/micro/install">Install</a></li><li><a href="/stack/micro/host">Host</a></li><li><a href="/stack/micro/mini-app">Mini app</a></li><li><a href="/stack/micro/build-preset">Build preset</a></li><li><a href="/stack/micro/plugin-hooks">Plugin hooks</a></li><li><a href="/stack/micro/compat">Compat rules</a></li><li><a href="/stack/micro/errors">Errors</a></li><li><a href="/stack/micro/old-engines">Old TV engines</a></li><li><a href="/stack/micro/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/stack/hot-update/" aria-current="page">Overview</a></li><li><a href="/stack/hot-update/how-it-works">How it fits together</a></li><li><a href="/stack/hot-update/shell">Shell</a></li><li><a href="/stack/hot-update/mini-app-build">Mini app build</a></li><li><a href="/stack/hot-update/releases">Releases and the CLI</a></li><li><a href="/stack/hot-update/keys">Keys and rotation</a></li><li><a href="/stack/hot-update/channels">Channels, rollout and kill switch</a></li><li><a href="/stack/hot-update/launch">Choosing the version at launch</a></li><li><a href="/stack/hot-update/verification">How every chunk is verified</a></li><li><a href="/stack/hot-update/signatures">Signatures and hashes</a></li><li><a href="/stack/hot-update/storage">Storage</a></li><li><a href="/stack/hot-update/platforms">Platforms</a></li><li><a href="/stack/hot-update/store-policies">Store policies</a></li><li><a href="/stack/hot-update/old-engines">Old TV engines</a></li><li><a href="/stack/hot-update/statuses">Statuses and errors</a></li><li><a href="/stack/hot-update/limits">Limits</a></li></ul></div></nav></details>
+<div class="kicker">@tv-stack/hot-update</div>
+<h1>@tv-stack/hot-update</h1>
+<p class="standfirst">Updates the web part of a TV app without a store release, as a plugin of the @tv-stack/micro host.</p>
+<details class="mobile-toc"><summary>On this page</summary><ul><li class="l2"><a href="#what-it-does">What it does</a></li><li class="l2"><a href="#what-it-does-not-update">What it does not update</a></li><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#entry-points-and-sizes">Entry points and sizes</a></li><li class="l2"><a href="#where-to-start">Where to start</a></li></ul></details>
+<p><code>@tv-stack/hot-update</code> updates the <strong>web part</strong> of a TV app (its JavaScript, CSS and assets) without a store release. It is a plugin of the <a href="/stack/micro/"><code>@tv-stack/micro</code></a> host: each mini app (a Module Federation remote) can get new versions from a static CDN, while the shell that the store installed stays the same.</p>
+<h2 id="what-it-does"><a class="anchor" href="#what-it-does">What it does</a></h2>
+<ul><li><strong>Offline first.</strong> The store package ships a full <strong>built-in copy</strong> of each mini app. A new version is downloaded in the background, verified, kept in IndexedDB, and runs from the <strong>next launch</strong> (or at once with <code>applyNow()</code>). With no network, or a broken CDN, the app starts on the stored or built-in version.</li><li><strong>Signed releases.</strong> A release is a manifest (version, channel, minimum shell version, shared dependencies, every file with its SHA-256 and size) signed with ECDSA P-256. The app holds the public keys; the private key stays with the release job. See <a href="/stack/hot-update/signatures">Signatures and hashes</a>.</li><li><strong>Every chunk verified.</strong> Not only the remote entry: every JavaScript module, CSS file and asset of the mini app runs from bytes whose hash was checked against the signed manifest. See <a href="/stack/hot-update/verification">How every chunk is verified</a>.</li><li><strong>Rollback.</strong> A new version must call <code>markReady()</code> within a time limit. If it does not, or after 2 launches in a row without it, the next launch goes back to the last good version, else to the built-in one, and that version is never taken again. See <a href="/stack/hot-update/launch">Choosing the version at launch</a>.</li><li><strong>Compat.</strong> A release that needs a newer shell, or newer shared singletons than the shell has, is not downloaded: the app reports &quot;needs a store update&quot; and keeps its version.</li><li><strong>Channels, staged rollout, kill switch</strong>, all in the signed manifest. See <a href="/stack/hot-update/channels">Channels, rollout and kill switch</a>.</li><li><strong>A CLI</strong> (<code>hot-update</code>) that builds, signs and checks releases into a folder you upload to any static host, and prints the CSP the store package needs. See <a href="/stack/hot-update/releases">Releases and the CLI</a>.</li></ul>
+<h2 id="what-it-does-not-update"><a class="anchor" href="#what-it-does-not-update">What it does not update</a></h2>
+<p>The native shell (the store package's own code: the host page, its federation runtime and shared singletons such as <code>solid-js</code>), the app's config (Tizen <code>config.xml</code>, webOS <code>appinfo.json</code>, the Android manifest), its CSP and its permissions. Those change only with a store update. Plan the shell's CSP and the CDN origin up front (see <a href="/stack/hot-update/platforms">Platforms</a>), and check the <a href="/stack/hot-update/store-policies">store policies</a> before you rely on hot updates.</p>
+<h2 id="install"><a class="anchor" href="#install">Install</a></h2>
+<pre data-lang="bash"><code>pnpm add @tv-stack/hot-update @tv-stack/micro</code></pre>
+<p>The <code>hot-update</code> CLI comes with the package (<code>pnpm exec hot-update --help</code>).</p>
+<h2 id="entry-points-and-sizes"><a class="anchor" href="#entry-points-and-sizes">Entry points and sizes</a></h2>
+<p>Each optional part is its own subpath, so an app pays only for what it imports:</p>
+<div class="table"><table><thead><tr><th>Import</th><th>For</th><th>Size (min+gzip)</th></tr></thead><tbody><tr><td data-label="Import"><code>@tv-stack/hot-update</code></td><td data-label="For">the shell (host)</td><td data-label="Size (min+gzip)">about 6.4 KB on top of the <code>@tv-stack/micro</code> host</td></tr><tr><td data-label="Import"><code>@tv-stack/hot-update/js-crypto</code></td><td data-label="For">engines or pages without <code>crypto.subtle</code></td><td data-label="Size (min+gzip)">about 1.9 KB more</td></tr><tr><td data-label="Import"><code>@tv-stack/hot-update/node</code></td><td data-label="For">release scripts and the <code>hot-update</code> CLI (Node)</td><td data-label="Size (min+gzip)">not shipped to the browser</td></tr></tbody></table></div>
+<p><code>pnpm size</code> in the repository measures the numbers above.</p>
+<h2 id="where-to-start"><a class="anchor" href="#where-to-start">Where to start</a></h2>
+<ol><li>Read <a href="/stack/hot-update/how-it-works">How it fits together</a>.</li><li>Add it to the <a href="/stack/hot-update/shell">shell</a> and set the <a href="/stack/hot-update/mini-app-build">mini app's build</a>.</li><li>Make a <a href="/stack/hot-update/keys">key</a> and publish a <a href="/stack/hot-update/releases">release</a>.</li><li>Set up the <a href="/stack/hot-update/platforms">platform</a> config of your store package.</li></ol>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="/stack/micro/limits"><span class="kicker">Previous</span><span>Limits</span></a><a class="next" href="/stack/hot-update/how-it-works"><span class="kicker">Next</span><span>How it fits together</span></a></nav>
+<p class="doc-foot"><a href="https://github.com/tv-stack/tv-stack.github.io/blob/main/docs/en/stack/hot-update/index.md">Edit this page</a> · <a href="https://github.com/tv-stack/stack">Source</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><div class="kicker">On this page</div><ul><li class="l2"><a href="#what-it-does">What it does</a></li><li class="l2"><a href="#what-it-does-not-update">What it does not update</a></li><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#entry-points-and-sizes">Entry points and sizes</a></li><li class="l2"><a href="#where-to-start">Where to start</a></li></ul></aside>
+</div></main>
+<footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
+<script>(function(d){var b=document.getElementById("theme");if(!b)return;b.hidden=false;b.addEventListener("click",function(){var c=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}})})(document.documentElement)</script>
+<script>(function(){var t=document.documentElement.getAttribute("data-copy")||"Copy",d=document.documentElement.getAttribute("data-copied")||"Copied";document.querySelectorAll(".doc pre").forEach(function(p){var b=document.createElement("button");b.type="button";b.className="copy";b.textContent=t;b.addEventListener("click",function(){var c=p.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.textContent=d;setTimeout(function(){b.textContent=t},1500)},function(){})});p.appendChild(b)})})()</script></body>
+</html>
