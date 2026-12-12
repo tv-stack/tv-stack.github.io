@@ -17,6 +17,7 @@ export default defineConfig({
   plugins: [
     microFederation({
       name: "news",
+      preset: "tv",
       exposes: { "./entry": "./src/entry.tsx" },
     }),
   ],
@@ -30,6 +31,8 @@ export default defineConfig({
 | `build.cssCodeSplit: false` | One CSS file, reached from the entry by `new URL(…, import.meta.url)`, which is a link the CLI records. |
 
 ## What the release must be
+
+`preset: "tv"` is not one of the three: it is the micro preset's output for TVs (Chromium 68, the polyfills), the same in the shell's config. See [Running on TVs and old engines](/micro/old-engines).
 
 The remote entry must be an ES module (the preset's default). The CLI refuses a build it cannot verify and says why:
 

@@ -17,6 +17,7 @@ export default defineConfig({
   plugins: [
     microFederation({
       name: "news",
+      preset: "tv",
       exposes: { "./entry": "./src/entry.tsx" },
     }),
   ],
@@ -28,6 +29,8 @@ export default defineConfig({
 | `base: "./"` | Mọi URL mà build ghi ra đều tương đối với module dùng nó, nên CLI ghi lại được thành một liên kết và hot-update trỏ được nó tới một URL `blob:` đã kiểm tra. |
 | `build.modulePreload: false` | Hàm preload của Vite sẽ thêm `<link rel="modulepreload">` tới các URL trên mạng. |
 | `build.cssCodeSplit: false` | Một file CSS, được entry với tới bằng `new URL(…, import.meta.url)`, là một liên kết mà CLI ghi lại. |
+
+`preset: "tv"` không thuộc ba thiết lập đó: nó là output cho TV của preset micro (Chromium 68, polyfill), đặt giống vậy trong config của shell. Xem [Chạy trên TV và engine cũ](/micro/old-engines).
 
 ## Bản phát hành phải như thế nào
 

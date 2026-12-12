@@ -18,10 +18,10 @@
     "docs": true,
     "logo": "/logos/micro.svg",
     "description": {
-      "en": "@js-stack/micro loads mini apps on Module Federation: each one built and deployed on its own, shown inside one host TV app on webOS, Tizen and other TV engines, Chromium 68 and newer.",
-      "vi": "@js-stack/micro tải các mini app trên Module Federation: mỗi mini app được build và triển khai riêng, hiển thị bên trong một ứng dụng TV chủ trên webOS, Tizen và các engine TV khác, từ Chromium 68 trở lên."
+      "en": "@js-stack/micro: micro-frontends on Module Federation for any JavaScript app. Mini apps built and deployed on their own, loaded by one host at runtime; a TV preset for webOS, Tizen and other engines from Chromium 68.",
+      "vi": "@js-stack/micro: micro-frontend trên Module Federation cho mọi ứng dụng JavaScript. Các mini app được build và triển khai riêng, được một host tải lúc chạy; có preset TV cho webOS, Tizen và các engine khác từ Chromium 68."
     },
-    "tags": ["Module Federation", "Mini apps", "Chromium 68+", "@js-stack/micro"],
+    "tags": ["Module Federation", "Micro-frontends", "Any JS app", "TV preset"],
     "source": "https://github.com/tv-stack/stack/tree/main/packages/micro"
   },
   {

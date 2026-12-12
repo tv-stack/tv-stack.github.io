@@ -1,12 +1,12 @@
 ---
 title: "@js-stack/micro"
-description: Một lớp mỏng trên Module Federation cho ứng dụng TV: host tải lúc chạy các mini app được build và triển khai riêng, từ URL manifest của chúng.
+description: Micro-frontend trên Module Federation cho mọi ứng dụng JavaScript: host tải lúc chạy các mini app được build và triển khai riêng, từ URL manifest của chúng.
 order: 1
 nav: "@js-stack/micro"
 source: https://github.com/tv-stack/stack
 ---
 
-Một **host** (shell của ứng dụng TV) tải các **mini app** (remote của federation) được build và triển khai riêng, lúc chạy, từ URL `mf-manifest.json` của chúng. Host và các mini app dùng chung một bản của các singleton (`solid-js`, `@solidjs/web`, `@tvui-kit/*`, ...).
+Micro-frontend trên Module Federation cho mọi ứng dụng JavaScript. Một **host** (shell của ứng dụng) tải các **mini app** (remote của federation) được build và triển khai riêng, lúc chạy, từ URL `mf-manifest.json` của chúng. Host và các mini app dùng chung một bản runtime của framework (`solid-js`, `react`, `vue`, ...). API của host không phụ thuộc framework; một helper render mini app trong cây Solid. Ứng dụng TV bật một preset cho engine cũ: xem [Chạy trên TV và engine cũ](/micro/old-engines).
 
 ## Nó thêm gì cho runtime federation
 
@@ -15,11 +15,11 @@ Một **host** (shell của ứng dụng TV) tải các **mini app** (remote c�
 - **Lỗi và bản dự phòng**: lỗi có kiểu (`MicroError` với `code`), một entry dự phòng cho từng mini app hoặc cho cả host, hook `onError`. Xem [Lỗi](/micro/errors).
 - **Plugin**: một object mang cả các hook riêng của host quanh việc tải một mini app và bất kỳ hook nào của runtime federation (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), để một package khác có thể đổi URL, phục vụ từ cache cục bộ, kiểm tra chữ ký hoặc quay lại phiên bản cũ. [`@tv-stack/hot-update`](/hot-update/) là một plugin như vậy. Xem [Hook của plugin](/micro/plugin-hooks).
 - **Quy ước mini app**: `defineMiniApp` và một module `./entry` được expose (`@js-stack/micro/remote`). Xem [Mini app](/micro/mini-app).
-- **Preset build**: `@module-federation/vite` với các singleton lấy từ package.json, một manifest, và output cho Chromium 68 (`@js-stack/micro/vite`). Xem [Preset build](/micro/build-preset).
+- **Preset build**: `@module-federation/vite` với các singleton lấy từ package.json và một manifest (`@js-stack/micro/vite`). `preset: "tv"` thêm output cho Chromium 68 và polyfill. Xem [Preset build](/micro/build-preset).
 
 ## Khi nào nên dùng
 
-Dùng khi một ứng dụng TV gồm nhiều phần do các nhóm khác nhau build, kiểm thử và triển khai theo lịch riêng, trong khi ứng dụng cài từ store giữ nguyên: host được build không có remote nào và đăng ký chúng lúc chạy, nên một mini app được triển khai (và cập nhật) mà không phải build lại host.
+Dùng khi một ứng dụng (ứng dụng web, ứng dụng TV, ứng dụng desktop đóng gói) gồm nhiều phần do các nhóm khác nhau build, kiểm thử và triển khai theo lịch riêng, trong khi shell giữ nguyên: host được build không có remote nào và đăng ký chúng lúc chạy, nên một mini app được triển khai (và cập nhật) mà không phải build lại host.
 
 Có thể bạn không cần nó cho một ứng dụng duy nhất được build và phát hành thành một bundle: khi đó runtime federation (khoảng 21 KB min+gzip) và các request thêm không mang lại gì.
 
@@ -62,6 +62,7 @@ Mỗi phần tuỳ chọn là một subpath riêng, nên ứng dụng chỉ tr�
 | `@js-stack/micro/solid` | host, để render mini app trong Solid | thêm khoảng 80 B |
 | `@js-stack/micro/remote` | entry của mini app | khoảng 130 B (không kéo theo gì của phía host) |
 | `@js-stack/micro/vite` | `vite.config.js` (chỉ Node) | không gửi xuống trình duyệt |
+| `@js-stack/micro/polyfills` | mã nguồn của polyfill legacy, một chuỗi | thêm khoảng 380 B (preset TV nhúng nó vào `index.html`) |
 
 Runtime federation (`@module-federation/runtime`, khoảng 21 KB min+gzip) đã có sẵn trong mọi host: plugin build đặt nó vào. `pnpm size` trong repository đo các con số trên.
 
@@ -82,6 +83,6 @@ pnpm dev
 
 ## Yêu cầu {#requirements}
 
-- Các package chỉ có ESM, và dùng cú pháp và built-in mà Chromium 68 chạy được.
+- Các package chỉ có ESM, và dùng cú pháp và built-in mà Chromium 68 chạy được, nên chạy được cả trên trình duyệt hiện tại lẫn trên TV. Output của chính ứng dụng theo config Vite của nó, hoặc Chromium 68 với `preset: "tv"`.
 - Node 22.12 trở lên và pnpm 10 để phát triển repository; bất kỳ bundler nào hiểu `exports` của package để dùng các package (preset build dành cho Vite).
 - Các package chưa được phát hành lên npm.

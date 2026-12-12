@@ -58,7 +58,7 @@ Mini app được cập nhật bằng [`@tv-stack/hot-update`](/hot-update/mini-
 
 - Build bằng preset và tải `dist/` lên bất kỳ host tĩnh nào. Đưa cho host URL của `mf-manifest.json`.
 - Đặt `base` của Vite là URL tuyệt đối nơi các file được phục vụ (`https://cdn.example.com/news/1.4.0/`), để các chunk của nó tải từ đó chứ không từ origin của host.
-- Phục vụ với CORS (`Access-Control-Allow-Origin`) khi host chạy ở origin khác. Host đóng gói của ứng dụng TV thường ở `file://` hoặc một scheme riêng (gửi `Origin: null`), nên cho phép cả origin đó.
+- Phục vụ với CORS (`Access-Control-Allow-Origin`) khi host chạy ở origin khác. Host đóng gói (ứng dụng TV hoặc desktop) thường ở `file://` hoặc một scheme riêng (gửi `Origin: null`), nên cho phép cả origin đó.
 - Mỗi phiên bản một thư mục (`/news/1.4.0/`) giúp host đổi phiên bản bằng `update` và giữ các phiên bản cũ cho những host vẫn còn dùng.
 
 ## Dependency dùng chung

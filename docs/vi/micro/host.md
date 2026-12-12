@@ -4,7 +4,7 @@ description: Tạo host, đăng ký mini app, tải và mount chúng, và render
 order: 2
 ---
 
-Host là shell của ứng dụng TV. Nó được build không có remote nào: nó đăng ký mini app lúc chạy, theo tên và URL manifest.
+Host là shell của ứng dụng (trên TV, là ứng dụng cài từ store). Nó được build không có remote nào: nó đăng ký mini app lúc chạy, theo tên và URL manifest.
 
 ```ts
 import { createMicroHost } from "@js-stack/micro";
