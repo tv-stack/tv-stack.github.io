@@ -10,5 +10,21 @@
     },
     "tags": ["Solid 2", "TV · 1920×1080", "Remote + pointer", "@tvui-kit"],
     "source": "https://github.com/tv-stack/tvui"
+  },
+  {
+    "id": "stack",
+    "name": "stack",
+    "url": { "en": "/micro/", "vi": "/vi/micro/" },
+    "docs": [
+      { "name": "@tv-stack/micro", "url": { "en": "/micro/", "vi": "/vi/micro/" } },
+      { "name": "@tv-stack/hot-update", "url": { "en": "/hot-update/", "vi": "/vi/hot-update/" } }
+    ],
+    "logo": "/logos/stack.svg",
+    "description": {
+      "en": "Mini apps and hot updates for TV apps on webOS, Tizen and other TV engines, Chromium 68 and newer. @tv-stack/micro loads separately deployed mini apps on Module Federation; @tv-stack/hot-update ships signed, verified updates of them without a store release, and rolls back a version that does not start.",
+      "vi": "Mini app và cập nhật nóng cho ứng dụng TV trên webOS, Tizen và các engine TV khác, từ Chromium 68 trở lên. @tv-stack/micro tải các mini app triển khai riêng trên Module Federation; @tv-stack/hot-update đưa các bản cập nhật đã ký, đã kiểm tra tới TV mà không cần phát hành lại trên store, và tự quay lại khi một phiên bản không khởi động được."
+    },
+    "tags": ["Module Federation", "Chromium 68+", "Signed updates", "@tv-stack"],
+    "source": "https://github.com/tv-stack/stack"
   }
 ]

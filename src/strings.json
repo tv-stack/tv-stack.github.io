@@ -22,7 +22,16 @@
     "aboutApp": "About the app",
     "noApps": "No apps yet.",
     "notFoundTitle": "Page not found",
-    "notFoundText": "There is nothing at this address. The stacks and the apps are a click away."
+    "notFoundText": "There is nothing at this address. The stacks and the apps are a click away.",
+    "docsOverview": "Overview",
+    "docsPages": "Pages",
+    "docsToc": "On this page",
+    "docsPager": "Previous and next page",
+    "docsPrev": "Previous",
+    "docsNext": "Next",
+    "docsEdit": "Edit this page",
+    "docsCopy": "Copy",
+    "docsCopied": "Copied"
   },
   "vi": {
     "languageName": "Tiếng Việt",
@@ -47,6 +56,15 @@
     "aboutApp": "Giới thiệu ứng dụng",
     "noApps": "Chưa có ứng dụng nào.",
     "notFoundTitle": "Không tìm thấy trang",
-    "notFoundText": "Không có gì ở địa chỉ này. Các dự án và ứng dụng chỉ cách một cú nhấp."
+    "notFoundText": "Không có gì ở địa chỉ này. Các dự án và ứng dụng chỉ cách một cú nhấp.",
+    "docsOverview": "Tổng quan",
+    "docsPages": "Các trang",
+    "docsToc": "Trong trang này",
+    "docsPager": "Trang trước và trang sau",
+    "docsPrev": "Trang trước",
+    "docsNext": "Trang sau",
+    "docsEdit": "Sửa trang này",
+    "docsCopy": "Sao chép",
+    "docsCopied": "Đã chép"
   }
 }
