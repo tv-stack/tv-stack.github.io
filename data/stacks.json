@@ -91,8 +91,8 @@
     },
     "docs": true,
     "description": {
-      "en": "@js-stack/player plays YouTube and TikTok videos in any web page through their official embed players: one small API, opt-in providers, and no focus trap for TV remotes.",
-      "vi": "@js-stack/player phát video YouTube và TikTok trong mọi trang web qua trình phát nhúng chính thức của chúng: một API nhỏ, nhà cung cấp tuỳ chọn, và không giữ focus của remote TV."
+      "en": "@js-stack/player plays YouTube and TikTok videos through their official embed players, and your own MP4, HLS and DASH streams in a <video> with IMA ads: one small API, opt-in providers, and no focus trap for TV remotes.",
+      "vi": "@js-stack/player phát video YouTube và TikTok qua trình phát nhúng chính thức của chúng, và luồng MP4, HLS, DASH của bạn trong <video> kèm quảng cáo IMA: một API nhỏ, nhà cung cấp tuỳ chọn, và không giữ focus của remote TV."
     },
     "tags": [
       "YouTube",
