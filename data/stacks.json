@@ -121,5 +121,26 @@
       "@tv-stack/nativescript"
     ],
     "source": "https://github.com/tv-stack/stack/tree/main/packages/nativescript"
+  },
+  {
+    "id": "cli",
+    "name": "cli",
+    "url": {
+      "en": "/cli/",
+      "vi": "/vi/cli/"
+    },
+    "docs": true,
+    "logo": "/logos/cli.svg",
+    "description": {
+      "en": "@tv-stack/cli is tvs: one CLI to build, package, install and run tv-stack apps on Samsung Tizen (signed .wgt) and LG webOS (.ipk), with devices and a doctor for the SDK tools; on Apple TV it runs the @tv-stack/nativescript project (experimental).",
+      "vi": "@tv-stack/cli là tvs: một CLI để build, đóng gói, cài và chạy ứng dụng tv-stack trên Samsung Tizen (.wgt đã ký) và LG webOS (.ipk), kèm danh sách thiết bị và lệnh doctor cho các công cụ SDK; trên Apple TV nó chạy dự án @tv-stack/nativescript (thử nghiệm)."
+    },
+    "tags": [
+      "Tizen · webOS",
+      "Signed .wgt · .ipk",
+      "Apple TV (experimental)",
+      "@tv-stack/cli"
+    ],
+    "source": "https://github.com/tv-stack/stack/tree/main/packages/cli"
   }
 ]

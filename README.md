@@ -3,8 +3,8 @@
 The tv-stack organisation's homepage, https://tv-stack.github.io/: one card per stack, the
 gallery of every stack's apps at `/apps`, and the docs of the stack repository's packages at
 the site root: `@js-stack/micro` at `/micro/`, `@tv-stack/hot-update` at `/hot-update/`,
-`@js-stack/api` at `/api/`, `@js-stack/player` at `/player/` and `@tv-stack/nativescript` at
-`/nativescript/`.
+`@js-stack/api` at `/api/`, `@js-stack/player` at `/player/`, `@tv-stack/nativescript` at
+`/nativescript/` and `@tv-stack/cli` at `/cli/`.
 English, and Vietnamese under `/vi/`; light and dark.
 
 GitHub Pages serves the `main` branch as it is (Settings > Pages: Deploy from a branch, `main`,
@@ -57,7 +57,7 @@ Add an entry to `data/stacks.json`:
 ```
 
 `url` is one path, or one per language. A stack whose `url` is its docs built here (`docs/`) sets
-`"docs": true`: its button reads "Docs" instead of "Open" (`@js-stack/micro`, `@tv-stack/hot-update`, `@js-stack/api`, `@js-stack/player` and `@tv-stack/nativescript` each have such a card). `logo` (a square image), `tags` and `source` are optional;
+`"docs": true`: its button reads "Docs" instead of "Open" (`@js-stack/micro`, `@tv-stack/hot-update`, `@js-stack/api`, `@js-stack/player`, `@tv-stack/nativescript` and `@tv-stack/cli` each have such a card). `logo` (a square image), `tags` and `source` are optional;
 without a logo the card shows the name's first letters.
 
 ### Add an app
@@ -100,9 +100,9 @@ The query string and the `#fragment` are kept.
 
 ## Docs
 
-`docs/en/micro/`, `docs/en/hot-update/`, `docs/en/api/`, `docs/en/player/` and
-`docs/en/nativescript/` hold the docs of `@js-stack/micro`, `@tv-stack/hot-update`,
-`@js-stack/api`, `@js-stack/player` and `@tv-stack/nativescript`, and `docs/vi/` their Vietnamese translation. `docs/<lang>/<path>.md` becomes the page `/<path>` (English) or
+`docs/en/micro/`, `docs/en/hot-update/`, `docs/en/api/`, `docs/en/player/`,
+`docs/en/nativescript/` and `docs/en/cli/` hold the docs of `@js-stack/micro`, `@tv-stack/hot-update`,
+`@js-stack/api`, `@js-stack/player`, `@tv-stack/nativescript` and `@tv-stack/cli`, and `docs/vi/` their Vietnamese translation. `docs/<lang>/<path>.md` becomes the page `/<path>` (English) or
 `/vi/<path>`; an `index.md` is its folder's page (`docs/en/micro/index.md` is `/micro/`). All docs pages share one sidebar, one group per top
 folder.
 The pages are the long form of the package READMEs in tv-stack/stack: a change to an API, an
