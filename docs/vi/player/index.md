@@ -16,8 +16,8 @@ source: https://github.com/tv-stack/stack
 
 | Import                     | Kích thước (min+gzip, kèm phần lõi) |
 | -------------------------- | ----------------------------------- |
-| `@js-stack/player/youtube` | khoảng 2,4 KB                       |
-| `@js-stack/player/tiktok`  | khoảng 2,3 KB                       |
+| `@js-stack/player/youtube` | khoảng 2,5 KB                       |
+| `@js-stack/player/tiktok`  | khoảng 2,4 KB                       |
 
 ## Cài đặt
 
@@ -83,13 +83,15 @@ document.addEventListener("keydown", (event) => {
 | `loop`, ẩn thanh điều khiển | có                                 | có                                        |
 | URL đọc được               | `watch?v=`, `youtu.be/`, `/embed/`, `/shorts/`, `/live/` | `/@user/video/<id>`, `/player/v1/<id>`, `/embed/v2/<id>` |
 
-`player.capabilities` cho biết điều này lúc chạy. Lỗi đến dưới dạng `PlayerError` có `code`: `source`, `load`, `not-found`, `not-embeddable`, `autoplay`, `playback` hoặc `unknown`.
+`player.capabilities` cho biết điều này lúc chạy. Lỗi đến dưới dạng `PlayerError` có `code`: `source`, `load`, `not-found`, `not-embeddable`, `timeout`, `autoplay`, `playback` hoặc `unknown`.
+
+Nếu trình phát của nhà cung cấp chưa sẵn sàng sau `readyTimeout` mili giây (mặc định 15000; `0` để tắt), trình phát phát sự kiện `error` với code `timeout`. Nếu `ready` đến muộn thì vẫn chạy bình thường.
 
 ## Engine TV cũ và giới hạn {#limits}
 
-- Chưa thử trên TV thật. Mã của gói chạy trên Chromium 68; engine thời Chromium 38 cần chuyển mã sang ES5 kèm polyfill `Promise`.
-- Thứ chạy trong iframe là mã của YouTube hoặc TikTok, có thể không hỗ trợ engine cũ; trình phát nhúng của TikTok khó chạy được trên engine thời Chromium 38.
+- Engine TV được hỗ trợ bắt đầu từ Chromium 68 (webOS 5+, Tizen 5.5+). Không có bản build ES5: engine thời Chromium 38 không được hỗ trợ. Chưa thử trên TV thật.
+- Thứ chạy trong iframe là mã của YouTube hoặc TikTok, và có thể ngừng hỗ trợ engine cũ bất cứ lúc nào: hãy thử trên TV cũ nhất bạn hỗ trợ.
 - YouTube từ chối trang không gửi referrer (lỗi 152 và 153): ứng dụng TV đóng gói dạng file cục bộ có thể gặp `not-embeddable`; hãy thử trên thiết bị.
-- TikTok: không chỉnh được âm lượng (chỉ tắt tiếng), và không báo lỗi khi trang của nó không tải được: hãy tự đặt hẹn giờ cho `ready`.
+- TikTok: không chỉnh được âm lượng (chỉ tắt tiếng), và trình phát nhúng không báo lỗi khi trang của nó không tải được: `readyTimeout` lo việc đó.
 
 Tài liệu đầy đủ (tuỳ chọn, mọi thành phần, lỗi) là [README](https://github.com/tv-stack/stack/blob/main/packages/player/README.md) của gói.

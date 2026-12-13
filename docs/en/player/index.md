@@ -16,8 +16,8 @@ source: https://github.com/tv-stack/stack
 
 | Import                     | Size (min+gzip, with the core) |
 | -------------------------- | ------------------------------ |
-| `@js-stack/player/youtube` | about 2.4 KB                   |
-| `@js-stack/player/tiktok`  | about 2.3 KB                   |
+| `@js-stack/player/youtube` | about 2.5 KB                   |
+| `@js-stack/player/tiktok`  | about 2.4 KB                   |
 
 ## Install
 
@@ -83,13 +83,15 @@ document.addEventListener("keydown", (event) => {
 | `loop`, hide controls      | yes                                 | yes                                       |
 | URLs read                  | `watch?v=`, `youtu.be/`, `/embed/`, `/shorts/`, `/live/` | `/@user/video/<id>`, `/player/v1/<id>`, `/embed/v2/<id>` |
 
-`player.capabilities` says the same at run time. Errors come as a `PlayerError` with a `code`: `source`, `load`, `not-found`, `not-embeddable`, `autoplay`, `playback` or `unknown`.
+`player.capabilities` says the same at run time. Errors come as a `PlayerError` with a `code`: `source`, `load`, `not-found`, `not-embeddable`, `timeout`, `autoplay`, `playback` or `unknown`.
+
+If the provider's player is not ready within `readyTimeout` milliseconds (15000 by default; `0` turns it off), the player emits an `error` with code `timeout`. A late `ready` still works.
 
 ## Old TV engines and limits {#limits}
 
-- Not tested on TV hardware yet. The package's code runs on Chromium 68; Chromium 38-era engines need it transpiled to ES5 with a `Promise` polyfill.
-- What runs inside the iframe is YouTube's or TikTok's code, and may not support old engines; TikTok's embed is unlikely to work on Chromium 38-era engines.
+- Supported TV engines start at Chromium 68 (webOS 5+, Tizen 5.5+). There is no ES5 build: Chromium 38-era engines are not supported. Not tested on TV hardware yet.
+- What runs inside the iframe is YouTube's or TikTok's code, and may drop support for an old engine at any time: test on the oldest TV you support.
 - YouTube refuses pages that send no referrer (errors 152 and 153): a TV app packaged as local files may get `not-embeddable`; check on the device.
-- TikTok: no volume control (only mute), and no error when its page never loads: set your own timer on `ready`.
+- TikTok: no volume control (only mute), and no error from the embed when its page never loads: `readyTimeout` covers that.
 
 The full reference (options, every member, errors) is the package's [README](https://github.com/tv-stack/stack/blob/main/packages/player/README.md).
