@@ -6,12 +6,12 @@ nav: "@js-stack/player"
 source: https://github.com/tv-stack/stack
 ---
 
-`@js-stack/player` plays YouTube and TikTok videos in any web page through the platforms' **official embed players**: the YouTube IFrame Player API and TikTok's embed player (`tiktok.com/player/v1/<id>`) with its postMessage API. The video plays in the platform's own iframe, under its terms: no stream extraction, no download. Your own streams play in a `<video>`: MP4, HLS and DASH with DRM ([Streams](streams/)), with Google IMA ads over them ([Ads](ads/)). It needs no framework; hls.js and shaka-player are optional peers.
+`@js-stack/player` plays YouTube and TikTok videos in any web page through the platforms' **official embed players**: the YouTube IFrame Player API and TikTok's embed player (`tiktok.com/player/v1/<id>`) with its postMessage API. The video plays in the platform's own iframe, under its terms: no stream extraction, no download. Your own streams play in a `<video>`: MP4, HLS and DASH with DRM ([Streams](streams/)), with Google IMA ads over them ([Ads](ads/)). It needs no framework and has no dependencies: hls.js, Shaka Player and the IMA SDK load from a CDN at run time.
 
 ## What it gives you
 
 - **One API for all**: `createPlayer(element, { source, providers })` from a URL or `{ provider, id }`, then `play`, `pause`, `seek`, `mute`, `setVolume`, `destroy`, and the events `ready`, `play`, `pause`, `ended`, `timeupdate` and `error`.
-- **Opt-in providers**: `@js-stack/player/youtube`, `/tiktok`, `/mp4`, `/hls`, `/shaka`, and ads in `/ima`. An app bundles only the providers it passes in, and a provider's script, page or library loads only when a player of it is created.
+- **Opt-in providers, the player's plugins**: `@js-stack/player/youtube`, `/tiktok`, `/mp4`, `/hls`, `/shaka`, and ads in `/ima`. An app bundles only the providers it passes in, and a provider's script, page or library loads only when a player of it is created.
 - **For TV remotes**: the embed is out of the tab order, and when it takes focus the player gives it back. `toggle()` and `seekBy(delta)` are the OK and left/right keys.
 
 | Import                     | Size (min+gzip, with the core) | Loaded on first use                     |
@@ -19,8 +19,8 @@ source: https://github.com/tv-stack/stack
 | `@js-stack/player/youtube` | about 2.5 KB                   | YouTube's IFrame Player API             |
 | `@js-stack/player/tiktok`  | about 2.4 KB                   | TikTok's embed page                     |
 | `@js-stack/player/mp4`     | about 2.4 KB                   | nothing                                 |
-| `@js-stack/player/hls`     | about 2.7 KB                   | hls.js, unless the browser plays HLS    |
-| `@js-stack/player/shaka`   | about 2.6 KB                   | shaka-player                            |
+| `@js-stack/player/hls`     | about 2.9 KB                   | hls.js from jsDelivr, unless the browser plays HLS |
+| `@js-stack/player/shaka`   | about 2.8 KB                   | Shaka Player from jsDelivr              |
 | `@js-stack/player/ima`     | about 1.7 KB more              | Google's IMA SDK                        |
 
 ## Install
