@@ -56,6 +56,8 @@ export function readDocs(root, locales, defaultLocale) {
   return { byLocale, problems };
 }
 
+const isIndex = (p) => p.key.endsWith("/index");
+
 /** The sidebar: one group per top folder, each with its pages. */
 function sidebar(pages) {
   const groups = new Map();
@@ -64,7 +66,6 @@ function sidebar(pages) {
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(p);
   }
-  const isIndex = (p) => p.key.endsWith("/index");
   return [...groups.entries()]
     .map(([group, list]) => ({
       group,

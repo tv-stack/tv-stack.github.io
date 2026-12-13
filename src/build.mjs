@@ -67,7 +67,6 @@ if (problems.length) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const prefix = (l) => (l === DEFAULT ? "" : `/${l}`);
 const pick = (v, l) => (v && typeof v === "object" ? v[l] ?? v[DEFAULT] : v);
-const stackOf = (id) => stacks.find((s) => s.id === id);
 
 // The light / dark choice: "theme" in localStorage holds "light", "dark" or "system", the same key
 // and values the tv-ui site uses, so one choice carries across the whole origin.
@@ -277,7 +276,7 @@ if (check && stale.length) {
 // Internal links: every href and src on this origin must name a file this build writes, except
 // under the path of a stack whose site is built elsewhere (tv-ui: its own repository checks it). A
 // #fragment must name an id on the page it points at.
-const own = new Set([...files.keys()]);
+const own = new Set(files.keys());
 const builtHere = (s) => [...own].some((f) => `/${f}`.startsWith(s));
 const elsewhere = stacks.map((s) => pick(s.url, DEFAULT)).filter((u) => u.startsWith("/") && !builtHere(u));
 const fileOf = (p) => {
