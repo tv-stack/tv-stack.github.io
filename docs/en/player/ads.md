@@ -1,21 +1,20 @@
 ---
 title: Ads
-description: VAST and VMAP ads from the Google IMA SDK over the MP4, HLS and Shaka providers, with fallback to the content, and what IMA does on a TV.
+description: VAST and VMAP ads from the Google IMA SDK over the MP4, HLS and Shaka plugins, with fallback to the content, and what IMA does on a TV.
 order: 3
 ---
 
-`withIma(provider, options)` from `@js-stack/player/ima` puts ads from the Google IMA SDK for HTML5 over a `<video>` provider: `mp4`, `hls` or `shaka`. The SDK loads from `https://imasdk.googleapis.com/js/sdkloader/ima3.js` when the first player with ads is created. It is never bundled.
+The `ima(options)` plugin from `@js-stack/player/ima`, added with `player.use`, puts ads from the Google IMA SDK for HTML5 over whichever `<video>` plugin plays the source: `mp4()`, `hls()` or `shaka()`. The SDK loads from `https://imasdk.googleapis.com/js/sdkloader/ima3.js` when the first source with ads is ready. It is never bundled.
 
 ```js
 import { createPlayer } from "@js-stack/player";
 import { hls } from "@js-stack/player/hls";
-import { withIma } from "@js-stack/player/ima";
+import { ima } from "@js-stack/player/ima";
 
-const player = createPlayer(element, {
-  source: "https://cdn.example.com/live/master.m3u8",
-  providers: [withIma(hls, { adTagUrl: "https://pubads.g.doubleclick.net/gampad/ads?..." })],
-  autoplay: true,
-});
+const player = createPlayer(element, { autoplay: true })
+  .use(hls())
+  .use(ima({ adTagUrl: "https://pubads.g.doubleclick.net/gampad/ads?..." }))
+  .load("https://cdn.example.com/live/master.m3u8");
 player.on("ad", (event) => {
   if (event.type === "break-start") hideControls();
   else if (event.type === "break-end") showControls();
@@ -41,7 +40,7 @@ player.on("ad", (event) => {
 
 ## Ad errors never block the content {#errors}
 
-The SDK not loading (offline, an ad blocker), an empty or broken ad tag, an ad that does not play, or no answer within `timeout`: each gives an `ad` event of type `error`, carrying a `PlayerError` with code `ad`, and the content plays. These are never `error` events. A provider in an iframe (YouTube, TikTok) cannot carry IMA ads: `withIma` reports an ad error and plays the content.
+The SDK not loading (offline, an ad blocker), an empty or broken ad tag, an ad that does not play, or no answer within `timeout`: each gives an `ad` event of type `error`, carrying a `PlayerError` with code `ad`, and the content plays. These are never `error` events. A source in an iframe (YouTube, TikTok) cannot carry IMA ads: it plays without them, with no `ad` event, and the SDK is not loaded.
 
 ## On a TV {#tv}
 

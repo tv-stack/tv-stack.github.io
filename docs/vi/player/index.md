@@ -1,6 +1,6 @@
 ---
 title: "@js-stack/player"
-description: Một API phát video nhỏ trên các trình phát nhúng chính thức của YouTube và TikTok và phần tử <video> (MP4, HLS, DASH có DRM), có quảng cáo IMA, mỗi nhà cung cấp là phần tuỳ chọn, không giữ focus của remote TV.
+description: Một API phát video nhỏ trên các trình phát nhúng chính thức của YouTube và TikTok và phần tử <video> (MP4, HLS, DASH có DRM), có quảng cáo IMA, mỗi plugin là phần tuỳ chọn, không giữ focus của remote TV.
 order: 4
 nav: "@js-stack/player"
 source: https://github.com/tv-stack/stack
@@ -10,17 +10,17 @@ source: https://github.com/tv-stack/stack
 
 ## Nó cho bạn những gì
 
-- **Một API cho tất cả**: `createPlayer(element, { source, providers })` từ một URL hoặc `{ provider, id }`, rồi `play`, `pause`, `seek`, `mute`, `setVolume`, `destroy`, và các sự kiện `ready`, `play`, `pause`, `ended`, `timeupdate` và `error`.
-- **Nhà cung cấp tuỳ chọn, plugin của trình phát**: `@js-stack/player/youtube`, `/tiktok`, `/mp4`, `/hls`, `/shaka`, và quảng cáo ở `/ima`. Ứng dụng chỉ đóng gói những nhà cung cấp nó truyền vào, và script, trang hay thư viện của một nhà cung cấp chỉ được tải khi tạo trình phát của nó.
+- **Một API cho tất cả**: `createPlayer(element, options)`, thêm các plugin nó có thể dùng bằng `.use(plugin)`, và phát một URL hoặc `{ provider, id }` bằng `.load(source)`; rồi `play`, `pause`, `seek`, `mute`, `setVolume`, `destroy`, và các sự kiện `ready`, `play`, `pause`, `ended`, `timeupdate` và `error`.
+- **Plugin tuỳ chọn**: `youtube()` từ `@js-stack/player/youtube`, `tiktok()`, `mp4()`, `hls()`, `shaka()` từ `/tiktok`, `/mp4`, `/hls`, `/shaka`, và quảng cáo, `ima()`, từ `/ima`. Ứng dụng chỉ đóng gói những plugin nó import, và script, trang hay thư viện của một plugin chỉ được tải khi một nguồn của nó được tải.
 - **Cho remote TV**: iframe nhúng nằm ngoài thứ tự tab, và khi nó lấy focus thì trình phát trả focus lại. `toggle()` và `seekBy(delta)` là phím OK và phím trái/phải.
 
 | Import                     | Kích thước (min+gzip, kèm phần lõi) | Tải khi dùng lần đầu                  |
 | -------------------------- | ----------------------------------- | ------------------------------------- |
-| `@js-stack/player/youtube` | khoảng 2,5 KB                       | IFrame Player API của YouTube         |
-| `@js-stack/player/tiktok`  | khoảng 2,4 KB                       | trang nhúng của TikTok                |
-| `@js-stack/player/mp4`     | khoảng 2,4 KB                       | không gì cả                           |
-| `@js-stack/player/hls`     | khoảng 2,9 KB                       | hls.js từ jsDelivr, trừ khi trình duyệt tự phát HLS |
-| `@js-stack/player/shaka`   | khoảng 2,8 KB                       | Shaka Player từ jsDelivr              |
+| `@js-stack/player/youtube` | khoảng 2,8 KB                       | IFrame Player API của YouTube         |
+| `@js-stack/player/tiktok`  | khoảng 2,7 KB                       | trang nhúng của TikTok                |
+| `@js-stack/player/mp4`     | khoảng 2,6 KB                       | không gì cả                           |
+| `@js-stack/player/hls`     | khoảng 3,1 KB                       | hls.js từ jsDelivr, trừ nơi không có Media Source (Safari trên iOS) |
+| `@js-stack/player/shaka`   | khoảng 3,0 KB                       | Shaka Player từ jsDelivr              |
 | `@js-stack/player/ima`     | thêm khoảng 1,7 KB                  | IMA SDK của Google                    |
 
 ## Cài đặt
@@ -28,6 +28,28 @@ source: https://github.com/tv-stack/stack
 ```bash
 pnpm add @js-stack/player
 ```
+
+## Plugin và nguồn {#plugins}
+
+Tạo một trình phát, thêm các plugin nó có thể dùng, rồi tải một nguồn. `use` và `load` trả về chính trình phát, nên có thể nối chuỗi:
+
+```js
+import { createPlayer } from "@js-stack/player";
+import { hls } from "@js-stack/player/hls";
+import { ima } from "@js-stack/player/ima";
+
+const player = createPlayer(element, { autoplay: true })
+  .use(hls())
+  .use(ima({ adTagUrl }))
+  .load("https://cdn.example.com/live/master.m3u8");
+```
+
+- Mỗi plugin là một lời gọi hàm tạo: `youtube()`, `tiktok()`, `mp4()`, `hls(options?)`, `shaka(options?)` và `ima(options)`. Plugin trùng tên với một plugin đang dùng sẽ thay thế nó.
+- Plugin video được thêm trước tiên mà đọc được URL sẽ phát nó. Plugin quảng cáo áp dụng cho plugin video nào đang phát nguồn; trên YouTube hoặc TikTok nó không làm gì và không tải gì.
+- `load` ném một `PlayerError` với code `source` khi không plugin nào đang dùng đọc được nguồn. Gọi `load` lần nữa sẽ phát video tiếp theo trong cùng phần tử: video hiện tại bị huỷ, các listener vẫn giữ.
+- Các lệnh gọi trước lần `load` đầu tiên sẽ chờ nó.
+
+Phiên bản đầu nhận `createPlayer(element, { source, providers: [youtube] })`; nay là `createPlayer(element).use(youtube()).load(source)`.
 
 ## YouTube
 
@@ -37,12 +59,9 @@ pnpm add @js-stack/player
 import { createPlayer } from "@js-stack/player";
 import { youtube } from "@js-stack/player/youtube";
 
-const player = createPlayer(document.getElementById("trailer"), {
-  source: { provider: "youtube", id: trailer.key },
-  providers: [youtube],
-  autoplay: true,
-  controls: false,
-});
+const player = createPlayer(document.getElementById("trailer"), { autoplay: true, controls: false })
+  .use(youtube())
+  .load({ provider: "youtube", id: trailer.key });
 player.on("ended", () => closeTrailer());
 player.on("error", (error) => showMessage(error.message));
 ```
@@ -53,12 +72,9 @@ player.on("error", (error) => showMessage(error.message));
 import { createPlayer } from "@js-stack/player";
 import { tiktok } from "@js-stack/player/tiktok";
 
-const player = createPlayer(element, {
-  source: "https://www.tiktok.com/@scout2015/video/6718335390845095173",
-  providers: [tiktok],
-  autoplay: true,
-  muted: true,
-});
+const player = createPlayer(element, { autoplay: true, muted: true })
+  .use(tiktok())
+  .load("https://www.tiktok.com/@scout2015/video/6718335390845095173");
 player.on("timeupdate", ({ currentTime, duration }) => updateProgress(currentTime / duration));
 ```
 

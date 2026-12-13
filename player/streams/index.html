@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streams · @js-stack/player · tv-stack</title>
-<meta name="description" content="Your own MP4, HLS and DASH streams in a &lt;video&gt; element, with hls.js, native HLS or Shaka Player, and DRM.">
+<meta name="description" content="Your own MP4, HLS and DASH streams in a &lt;video&gt; element, with hls.js or Shaka Player, and DRM.">
 <link rel="canonical" href="https://tv-stack.github.io/player/streams"><link rel="alternate" hreflang="en" href="https://tv-stack.github.io/player/streams"><link rel="alternate" hreflang="vi" href="https://tv-stack.github.io/vi/player/streams">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
@@ -147,39 +147,39 @@ h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;lin
 <details class="mobile-nav"><summary>Pages</summary><nav><div class="side-group"><div class="kicker">@js-stack/micro</div><ul><li><a href="/micro/">Overview</a></li><li><a href="/micro/install">Install</a></li><li><a href="/micro/host">Host</a></li><li><a href="/micro/mini-app">Mini app</a></li><li><a href="/micro/build-preset">Build preset</a></li><li><a href="/micro/plugin-hooks">Plugin hooks</a></li><li><a href="/micro/compat">Compat rules</a></li><li><a href="/micro/errors">Errors</a></li><li><a href="/micro/old-engines">Running on TVs and old engines</a></li><li><a href="/micro/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/hot-update/">Overview</a></li><li><a href="/hot-update/how-it-works">How it fits together</a></li><li><a href="/hot-update/shell">Shell</a></li><li><a href="/hot-update/mini-app-build">Mini app build</a></li><li><a href="/hot-update/releases">Releases and the CLI</a></li><li><a href="/hot-update/keys">Keys and rotation</a></li><li><a href="/hot-update/channels">Channels, rollout and kill switch</a></li><li><a href="/hot-update/launch">Choosing the version at launch</a></li><li><a href="/hot-update/verification">How every chunk is verified</a></li><li><a href="/hot-update/signatures">Signatures and hashes</a></li><li><a href="/hot-update/storage">Storage</a></li><li><a href="/hot-update/platforms">Platforms</a></li><li><a href="/hot-update/store-policies">Store policies</a></li><li><a href="/hot-update/old-engines">Old TV engines</a></li><li><a href="/hot-update/statuses">Statuses and errors</a></li><li><a href="/hot-update/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/api</div><ul><li><a href="/api/">Overview</a></li><li><a href="/api/requests">Requests</a></li><li><a href="/api/clients">Clients</a></li><li><a href="/api/errors">Errors</a></li><li><a href="/api/auth">Auth</a></li><li><a href="/api/solid">Solid</a></li><li><a href="/api/runtimes">Runtimes</a></li><li><a href="/api/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/player</div><ul><li><a href="/player/">Overview</a></li><li><a href="/player/streams" aria-current="page">Streams</a></li><li><a href="/player/ads">Ads</a></li></ul></div></nav></details>
 <div class="kicker">@js-stack/player</div>
 <h1>Streams</h1>
-<p class="standfirst">Your own MP4, HLS and DASH streams in a &lt;video&gt; element, with hls.js, native HLS or Shaka Player, and DRM.</p>
+<p class="standfirst">Your own MP4, HLS and DASH streams in a &lt;video&gt; element, with hls.js or Shaka Player, and DRM.</p>
 <details class="mobile-toc"><summary>On this page</summary><ul><li class="l2"><a href="#libraries">Libraries from a CDN</a></li><li class="l2"><a href="#mp4">MP4</a></li><li class="l2"><a href="#hls">HLS</a></li><li class="l2"><a href="#shaka">Shaka (DASH, HLS, DRM)</a></li><li class="l2"><a href="#capabilities">What each one does</a></li><li class="l2"><a href="#limits">Limits</a></li></ul></details>
-<p>The stream providers play a URL your app is allowed to play in the browser's own <code>&lt;video&gt;</code> element, with the same API and events as the YouTube and TikTok providers. The URL is the source's id, and <code>params</code> become attributes of the video (<code>poster</code>, <code>crossorigin</code>, <code>preload</code>).</p>
+<p>The stream plugins play a URL your app is allowed to play in the browser's own <code>&lt;video&gt;</code> element, with the same API and events as the YouTube and TikTok providers. The URL is the source's id, and <code>params</code> become attributes of the video (<code>poster</code>, <code>crossorigin</code>, <code>preload</code>).</p>
 <pre data-lang="bash"><code>pnpm add @js-stack/player</code></pre>
 <h2 id="libraries"><a class="anchor" href="#libraries">Libraries from a CDN</a></h2>
-<p>hls.js and Shaka Player are not npm dependencies. Their provider adds one <code>&lt;script&gt;</code> tag when the first player that needs it is created (several players at once still add one tag), and uses the global it defines (<code>window.Hls</code>, <code>window.shaka</code>). A global already on the page is used as it is, with no tag. A script that fails to load (offline, blocked) gives an <code>error</code> with code <code>load</code>, and the next player tries again.</p>
-<div class="table"><table><thead><tr><th>Library</th><th>Default URL (pinned version, jsDelivr)</th><th>Override</th></tr></thead><tbody><tr><td data-label="Library">hls.js</td><td data-label="Default URL (pinned version, jsDelivr)"><code>https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js</code> (<code>HLS_JS_URL</code>)</td><td data-label="Override"><code>createHls({ url })</code></td></tr><tr><td data-label="Library">Shaka Player</td><td data-label="Default URL (pinned version, jsDelivr)"><code>https://cdn.jsdelivr.net/npm/shaka-player@5.3.8/dist/shaka-player.compiled.js</code> (<code>SHAKA_URL</code>)</td><td data-label="Override"><code>createShaka({ url })</code></td></tr></tbody></table></div>
-<p>A packaged TV app (Tizen <code>.wgt</code>, webOS <code>.ipk</code>) that should not depend on a CDN ships its own copy and points the provider at it:</p>
-<pre data-lang="js"><code><span class="k">const</span> hls = createHls({ url: <span class="s">&quot;vendor/hls.min.js&quot;</span> });
-<span class="k">const</span> shaka = createShaka({ url: <span class="s">&quot;vendor/shaka-player.dash.js&quot;</span> }); <span class="c">// the DASH-only build</span></code></pre>
+<p>hls.js and Shaka Player are not npm dependencies. Their plugin adds one <code>&lt;script&gt;</code> tag when the first source that needs it is loaded (several players at once still add one tag), and uses the global it defines (<code>window.Hls</code>, <code>window.shaka</code>). A global already on the page is used as it is, with no tag. A script that fails to load (offline, blocked) gives an <code>error</code> with code <code>load</code>, and the next player tries again.</p>
+<div class="table"><table><thead><tr><th>Library</th><th>Default URL (pinned version, jsDelivr)</th><th>Override</th></tr></thead><tbody><tr><td data-label="Library">hls.js</td><td data-label="Default URL (pinned version, jsDelivr)"><code>https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.js</code> (<code>HLS_JS_URL</code>)</td><td data-label="Override"><code>hls({ url })</code></td></tr><tr><td data-label="Library">Shaka Player</td><td data-label="Default URL (pinned version, jsDelivr)"><code>https://cdn.jsdelivr.net/npm/shaka-player@5.3.8/dist/shaka-player.compiled.js</code> (<code>SHAKA_URL</code>)</td><td data-label="Override"><code>shaka({ url })</code></td></tr></tbody></table></div>
+<p>A packaged TV app (Tizen <code>.wgt</code>, webOS <code>.ipk</code>) that should not depend on a CDN ships its own copy and points the plugin at it:</p>
+<pre data-lang="js"><code>player.use(hls({ url: <span class="s">&quot;vendor/hls.min.js&quot;</span> }));
+player.use(shaka({ url: <span class="s">&quot;vendor/shaka-player.dash.js&quot;</span> })); <span class="c">// the DASH-only build</span></code></pre>
 <p><code>loadHlsJs(url?)</code> and <code>loadShaka(url?)</code> load a library ahead of time. With a Content-Security-Policy, allow <code>cdn.jsdelivr.net</code> in <code>script-src</code>, or self-host.</p>
 <h2 id="mp4"><a class="anchor" href="#mp4">MP4</a></h2>
 <p>Progressive files the browser plays (<code>.mp4</code>, <code>.m4v</code>, <code>.webm</code>, <code>.mov</code>, <code>.ogv</code>):</p>
 <pre data-lang="js"><code><span class="k">import</span> { createPlayer } <span class="k">from</span> <span class="s">&quot;@js-stack/player&quot;</span>;
 <span class="k">import</span> { mp4 } <span class="k">from</span> <span class="s">&quot;@js-stack/player/mp4&quot;</span>;
 
-<span class="k">const</span> player = createPlayer(element, {
-  source: <span class="s">&quot;https://cdn.example.com/movie.mp4&quot;</span>,
-  providers: [mp4],
-  params: { poster: <span class="s">&quot;/poster.jpg&quot;</span> },
-});</code></pre>
+<span class="k">const</span> player = createPlayer(element, { params: { poster: <span class="s">&quot;/poster.jpg&quot;</span> } })
+  .use(mp4())
+  .load(<span class="s">&quot;https://cdn.example.com/movie.mp4&quot;</span>);</code></pre>
 <h2 id="hls"><a class="anchor" href="#hls">HLS</a></h2>
-<pre data-lang="js"><code><span class="k">import</span> { hls, createHls } <span class="k">from</span> <span class="s">&quot;@js-stack/player/hls&quot;</span>;
+<pre data-lang="js"><code><span class="k">import</span> { hls } <span class="k">from</span> <span class="s">&quot;@js-stack/player/hls&quot;</span>;
 
-createPlayer(element, { source: <span class="s">&quot;https://cdn.example.com/live/master.m3u8&quot;</span>, providers: [hls] });
+createPlayer(element).use(hls()).load(<span class="s">&quot;https://cdn.example.com/live/master.m3u8&quot;</span>);
 
 <span class="c">// hls.js options, and the instance before the stream loads.</span>
-<span class="k">const</span> tunedHls = createHls({ config: { maxBufferLength: 30 }, setup: (instance) =&gt; {} });</code></pre>
-<p>When <code>video.canPlayType(&quot;application/vnd.apple.mpegurl&quot;)</code> says the browser plays HLS itself (Safari, many TV engines), <code>hls</code> uses it and loads nothing. Otherwise it loads hls.js. <code>createHls({ native: false })</code> always uses hls.js where the browser has Media Source Extensions. A browser with neither gets an <code>error</code> with code <code>load</code>.</p>
+createPlayer(element)
+  .use(hls({ config: { maxBufferLength: 30 }, setup: (instance) =&gt; {} }))
+  .load(<span class="s">&quot;https://cdn.example.com/live/master.m3u8&quot;</span>);</code></pre>
+<p><code>hls()</code> plays with hls.js wherever the browser has Media Source (<code>window.MediaSource</code>), TV engines included. Only a browser without it, such as iOS Safari, plays with its own HLS, and then hls.js is not loaded. A browser with neither gets an <code>error</code> with code <code>load</code>.</p>
 <h2 id="shaka"><a class="anchor" href="#shaka">Shaka (DASH, HLS, DRM)</a></h2>
-<pre data-lang="js"><code><span class="k">import</span> { createShaka } <span class="k">from</span> <span class="s">&quot;@js-stack/player/shaka&quot;</span>;
+<pre data-lang="js"><code><span class="k">import</span> { shaka } <span class="k">from</span> <span class="s">&quot;@js-stack/player/shaka&quot;</span>;
 
-<span class="k">const</span> shaka = createShaka({
+<span class="k">const</span> drm = shaka({
   config: {
     drm: {
       servers: {
@@ -194,10 +194,10 @@ createPlayer(element, { source: <span class="s">&quot;https://cdn.example.com/li
     });
   },
 });
-createPlayer(element, { source: <span class="s">&quot;https://cdn.example.com/movie.mpd&quot;</span>, providers: [shaka] });</code></pre>
-<p><code>config</code> goes to Shaka's <code>player.configure</code> as it is, so every Shaka option works, DRM included. <code>setup</code> gets the Shaka player once it is attached, before the stream loads. Shaka reads <code>.mpd</code> and <code>.m3u8</code> URLs: pass it before <code>hls</code> to play HLS with Shaka.</p>
+createPlayer(element).use(drm).load(<span class="s">&quot;https://cdn.example.com/movie.mpd&quot;</span>);</code></pre>
+<p><code>config</code> goes to Shaka's <code>player.configure</code> as it is, so every Shaka option works, DRM included. <code>setup</code> gets the Shaka player once it is attached, before the stream loads. Shaka reads <code>.mpd</code> and <code>.m3u8</code> URLs: add it before <code>hls()</code> to play HLS with Shaka.</p>
 <h2 id="capabilities"><a class="anchor" href="#capabilities">What each one does</a></h2>
-<div class="table"><table><thead><tr><th>Feature</th><th>MP4</th><th>HLS</th><th>Shaka</th></tr></thead><tbody><tr><td data-label="Feature">Plays</td><td data-label="MP4">progressive files</td><td data-label="HLS">HLS: native when the browser has it, else hls.js</td><td data-label="Shaka">DASH and HLS</td></tr><tr><td data-label="Feature">Loads</td><td data-label="MP4">nothing</td><td data-label="HLS">hls.js by a <code>&lt;script&gt;</code> at the first player that needs it</td><td data-label="Shaka">Shaka Player by a <code>&lt;script&gt;</code> at the first player</td></tr><tr><td data-label="Feature">DRM</td><td data-label="MP4">no</td><td data-label="HLS">hls.js <code>drmSystems</code> in <code>config</code>; native: the platform's</td><td data-label="Shaka">Widevine, PlayReady, FairPlay: <code>config.drm</code></td></tr><tr><td data-label="Feature">Errors</td><td data-label="MP4"><code>load</code> (network, not found), <code>playback</code></td><td data-label="HLS"><code>load</code> (network), <code>drm</code> (key system), <code>playback</code> (media, after one recovery)</td><td data-label="Shaka"><code>load</code> (network), <code>drm</code>, <code>playback</code></td></tr><tr><td data-label="Feature">Live</td><td data-label="MP4">-</td><td data-label="HLS">yes (<code>duration</code> is 0)</td><td data-label="Shaka">yes (<code>duration</code> is 0)</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Feature</th><th>MP4</th><th>HLS</th><th>Shaka</th></tr></thead><tbody><tr><td data-label="Feature">Plays</td><td data-label="MP4">progressive files</td><td data-label="HLS">HLS with hls.js; native only without Media Source (iOS Safari)</td><td data-label="Shaka">DASH and HLS</td></tr><tr><td data-label="Feature">Loads</td><td data-label="MP4">nothing</td><td data-label="HLS">hls.js by a <code>&lt;script&gt;</code> at the first source that needs it</td><td data-label="Shaka">Shaka Player by a <code>&lt;script&gt;</code> at the first source</td></tr><tr><td data-label="Feature">DRM</td><td data-label="MP4">no</td><td data-label="HLS">hls.js <code>drmSystems</code> in <code>config</code>; native: the platform's</td><td data-label="Shaka">Widevine, PlayReady, FairPlay: <code>config.drm</code></td></tr><tr><td data-label="Feature">Errors</td><td data-label="MP4"><code>load</code> (network, not found), <code>playback</code></td><td data-label="HLS"><code>load</code> (network), <code>drm</code> (key system), <code>playback</code> (media, after one recovery)</td><td data-label="Shaka"><code>load</code> (network), <code>drm</code>, <code>playback</code></td></tr><tr><td data-label="Feature">Live</td><td data-label="MP4">-</td><td data-label="HLS">yes (<code>duration</code> is 0)</td><td data-label="Shaka">yes (<code>duration</code> is 0)</td></tr></tbody></table></div>
 <p>All three do play, pause, seek, mute, <code>setVolume</code>, <code>timeupdate</code>, <code>ended</code>, <code>start</code>, <code>loop</code> and <code>controls</code> (the browser's own). <code>player.video</code> is the <code>&lt;video&gt;</code> element once ready.</p>
 <h2 id="limits"><a class="anchor" href="#limits">Limits</a></h2>
 <ul><li>hls.js and Shaka Player are not ours: check that the versions you load support your oldest TV. Shaka tests Tizen and webOS; hls.js needs Media Source Extensions.</li><li>Not tested on TV hardware yet, and DRM streams are not tested here beyond passing the config through.</li></ul>

@@ -1,21 +1,20 @@
 ---
 title: Quảng cáo
-description: Quảng cáo VAST và VMAP từ Google IMA SDK trên các nhà cung cấp MP4, HLS và Shaka, quay về nội dung khi lỗi, và IMA làm gì trên TV.
+description: Quảng cáo VAST và VMAP từ Google IMA SDK trên các plugin MP4, HLS và Shaka, quay về nội dung khi lỗi, và IMA làm gì trên TV.
 order: 3
 ---
 
-`withIma(provider, options)` từ `@js-stack/player/ima` đặt quảng cáo từ Google IMA SDK cho HTML5 lên một nhà cung cấp `<video>`: `mp4`, `hls` hoặc `shaka`. SDK được tải từ `https://imasdk.googleapis.com/js/sdkloader/ima3.js` khi tạo trình phát có quảng cáo đầu tiên. Nó không bao giờ được đóng gói vào ứng dụng.
+Plugin `ima(options)` từ `@js-stack/player/ima`, thêm bằng `player.use`, đặt quảng cáo từ Google IMA SDK cho HTML5 lên plugin `<video>` nào đang phát nguồn: `mp4()`, `hls()` hoặc `shaka()`. SDK được tải từ `https://imasdk.googleapis.com/js/sdkloader/ima3.js` khi nguồn có quảng cáo đầu tiên sẵn sàng. Nó không bao giờ được đóng gói vào ứng dụng.
 
 ```js
 import { createPlayer } from "@js-stack/player";
 import { hls } from "@js-stack/player/hls";
-import { withIma } from "@js-stack/player/ima";
+import { ima } from "@js-stack/player/ima";
 
-const player = createPlayer(element, {
-  source: "https://cdn.example.com/live/master.m3u8",
-  providers: [withIma(hls, { adTagUrl: "https://pubads.g.doubleclick.net/gampad/ads?..." })],
-  autoplay: true,
-});
+const player = createPlayer(element, { autoplay: true })
+  .use(hls())
+  .use(ima({ adTagUrl: "https://pubads.g.doubleclick.net/gampad/ads?..." }))
+  .load("https://cdn.example.com/live/master.m3u8");
 player.on("ad", (event) => {
   if (event.type === "break-start") hideControls();
   else if (event.type === "break-end") showControls();
@@ -41,7 +40,7 @@ player.on("ad", (event) => {
 
 ## Lỗi quảng cáo không bao giờ chặn nội dung {#errors}
 
-SDK không tải được (mất mạng, trình chặn quảng cáo), ad tag rỗng hoặc hỏng, quảng cáo không phát được, hoặc không có phản hồi trong `timeout`: mỗi trường hợp cho một sự kiện `ad` kiểu `error`, mang một `PlayerError` có code `ad`, và nội dung vẫn phát. Đây không bao giờ là sự kiện `error`. Nhà cung cấp chạy trong iframe (YouTube, TikTok) không thể có quảng cáo IMA: `withIma` báo lỗi quảng cáo và phát nội dung.
+SDK không tải được (mất mạng, trình chặn quảng cáo), ad tag rỗng hoặc hỏng, quảng cáo không phát được, hoặc không có phản hồi trong `timeout`: mỗi trường hợp cho một sự kiện `ad` kiểu `error`, mang một `PlayerError` có code `ad`, và nội dung vẫn phát. Đây không bao giờ là sự kiện `error`. Nguồn chạy trong iframe (YouTube, TikTok) không thể có quảng cáo IMA: nó phát không có quảng cáo, không có sự kiện `ad`, và SDK không được tải.
 
 ## Trên TV {#tv}
 
