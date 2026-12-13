@@ -1,0 +1,95 @@
+---
+title: "@js-stack/player"
+description: A small video player API over the official YouTube and TikTok embed players, with opt-in providers and no focus trap for TV remotes.
+order: 4
+nav: "@js-stack/player"
+source: https://github.com/tv-stack/stack
+---
+
+`@js-stack/player` plays YouTube and TikTok videos in any web page through the platforms' **official embed players**: the YouTube IFrame Player API and TikTok's embed player (`tiktok.com/player/v1/<id>`) with its postMessage API. The video plays in the platform's own iframe, under its terms: no stream extraction, no download. It needs no framework and has no dependencies.
+
+## What it gives you
+
+- **One API for both**: `createPlayer(element, { source, providers })` from a URL or `{ provider, id }`, then `play`, `pause`, `seek`, `mute`, `setVolume`, `destroy`, and the events `ready`, `play`, `pause`, `ended`, `timeupdate` and `error`.
+- **Opt-in providers**: `@js-stack/player/youtube` and `@js-stack/player/tiktok`. An app bundles only the providers it passes in, and a provider's script or page loads only when a player of it is created.
+- **For TV remotes**: the embed is out of the tab order, and when it takes focus the player gives it back. `toggle()` and `seekBy(delta)` are the OK and left/right keys.
+
+| Import                     | Size (min+gzip, with the core) |
+| -------------------------- | ------------------------------ |
+| `@js-stack/player/youtube` | about 2.4 KB                   |
+| `@js-stack/player/tiktok`  | about 2.3 KB                   |
+
+## Install
+
+```bash
+pnpm add @js-stack/player
+```
+
+## YouTube
+
+A TMDB trailer's `key` is a YouTube video id:
+
+```js
+import { createPlayer } from "@js-stack/player";
+import { youtube } from "@js-stack/player/youtube";
+
+const player = createPlayer(document.getElementById("trailer"), {
+  source: { provider: "youtube", id: trailer.key },
+  providers: [youtube],
+  autoplay: true,
+  controls: false,
+});
+player.on("ended", () => closeTrailer());
+player.on("error", (error) => showMessage(error.message));
+```
+
+## TikTok
+
+```js
+import { createPlayer } from "@js-stack/player";
+import { tiktok } from "@js-stack/player/tiktok";
+
+const player = createPlayer(element, {
+  source: "https://www.tiktok.com/@scout2015/video/6718335390845095173",
+  providers: [tiktok],
+  autoplay: true,
+  muted: true,
+});
+player.on("timeupdate", ({ currentTime, duration }) => updateProgress(currentTime / duration));
+```
+
+## Remote keys {#keys}
+
+The player never handles keys itself; map them in the app:
+
+```js
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") player.toggle();
+  else if (event.key === "ArrowLeft") player.seekBy(-10);
+  else if (event.key === "ArrowRight") player.seekBy(10);
+  else if (event.keyCode === 10009 || event.keyCode === 461 || event.key === "Escape") player.destroy();
+});
+```
+
+## What each provider can do {#capabilities}
+
+| Feature                    | YouTube                             | TikTok                                    |
+| -------------------------- | ----------------------------------- | ----------------------------------------- |
+| play, pause, seek, mute    | yes                                 | yes                                       |
+| `setVolume`                | yes                                 | no: the embed has no volume command       |
+| `timeupdate`, duration     | yes, polled every 250 ms            | yes, as the embed reports it              |
+| `ended`                    | yes                                 | yes                                       |
+| `start`                    | yes, whole seconds                  | yes, a seek once ready                    |
+| `loop`, hide controls      | yes                                 | yes                                       |
+| URLs read                  | `watch?v=`, `youtu.be/`, `/embed/`, `/shorts/`, `/live/` | `/@user/video/<id>`, `/player/v1/<id>`, `/embed/v2/<id>` |
+
+`player.capabilities` says the same at run time. Errors come as a `PlayerError` with a `code`: `source`, `load`, `not-found`, `not-embeddable`, `autoplay`, `playback` or `unknown`.
+
+## Old TV engines and limits {#limits}
+
+- Not tested on TV hardware yet. The package's code runs on Chromium 68; Chromium 38-era engines need it transpiled to ES5 with a `Promise` polyfill.
+- What runs inside the iframe is YouTube's or TikTok's code, and may not support old engines; TikTok's embed is unlikely to work on Chromium 38-era engines.
+- YouTube refuses pages that send no referrer (errors 152 and 153): a TV app packaged as local files may get `not-embeddable`; check on the device.
+- TikTok: no volume control (only mute), and no error when its page never loads: set your own timer on `ready`.
+
+The full reference (options, every member, errors) is the package's [README](https://github.com/tv-stack/stack/blob/main/packages/player/README.md).

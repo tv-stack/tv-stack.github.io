@@ -56,7 +56,7 @@ Add an entry to `data/stacks.json`:
 ```
 
 `url` is one path, or one per language. A stack whose `url` is its docs built here (`docs/`) sets
-`"docs": true`: its button reads "Docs" instead of "Open" (`@js-stack/micro`, `@tv-stack/hot-update` and `@js-stack/api` each have such a card). `logo` (a square image), `tags` and `source` are optional;
+`"docs": true`: its button reads "Docs" instead of "Open" (`@js-stack/micro`, `@tv-stack/hot-update`, `@js-stack/api` and `@js-stack/player` each have such a card). `logo` (a square image), `tags` and `source` are optional;
 without a logo the card shows the name's first letters.
 
 ### Add an app
