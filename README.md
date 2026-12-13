@@ -34,6 +34,7 @@ repository; change it through pull requests.
 ```bash
 node src/build.mjs          # writes the pages; fails on bad data or a broken internal link
 node src/build.mjs --check  # what CI runs: the committed pages match the sources
+npm ci && npm run lint      # oxlint over src/ (CI fails on errors, not warnings); npm run lint:fix fixes what it can
 ```
 
 Commit the sources and the built pages together. Never edit a built page by hand.
