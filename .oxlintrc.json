@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    // The \u0000 placeholders in src/markdown.mjs are on purpose: they hold inline code aside while the rest is rendered.
+    "no-control-regex": "off",
+    // Every .sort() here sorts a fresh array the function owns; toSorted() would change nothing.
+    "unicorn/no-array-sort": "off"
+  },
+  "ignorePatterns": ["node_modules/**"]
+}
