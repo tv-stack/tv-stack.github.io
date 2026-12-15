@@ -1,20 +1,20 @@
 ---
 title: "@tv-stack/cli"
-description: tvs, một CLI duy nhất để build, đóng gói, cài và chạy ứng dụng tv-stack trên Samsung Tizen, LG webOS và, ở dạng thử nghiệm, Apple TV.
+description: tvs, một CLI duy nhất để build, đóng gói, cài và chạy ứng dụng tv-stack trên Samsung Tizen, LG webOS, máy tính (macOS, Windows, Linux) và, ở dạng thử nghiệm, Apple TV.
 order: 6
 nav: "@tv-stack/cli"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/cli` là `tvs`: một dòng lệnh cho cả quãng đường từ bản build web tới ứng dụng chạy trên TV. Nó chạy bước build web của ứng dụng (Vite), đóng gói cho **Samsung Tizen** (một file `.wgt` đã ký) và **LG webOS** (một file `.ipk`), cài và mở ứng dụng trên TV, liệt kê thiết bị mà từng SDK thấy, và kiểm tra các công cụ SDK. **Apple TV** đang ở dạng thử nghiệm: tvOS không có WebView, nên ở đó `tvs` build và chạy dự án NativeScript của ứng dụng ([`@tv-stack/nativescript`](/nativescript/), từ cùng `src/`).
+`@tv-stack/cli` là `tvs`: một dòng lệnh cho cả quãng đường từ bản build web tới ứng dụng chạy trên TV. Nó chạy bước build web của ứng dụng (Vite), đóng gói cho **Samsung Tizen** (một file `.wgt` đã ký) và **LG webOS** (một file `.ipk`), cài và mở ứng dụng trên TV, liệt kê thiết bị mà từng SDK thấy, và kiểm tra các công cụ SDK. Cùng bản build web đó chạy thành **ứng dụng desktop** trên macOS, Windows và Linux, trong một cửa sổ Tauri 2 (xem [Ứng dụng desktop](/cli/desktop)). **Apple TV** đang ở dạng thử nghiệm: tvOS không có WebView, nên ở đó `tvs` build và chạy dự án NativeScript của ứng dụng ([`@tv-stack/nativescript`](/nativescript/), từ cùng `src/`).
 
 Nó là một **devDependency**. `tvs.config.ts` và lệnh `tvs` chạy trong Node; không phần nào của gói đi vào bundle của ứng dụng, và bước kiểm tra kích thước của stack sẽ báo lỗi nếu điều đó xảy ra.
 
 ## Nó cho bạn những gì
 
 - **Một file cấu hình có kiểu**: `tvs.config.ts` với `defineConfig`: id, tên, phiên bản, icon của ứng dụng, bước build web, và một phần riêng cho mỗi nền tảng. `tvs` kiểm tra toàn bộ trước khi chạy bất cứ thứ gì, và liệt kê mọi lỗi cùng lúc.
-- **Một bộ lệnh cho mọi TV**: `tvs build`, `tvs install`, `tvs run`, `tvs devices`, `tvs doctor`, giống nhau cho Tizen và webOS.
-- **Bọc các SDK, không thay thế chúng**: `tvs` gọi Tizen CLI, `sdb`, webOS CLI và NativeScript CLI của dự án. Công cụ nào thiếu thì được nêu tên kèm cách cài; công cụ nào lỗi thì in phần cuối đầu ra của nó và, với các lỗi đã biết, cách xử lý.
+- **Một bộ lệnh cho mọi nền tảng**: `tvs build`, `tvs install`, `tvs run`, `tvs devices`, `tvs doctor`, giống nhau cho Tizen, webOS và máy tính.
+- **Bọc các SDK, không thay thế chúng**: `tvs` gọi Tizen CLI, `sdb`, webOS CLI, Tauri CLI và NativeScript CLI của dự án. Công cụ nào thiếu thì được nêu tên kèm cách cài; công cụ nào lỗi thì in phần cuối đầu ra của nó và, với các lỗi đã biết, cách xử lý.
 - **Không có bí mật**: `tvs` không bao giờ hỏi, đọc hay lưu mật khẩu ký. Tizen ký bằng một certificate profile của Tizen Studio, profile tự giữ mật khẩu của nó.
 
 ## Cài đặt
@@ -42,6 +42,7 @@ export default defineConfig({
   tizen: { packageId: "AbCdE12345", profile: "my-tv" },
   webos: { packager: "auto" },
   tvos: { project: "nativescript" },
+  desktop: { window: { width: 1280, height: 720 }, bundle: ["dmg", "nsis", "appimage", "deb"] },
 });
 ```
 
@@ -60,17 +61,18 @@ export default defineConfig({
 | `web.entry`   | `"index.html"` | Trang mà TV mở.                                                                                  |
 | `outDir`      | `"dist-tv"`    | Nơi ghi các gói.                                                                                 |
 
-Các phần `tizen`, `webos` và `tvos` nằm ở phần của từng nền tảng bên dưới.
+Các phần `tizen`, `webos` và `tvos` nằm ở phần của từng nền tảng bên dưới; `desktop` nằm ở trang [Ứng dụng desktop](/cli/desktop#config).
 
 ## Các lệnh {#commands}
 
 | Lệnh                     | Làm gì                                                                                                    |
 | ------------------------ | --------------------------------------------------------------------------------------------------------- |
 | `tvs init`               | Tạo `tvs.config.ts`. `--id`, `--name`; `--force` để ghi đè.                                               |
-| `tvs build <nền tảng>`   | Chạy build web, rồi đóng gói. `tizen`, `webos`, `tvos`, hoặc `all` (Tizen và webOS, một lần build web).   |
+| `tvs init desktop`       | Tạo dự án Tauri của ứng dụng desktop cạnh `src/`. `--force` để ghi lại các file của nó.                   |
+| `tvs build <nền tảng>`   | Chạy build web, rồi đóng gói. `tizen`, `webos`, `tvos`, `mac`, `windows`, `linux`, `desktop` (hệ điều hành của máy này), hoặc `all` (Tizen, webOS và desktop của máy này khi ứng dụng có dự án Tauri; một lần build web). |
 | `tvs install <nền tảng>` | Cài gói mà `tvs build` đã tạo. `--device <tên>`.                                                          |
-| `tvs run <nền tảng>`     | Build, cài và mở ứng dụng. `--device <tên>`, `--no-build`, `--skip-web`.                                  |
-| `tvs devices`            | Thiết bị mà từng SDK thấy: TV Tizen, thiết bị webOS, simulator Apple TV.                                  |
+| `tvs run <nền tảng>`     | Build, cài và mở ứng dụng. `--device <tên>`, `--no-build`, `--skip-web`. Với nền tảng desktop: một cửa sổ trên dev server của web. |
+| `tvs devices`            | Thiết bị mà từng SDK thấy: TV Tizen, thiết bị webOS, simulator Apple TV, máy tính này.                    |
 | `tvs doctor`             | Công cụ nào đã cài, thiếu hoặc hỏng, và cách cài những cái còn thiếu.                                     |
 
 `tvs build` còn nhận `--skip-web` (đóng gói những gì đang có trong `web.dir`), `--profile <tên>` (Tizen) và `--packager <auto|ares|builtin>` (webOS). Mã thoát là 0 khi thành công và 1 khi có lỗi.
@@ -87,6 +89,9 @@ Apple TV (tvOS, experimental) (tvos): not ready
   ok       pnpm: /opt/homebrew/bin/pnpm
   missing  ns: the NativeScript CLI of /Users/me/app/nativescript
            Install the project's dependencies: cd /Users/me/app/nativescript && pnpm install ...
+macOS desktop (mac): ready
+  ok       rustc: /Users/me/.cargo/bin/rustc
+  ...
 ```
 
 ## Samsung Tizen {#tizen}
@@ -153,6 +158,10 @@ Những gì chạy được và chưa, tính đến tháng 12 năm 2026:
 - **Giới hạn của NativeScript CLI**: trên Apple TV ghép đôi qua mạng, không có hot reload, debugger hay luồng console.
 - **tvs chưa kiểm thử**: các lệnh Apple TV có test với công cụ được giả lập, chưa chạy trên máy Mac có Xcode.
 
+## Ứng dụng desktop {#desktop}
+
+`mac`, `windows` và `linux` chạy bản build web trong một cửa sổ **Tauri 2**; `desktop` là nền tảng của hệ điều hành máy này. `tvs init desktop` tạo dự án Tauri cạnh `src/` (một `main.rs` Rust tối giản: bạn không viết Rust), `tvs` ghi `tauri.conf.json` của nó từ phần `desktop`, `tvs run desktop` mở một cửa sổ trên dev server, và `tvs build desktop` tạo các gói (`.app` và `.dmg`, file cài `.exe` hoặc `.msi`, `.deb`, `.AppImage` hoặc `.rpm`). Mỗi hệ điều hành chỉ build gói của chính nó: không có build chéo. Hướng dẫn đầy đủ: [Ứng dụng desktop](/cli/desktop).
+
 ## Nền tảng khác {#platforms}
 
 Mỗi đích là một object `Platform` trong `@tv-stack/cli/node`: các công cụ của nó (cho `tvs doctor`), `build`, `install`, `launch`, `devices`, và nó có đóng gói bản build web hay không. Các lệnh chỉ gọi interface này, nên một đích mới chỉ là thêm một object, không phải sửa các lệnh.
@@ -167,13 +176,14 @@ await main(process.argv.slice(2), { platforms: { ...PLATFORMS, mytv: myTv } });
 
 ## Lỗi {#errors}
 
-Mọi lỗi là một `TvsError` có thông báo nói cần làm gì, kèm một `code`: `BAD_ARGS`, `CONFIG_NOT_FOUND`, `BAD_CONFIG`, `TOOL_MISSING`, `TOOL_FAILED`, `NOT_BUILT` (chạy `tvs build` trước), `NO_DEVICE`, `UNSUPPORTED`.
+Mọi lỗi là một `TvsError` có thông báo nói cần làm gì, kèm một `code`: `BAD_ARGS`, `CONFIG_NOT_FOUND`, `BAD_CONFIG`, `TOOL_MISSING`, `TOOL_FAILED`, `NOT_BUILT` (chạy `tvs build` trước), `NO_DEVICE`, `UNSUPPORTED` (cả khi build nền tảng desktop của hệ điều hành khác).
 
 ## Đã kiểm thử, và giới hạn {#limits}
 
 - Unit test chạy mọi lệnh với các công cụ SDK được giả lập: cấu hình, `config.xml`, `appinfo.json`, đọc lại file `.ipk`, danh sách thiết bị và từng lệnh gọi công cụ.
 - Thử tay với công cụ thật trên macOS: `tvs build all` với Tizen Studio và webOS CLI, và `tvs run tizen --device <IP>` trên một TV Samsung (build, ký, cài, mở).
-- Chưa kiểm thử: bộ đóng gói `.ipk` có sẵn và `tvs run webos` trên TV LG, và các lệnh Apple TV với Xcode.
+- Chạy tay trên máy Mac: `tvs build desktop` và `tvs run desktop` với Rust và Tauri CLI (xem [Ứng dụng desktop](/cli/desktop#limits)).
+- Chưa kiểm thử: bộ đóng gói `.ipk` có sẵn và `tvs run webos` trên TV LG, các lệnh Apple TV với Xcode, và bản build desktop trên Windows và Linux.
 - Không tải lên store, không ký cho webOS (ứng dụng webOS không do lập trình viên ký), và không theo dõi file: hãy dùng dev server web khi đang phát triển.
 
 Tài liệu tham khảo đầy đủ là README của gói: https://github.com/tv-stack/stack/tree/main/packages/cli

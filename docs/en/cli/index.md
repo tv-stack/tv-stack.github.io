@@ -1,20 +1,20 @@
 ---
 title: "@tv-stack/cli"
-description: tvs, one CLI to build, package, install and run tv-stack apps on Samsung Tizen, LG webOS and, experimentally, Apple TV.
+description: tvs, one CLI to build, package, install and run tv-stack apps on Samsung Tizen, LG webOS, desktops (macOS, Windows, Linux) and, experimentally, Apple TV.
 order: 6
 nav: "@tv-stack/cli"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/cli` is `tvs`: one command line for the whole way from a web build to an app running on a TV. It runs the app's web build (Vite), packages it for **Samsung Tizen** (a signed `.wgt`) and **LG webOS** (an `.ipk`), installs and starts it on a TV, lists the devices each SDK sees, and checks the SDK tools. **Apple TV** is experimental: tvOS has no WebView, so `tvs` builds and runs the app's NativeScript project there ([`@tv-stack/nativescript`](/nativescript/), from the same `src/`).
+`@tv-stack/cli` is `tvs`: one command line for the whole way from a web build to an app running on a TV. It runs the app's web build (Vite), packages it for **Samsung Tizen** (a signed `.wgt`) and **LG webOS** (an `.ipk`), installs and starts it on a TV, lists the devices each SDK sees, and checks the SDK tools. The same web build runs as a **desktop app** on macOS, Windows and Linux, in a Tauri 2 window (see [Desktop apps](/cli/desktop)). **Apple TV** is experimental: tvOS has no WebView, so `tvs` builds and runs the app's NativeScript project there ([`@tv-stack/nativescript`](/nativescript/), from the same `src/`).
 
 It is a **devDependency**. `tvs.config.ts` and the `tvs` binary run in Node; nothing of the package goes into the app's bundle, and the stack's size check fails if it ever does.
 
 ## What it gives you
 
 - **One typed config**: `tvs.config.ts` with `defineConfig`: the app id, name, version, icon, the web build, and a section per platform. `tvs` checks all of it before it runs anything, and lists every problem at once.
-- **One set of commands for every TV**: `tvs build`, `tvs install`, `tvs run`, `tvs devices`, `tvs doctor`, the same for Tizen and webOS.
-- **The SDKs wrapped, not replaced**: `tvs` calls the Tizen CLI, `sdb`, the webOS CLI and the project's NativeScript CLI. A missing tool is named with how to get it; a failing one shows the end of its output and, for known failures, what to do.
+- **One set of commands for every target**: `tvs build`, `tvs install`, `tvs run`, `tvs devices`, `tvs doctor`, the same for Tizen, webOS and the desktops.
+- **The SDKs wrapped, not replaced**: `tvs` calls the Tizen CLI, `sdb`, the webOS CLI, the Tauri CLI and the project's NativeScript CLI. A missing tool is named with how to get it; a failing one shows the end of its output and, for known failures, what to do.
 - **No secrets**: `tvs` never asks for, reads or stores a signing password. Tizen signs with a Tizen Studio certificate profile, which keeps its own passwords.
 
 ## Install
@@ -42,6 +42,7 @@ export default defineConfig({
   tizen: { packageId: "AbCdE12345", profile: "my-tv" },
   webos: { packager: "auto" },
   tvos: { project: "nativescript" },
+  desktop: { window: { width: 1280, height: 720 }, bundle: ["dmg", "nsis", "appimage", "deb"] },
 });
 ```
 
@@ -60,17 +61,18 @@ export default defineConfig({
 | `web.entry`   | `"index.html"` | The page the TV opens.                                                                         |
 | `outDir`      | `"dist-tv"`    | Where packages are written.                                                                    |
 
-The `tizen`, `webos` and `tvos` sections are in the platform sections below.
+The `tizen`, `webos` and `tvos` sections are in the platform sections below; `desktop` is on the [Desktop apps](/cli/desktop#config) page.
 
 ## Commands {#commands}
 
 | Command                          | What it does                                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `tvs init`                       | Writes `tvs.config.ts`. `--id`, `--name`; `--force` to overwrite.                                          |
-| `tvs build <platform>`           | Runs the web build, then packages. `tizen`, `webos`, `tvos`, or `all` (Tizen and webOS, one web build).    |
+| `tvs init desktop`               | Writes the Tauri project of the desktop apps beside `src/`. `--force` to write its files again.            |
+| `tvs build <platform>`           | Runs the web build, then packages. `tizen`, `webos`, `tvos`, `mac`, `windows`, `linux`, `desktop` (this computer's OS), or `all` (Tizen, webOS and this computer's desktop when the app has a Tauri project; one web build). |
 | `tvs install <platform>`         | Installs the package `tvs build` wrote. `--device <name>`.                                                 |
-| `tvs run <platform>`             | Builds, installs and starts the app. `--device <name>`, `--no-build`, `--skip-web`.                        |
-| `tvs devices`                    | The devices each SDK sees: Tizen TVs, webOS devices, Apple TV simulators.                                  |
+| `tvs run <platform>`             | Builds, installs and starts the app. `--device <name>`, `--no-build`, `--skip-web`. On a desktop platform: a window on the web dev server. |
+| `tvs devices`                    | The devices each SDK sees: Tizen TVs, webOS devices, Apple TV simulators, this computer.                   |
 | `tvs doctor`                     | Which tools are installed, missing or broken, and how to get the missing ones.                             |
 
 `tvs build` also takes `--skip-web` (package what `web.dir` holds), `--profile <name>` (Tizen) and `--packager <auto|ares|builtin>` (webOS). The exit code is 0 on success and 1 on an error.
@@ -87,6 +89,9 @@ Apple TV (tvOS, experimental) (tvos): not ready
   ok       pnpm: /opt/homebrew/bin/pnpm
   missing  ns: the NativeScript CLI of /Users/me/app/nativescript
            Install the project's dependencies: cd /Users/me/app/nativescript && pnpm install ...
+macOS desktop (mac): ready
+  ok       rustc: /Users/me/.cargo/bin/rustc
+  ...
 ```
 
 ## Samsung Tizen {#tizen}
@@ -153,6 +158,10 @@ What works and what does not, as of December 2026:
 - **Limits of the NativeScript CLI**: on a network-paired Apple TV, no hot reload, debugger or console streaming.
 - **Not tested by tvs**: the Apple TV commands are covered by tests with the tools mocked, not yet on a Mac with Xcode.
 
+## Desktop apps {#desktop}
+
+`mac`, `windows` and `linux` run the web build in a **Tauri 2** window; `desktop` is the one of this computer's OS. `tvs init desktop` writes the Tauri project beside `src/` (a minimal Rust `main.rs`: you write no Rust), `tvs` writes its `tauri.conf.json` from the `desktop` section, `tvs run desktop` opens a window on the dev server, and `tvs build desktop` makes the packages (`.app` and `.dmg`, a setup `.exe` or `.msi`, `.deb`, `.AppImage` or `.rpm`). Each OS builds only its own packages: there is no cross-building. The whole guide: [Desktop apps](/cli/desktop).
+
 ## Another platform {#platforms}
 
 Each target is a `Platform` object in `@tv-stack/cli/node`: its tools (for `tvs doctor`), `build`, `install`, `launch`, `devices`, and whether it packages the web build. The commands call only this interface, so another target is one more object, without a change to the commands.
@@ -167,13 +176,14 @@ await main(process.argv.slice(2), { platforms: { ...PLATFORMS, mytv: myTv } });
 
 ## Errors {#errors}
 
-Every error is a `TvsError` whose message says what to do, with a `code`: `BAD_ARGS`, `CONFIG_NOT_FOUND`, `BAD_CONFIG`, `TOOL_MISSING`, `TOOL_FAILED`, `NOT_BUILT` (run `tvs build` first), `NO_DEVICE`, `UNSUPPORTED`.
+Every error is a `TvsError` whose message says what to do, with a `code`: `BAD_ARGS`, `CONFIG_NOT_FOUND`, `BAD_CONFIG`, `TOOL_MISSING`, `TOOL_FAILED`, `NOT_BUILT` (run `tvs build` first), `NO_DEVICE`, `UNSUPPORTED` (also a desktop platform of another OS).
 
 ## Tested, and limits {#limits}
 
 - Unit tests run every command with the SDK tools mocked: the config, `config.xml`, `appinfo.json`, the `.ipk` read back, the device lists and each tool call.
 - By hand with the real tools on macOS: `tvs build all` with Tizen Studio and the webOS CLI, and `tvs run tizen --device <IP>` on a Samsung TV (build, sign, install, start).
-- Not tested yet: the built-in `.ipk` packer and `tvs run webos` on an LG TV, and the Apple TV commands with Xcode.
+- By hand on a Mac: `tvs build desktop` and `tvs run desktop` with Rust and the Tauri CLI (see [Desktop apps](/cli/desktop#limits)).
+- Not tested yet: the built-in `.ipk` packer and `tvs run webos` on an LG TV, the Apple TV commands with Xcode, and the desktop builds on Windows and Linux.
 - No store upload, no webOS signing (webOS apps are not signed by the developer), and no file watching: use the web dev server while you work.
 
 The full reference is the package README: https://github.com/tv-stack/stack/tree/main/packages/cli
