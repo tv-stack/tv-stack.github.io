@@ -1,1 +1,0 @@
-export{a as t}from"./i18n-hwH7d2kb.js";
