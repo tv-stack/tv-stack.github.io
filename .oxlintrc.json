@@ -11,5 +11,6 @@
     // Every .sort() here sorts a fresh array the function owns; toSorted() would change nothing.
     "unicorn/no-array-sort": "off"
   },
-  "ignorePatterns": ["node_modules/**"]
+  // Prebuilt static bundles copied from tv-stack/reel are not linted here.
+  "ignorePatterns": ["node_modules/**", "reel-studio/**"]
 }
