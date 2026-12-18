@@ -1,0 +1,1 @@
+export{t as parseSync}from"./rolldown-utils-BPDtUeSI.js";
