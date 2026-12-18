@@ -23,15 +23,18 @@ app/
   src/                 the app, shared with every platform
   desktop/
     src-tauri/
-      Cargo.toml       the Rust package (tauri 2)
+      Cargo.toml       the Rust package (tauri 2), with the plugins' lines tvs writes
       build.rs
-      src/main.rs      the minimal main: opens the window
+      src/lib.rs       the app: opens the window, with the plugins
+      src/main.rs      the minimal main: runs the app of lib.rs
+      src/plugins.rs   written by tvs from plugins
       tauri.conf.json  written by tvs on every desktop build and run
+      capabilities/tvs.json  the plugins' permissions, written by tvs
       icons/           made from icon on the first build
   tvs.config.ts
 ```
 
-- **`main.rs`** opens the window that `tauri.conf.json` describes, and does nothing else. The app itself is the web build in that window.
+- **`lib.rs`** opens the window that `tauri.conf.json` describes, with the plugins of `plugins.rs`, and does nothing else; `main.rs` runs it. The app itself is the web build in that window. The [phone apps](/cli/mobile#project) use the same template.
 - **`tauri.conf.json`** is generated from `tvs.config.ts` on every `tvs build` and `tvs run` of a desktop platform: the name, the version, the identifier, the window (it opens `web.entry`), `web.dir` as the files the window loads, the dev server's address and the icons. Do not edit it by hand: change `tvs.config.ts`, and put any other Tauri setting in `desktop.tauri`. The file stays on disk, so `cargo` and editors keep working.
 - **The icons** are made once with `tauri icon` from the config's `icon` (a square PNG, up to 1024 × 1024), or from a plain placeholder, when `src-tauri/icons/` has none. Delete the folder to make them again.
 - Commit `desktop/` with `Cargo.lock`. Its `.gitignore` leaves out Rust's output (`src-tauri/target/`, about 1 GB after a build).
@@ -132,6 +135,10 @@ Windows desktop (windows): not ready
 Linux desktop (linux): not ready
   Linux apps build only on Linux: ...
 ```
+
+## Native plugins {#plugins}
+
+The plugins of `@tv-stack/native` that `plugins` in `tvs.config.ts` lists are built into the desktop apps too: `photos` saves to the user's Pictures or Movies folder, `pick` opens the system's open dialog, and `share` has no desktop sheet (`UNSUPPORTED`). `tvs` writes their lines in `Cargo.toml`, `src/plugins.rs` and `capabilities/tvs.json` on every desktop build and run. See [Native plugins](/cli/mobile#plugins).
 
 ## Signing {#signing}
 

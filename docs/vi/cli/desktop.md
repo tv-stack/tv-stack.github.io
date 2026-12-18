@@ -23,15 +23,18 @@ app/
   src/                 ứng dụng, dùng chung cho mọi nền tảng
   desktop/
     src-tauri/
-      Cargo.toml       gói Rust (tauri 2)
+      Cargo.toml       gói Rust (tauri 2), với các dòng plugin do tvs ghi
       build.rs
-      src/main.rs      hàm main tối giản: mở cửa sổ
+      src/lib.rs       ứng dụng: mở cửa sổ, với các plugin
+      src/main.rs      hàm main tối giản: chạy ứng dụng của lib.rs
+      src/plugins.rs   do tvs ghi từ plugins
       tauri.conf.json  do tvs ghi ở mỗi lần build và chạy desktop
+      capabilities/tvs.json  quyền của các plugin, do tvs ghi
       icons/           tạo từ icon ở lần build đầu
   tvs.config.ts
 ```
 
-- **`main.rs`** mở cửa sổ mà `tauri.conf.json` mô tả, và không làm gì khác. Bản thân ứng dụng là bản build web trong cửa sổ đó.
+- **`lib.rs`** mở cửa sổ mà `tauri.conf.json` mô tả, với các plugin của `plugins.rs`, và không làm gì khác; `main.rs` chạy nó. Bản thân ứng dụng là bản build web trong cửa sổ đó. [Ứng dụng điện thoại](/cli/mobile#project) dùng cùng mẫu này.
 - **`tauri.conf.json`** được tạo từ `tvs.config.ts` ở mỗi lần `tvs build` và `tvs run` một nền tảng desktop: tên, phiên bản, identifier, cửa sổ (mở `web.entry`), `web.dir` làm các file cửa sổ nạp, địa chỉ dev server và các icon. Đừng sửa tay: hãy sửa `tvs.config.ts`, và đặt mọi thiết lập Tauri khác vào `desktop.tauri`. File vẫn nằm trên đĩa, nên `cargo` và trình soạn thảo vẫn chạy được.
 - **Các icon** được tạo một lần bằng `tauri icon` từ `icon` của cấu hình (một PNG vuông, tối đa 1024 × 1024), hoặc từ một icon trơn thay thế, khi `src-tauri/icons/` chưa có. Xoá thư mục này để tạo lại.
 - Commit `desktop/` cùng `Cargo.lock`. File `.gitignore` của nó bỏ qua đầu ra của Rust (`src-tauri/target/`, khoảng 1 GB sau một lần build).
@@ -132,6 +135,10 @@ Windows desktop (windows): not ready
 Linux desktop (linux): not ready
   Linux apps build only on Linux: ...
 ```
+
+## Plugin native {#plugins}
+
+Các plugin của `@tv-stack/native` mà `plugins` trong `tvs.config.ts` liệt kê cũng được build vào ứng dụng desktop: `photos` lưu vào thư mục Pictures hoặc Movies của người dùng, `pick` mở hộp thoại mở file của hệ thống, còn `share` không có bảng chia sẻ trên desktop (`UNSUPPORTED`). `tvs` ghi các dòng của chúng vào `Cargo.toml`, `src/plugins.rs` và `capabilities/tvs.json` ở mỗi lần build và chạy desktop. Xem [Plugin native](/cli/mobile#plugins).
 
 ## Ký {#signing}
 

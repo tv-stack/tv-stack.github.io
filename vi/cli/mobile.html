@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi" data-copy="Sao chép" data-copied="Đã chép">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ứng dụng điện thoại · @tv-stack/cli · tv-stack</title>
+<meta name="description" content="Cùng bản build web, thành ứng dụng Android và iOS trong một webview Tauri 2, với tvs build và tvs run, và các plugin native của @tv-stack/native.">
+<link rel="canonical" href="https://tv-stack.github.io/vi/cli/mobile"><link rel="alternate" hreflang="en" href="https://tv-stack.github.io/cli/mobile"><link rel="alternate" hreflang="vi" href="https://tv-stack.github.io/vi/cli/mobile">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")d.setAttribute("data-theme",v)}catch(e){}})(document.documentElement)</script>
+<style>:root{--bg:oklch(1 0 0);--fg:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--mfg:oklch(0.556 0 0);--border:oklch(0.922 0 0);--canvas:oklch(0.979 0 0);--subtle:oklch(0.45 0 0);--frame:oklch(0.145 0 0 / 0.15);--blue:oklch(0.55 0.23 262);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}}
+:root[data-theme=dark]{--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:1.5rem}
+.top{position:sticky;top:0;z-index:10;height:56px;background:color-mix(in oklch,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;gap:1.5rem;height:100%}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:1.25rem;font-size:14px}
+.nav a{color:var(--subtle);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--fg)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:.75rem;font-size:14px}
+.lang{color:var(--subtle);text-decoration:none}
+.lang:hover{color:var(--fg)}
+.icon{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--border);background:transparent;color:var(--fg);cursor:pointer}
+.icon:hover{background:var(--muted)}
+.icon[hidden]{display:none}
+.kicker{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.hero>.wrap,.band>.wrap{padding-block:5rem}
+.band{border-top:1px solid var(--border)}
+h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:1.25rem 0}
+.lead{color:var(--subtle);font-size:1.08rem;max-width:36rem;margin:0 0 2.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.25rem}
+.card{display:flex;flex-direction:column;gap:.85rem;border:1px solid var(--border);background:var(--bg)}
+.card p{margin:0;color:var(--subtle)}
+.stack{padding:1.5rem}
+.stack-head{display:flex;align-items:center;gap:.85rem}
+.logo{width:40px;height:40px;padding:6px;border:1px solid var(--border)}
+.logo.mono{display:grid;place-items:center;font-weight:600;text-transform:lowercase}
+.card h2,.card h3{margin:0;font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
+.card h2 a,.card h3 a,.group h2 a{text-decoration:none}
+.card h2 a:hover,.card h3 a:hover,.group h2 a:hover{text-decoration:underline}
+.app{gap:0}
+.app img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}
+.app-body{display:flex;flex-direction:column;gap:.85rem;padding:1.25rem}
+.group+.group{margin-top:3rem}
+.group h2{margin:0;font-size:1.6rem;font-weight:500;letter-spacing:-.03em}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{padding:.15rem .5rem;border:1px solid var(--border);color:var(--mfg);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.btn{display:inline-flex;align-items:center;height:2.5rem;padding-inline:1.25rem;border:1px solid var(--fg);font-size:15px;text-decoration:none}
+.btn:hover{background:var(--muted)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.foot{border-top:1px solid var(--border)}
+.foot-in{display:flex;justify-content:space-between;padding-block:2rem;font-size:14px;color:var(--subtle)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+@media (max-width:359px){.top-in{gap:.75rem}.tools{gap:.5rem}}
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr) 200px;gap:2.5rem}
+.side,.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-x:hidden;overflow-y:auto;padding-block:2rem;scrollbar-width:thin;overflow-wrap:anywhere}
+.side ul,.toc ul,.mobile-nav ul,.mobile-toc ul{list-style:none;margin:0;padding:0}
+.side-group+.side-group{margin-top:1.5rem}
+.side-group .kicker{margin-bottom:.5rem}
+.side a,.mobile-nav a{display:block;padding:4px 0;font-size:14px;line-height:20px;color:var(--subtle);text-decoration:none}
+.side a:hover,.mobile-nav a:hover,.toc a:hover,.mobile-toc a:hover{color:var(--fg)}
+.side a[aria-current],.mobile-nav a[aria-current]{color:var(--fg);font-weight:500}
+.toc .kicker{margin-bottom:.625rem}
+.toc ul,.mobile-toc ul{border-left:1px solid var(--border)}
+.toc a,.mobile-toc a{display:block;padding:3px 0 3px 12px;font-size:13px;line-height:20px;color:var(--subtle);text-decoration:none}
+.toc .l3 a,.mobile-toc .l3 a{padding-left:24px}
+.doc{min-width:0;max-width:46rem;padding-block:2.5rem 4rem;color:var(--subtle);font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.doc h1{color:var(--fg);font-size:2rem;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:.5rem 0 .75rem}
+.standfirst{font-size:1.05rem;margin:0 0 1.75rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.doc h2,.doc h3{color:var(--fg);font-weight:500;scroll-margin-top:72px}
+.doc h2{font-size:1.25rem;letter-spacing:-.01em;margin:3rem 0 .75rem}
+.doc h3{font-size:1rem;margin:2rem 0 .5rem}
+.doc .anchor{color:inherit;text-decoration:none}
+.doc .anchor:hover{text-decoration:underline;text-decoration-color:var(--border)}
+.doc strong{color:var(--fg)}
+.doc p a,.doc li a,.doc td a,.doc-foot a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.doc p a:hover,.doc li a:hover,.doc td a:hover,.doc-foot a:hover{text-decoration-color:currentColor}
+.doc code{font-family:"Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;font-size:.85em;padding:.15em .3em;background:var(--muted);color:var(--fg);overflow-wrap:anywhere}
+.doc ul,.doc ol{padding-left:1.25rem}
+.doc li+li{margin-top:.3rem}
+.doc li>ul,.doc li>ol{margin:.3rem 0}
+.doc pre{position:relative;margin:1.25rem 0;padding:14px 16px;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font:13px/1.7 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}
+.doc pre code{padding:0;background:none;font-size:inherit}
+.doc pre .c{color:var(--mfg)}
+.doc pre .s{color:oklch(0.5 0.13 150)}
+.doc pre .k{color:var(--blue)}
+.doc .copy{position:absolute;top:.5rem;right:.5rem;padding:.15rem .5rem;border:1px solid var(--border);background:var(--bg);color:var(--subtle);font:12px/1.5 ui-sans-serif,system-ui,sans-serif;cursor:pointer;opacity:0}
+.doc pre:hover .copy,.doc .copy:focus-visible{opacity:1}
+.table{margin:1.25rem 0}
+.doc table{width:100%;border-collapse:collapse;border:1px solid var(--border);background:var(--bg);font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 16px;border-bottom:1px solid var(--border);overflow-wrap:break-word}
+.doc td code{overflow-wrap:break-word}
+.doc th{font-size:13px;font-weight:400;color:var(--subtle)}
+.doc td{color:var(--fg)}
+.mobile-nav,.mobile-toc{display:none;margin:0 0 1.25rem;border:1px solid var(--border);background:var(--bg)}
+.mobile-nav summary,.mobile-toc summary{padding:.6rem .9rem;cursor:pointer;font-size:14px;color:var(--fg)}
+.mobile-nav nav{padding:0 .9rem .9rem}
+.mobile-toc ul{margin:0 .9rem .9rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem}
+.pager a{display:flex;flex-direction:column;gap:.25rem;padding:1rem;border:1px solid var(--border);color:var(--fg);text-decoration:none;min-width:0}
+.pager a:hover{border-color:var(--frame)}
+.pager .next{text-align:right}
+.doc-foot{margin-top:2rem;font-size:13px;color:var(--mfg)}
+.figure{margin:1.5rem 0;padding:1rem;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5}
+.figure .caption{margin-top:.75rem;color:var(--mfg);font-size:13px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.75rem;align-items:stretch}
+.lane{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lane-title{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.box{padding:.6rem .75rem;border:1px solid var(--border);background:var(--canvas);min-width:0}
+.box b{display:block;font-weight:500;color:var(--fg)}
+.box span{color:var(--subtle);font-size:13px}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25rem;color:var(--mfg);font-size:12px;text-align:center;max-width:9rem}
+.arrow::before{content:"⇄";font-size:1.25rem;color:var(--fg)}
+.arrow.right::before{content:"→"}
+.arrow.left::before{content:"←"}
+.doc .steps,.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:.5rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start;margin:0}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--frame);font:12px/1 "Geist Mono Variable",ui-monospace,monospace;color:var(--fg)}
+.steps li .box{margin:0}
+.steps .group-title{grid-column:1/-1;margin-top:.5rem}
+.steps .group-title::before{display:none}
+@media (max-width:1100px){.docs{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}.mobile-toc{display:block}}
+@media (max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobile-nav{display:block}.doc{padding-top:1.5rem}.lanes{grid-template-columns:minmax(0,1fr)}.arrow{max-width:none;flex-direction:row}.arrow::before{content:"⇅"}.arrow.right::before,.arrow.left::before{content:"↓"}}
+@media (max-width:640px){.doc pre{font-size:12px;padding:12px}.doc table,.doc thead,.doc tbody,.doc tr,.doc th,.doc td{display:block}.doc thead{display:none}.doc tr{border-bottom:1px solid var(--border)}.doc tr:last-child{border-bottom:0}.doc td{border-bottom:0;padding:4px 12px}.doc td:first-child{padding-top:10px}.doc td:last-child{padding-bottom:10px}.doc td::before{content:attr(data-label);display:block;font-size:12px;color:var(--mfg)}.doc td[data-label=""]::before{display:none}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}.foot-in{flex-wrap:wrap;gap:.5rem}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="/vi/"><img src="/favicon.svg" alt="" width="22" height="22">tv-stack</a>
+<nav class="nav" aria-label="Trang"><a href="/vi/">Dự án</a><a href="/vi/apps">Ứng dụng</a></nav>
+<div class="tools">
+<a class="lang" href="/cli/mobile" hreflang="en" lang="en">English</a>
+<button id="theme" class="icon" type="button" aria-label="Chuyển giữa giao diện sáng và tối" title="Chuyển giữa giao diện sáng và tối" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+</div>
+</div></header>
+<main><div class="wrap docs">
+<aside class="side" aria-label="Các trang"><nav><div class="side-group"><div class="kicker">@js-stack/micro</div><ul><li><a href="/vi/micro/">Tổng quan</a></li><li><a href="/vi/micro/install">Cài đặt</a></li><li><a href="/vi/micro/host">Host</a></li><li><a href="/vi/micro/mini-app">Mini app</a></li><li><a href="/vi/micro/build-preset">Preset build</a></li><li><a href="/vi/micro/plugin-hooks">Hook của plugin</a></li><li><a href="/vi/micro/compat">Quy tắc tương thích</a></li><li><a href="/vi/micro/errors">Lỗi</a></li><li><a href="/vi/micro/old-engines">Chạy trên TV và engine cũ</a></li><li><a href="/vi/micro/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/vi/hot-update/">Tổng quan</a></li><li><a href="/vi/hot-update/how-it-works">Các phần khớp với nhau thế nào</a></li><li><a href="/vi/hot-update/shell">Shell</a></li><li><a href="/vi/hot-update/mini-app-build">Build của mini app</a></li><li><a href="/vi/hot-update/releases">Bản phát hành và CLI</a></li><li><a href="/vi/hot-update/keys">Khoá và xoay vòng khoá</a></li><li><a href="/vi/hot-update/channels">Kênh, tỷ lệ triển khai và công tắc ngắt</a></li><li><a href="/vi/hot-update/launch">Chọn phiên bản khi mở ứng dụng</a></li><li><a href="/vi/hot-update/verification">Cách mọi chunk được kiểm tra</a></li><li><a href="/vi/hot-update/signatures">Chữ ký và hash</a></li><li><a href="/vi/hot-update/storage">Lưu trữ</a></li><li><a href="/vi/hot-update/platforms">Nền tảng</a></li><li><a href="/vi/hot-update/store-policies">Chính sách của store</a></li><li><a href="/vi/hot-update/old-engines">Engine TV cũ</a></li><li><a href="/vi/hot-update/statuses">Trạng thái và lỗi</a></li><li><a href="/vi/hot-update/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/api</div><ul><li><a href="/vi/api/">Tổng quan</a></li><li><a href="/vi/api/requests">Request</a></li><li><a href="/vi/api/clients">Client</a></li><li><a href="/vi/api/errors">Lỗi</a></li><li><a href="/vi/api/auth">Auth</a></li><li><a href="/vi/api/solid">Solid</a></li><li><a href="/vi/api/runtimes">Runtime</a></li><li><a href="/vi/api/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/player</div><ul><li><a href="/vi/player/">Tổng quan</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/nativescript</div><ul><li><a href="/vi/nativescript/">Tổng quan</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/cli</div><ul><li><a href="/vi/cli/">Tổng quan</a></li><li><a href="/vi/cli/desktop">Ứng dụng desktop</a></li><li><a href="/vi/cli/mobile" aria-current="page">Ứng dụng điện thoại</a></li></ul></div></nav></aside>
+<article class="doc">
+<details class="mobile-nav"><summary>Các trang</summary><nav><div class="side-group"><div class="kicker">@js-stack/micro</div><ul><li><a href="/vi/micro/">Tổng quan</a></li><li><a href="/vi/micro/install">Cài đặt</a></li><li><a href="/vi/micro/host">Host</a></li><li><a href="/vi/micro/mini-app">Mini app</a></li><li><a href="/vi/micro/build-preset">Preset build</a></li><li><a href="/vi/micro/plugin-hooks">Hook của plugin</a></li><li><a href="/vi/micro/compat">Quy tắc tương thích</a></li><li><a href="/vi/micro/errors">Lỗi</a></li><li><a href="/vi/micro/old-engines">Chạy trên TV và engine cũ</a></li><li><a href="/vi/micro/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/vi/hot-update/">Tổng quan</a></li><li><a href="/vi/hot-update/how-it-works">Các phần khớp với nhau thế nào</a></li><li><a href="/vi/hot-update/shell">Shell</a></li><li><a href="/vi/hot-update/mini-app-build">Build của mini app</a></li><li><a href="/vi/hot-update/releases">Bản phát hành và CLI</a></li><li><a href="/vi/hot-update/keys">Khoá và xoay vòng khoá</a></li><li><a href="/vi/hot-update/channels">Kênh, tỷ lệ triển khai và công tắc ngắt</a></li><li><a href="/vi/hot-update/launch">Chọn phiên bản khi mở ứng dụng</a></li><li><a href="/vi/hot-update/verification">Cách mọi chunk được kiểm tra</a></li><li><a href="/vi/hot-update/signatures">Chữ ký và hash</a></li><li><a href="/vi/hot-update/storage">Lưu trữ</a></li><li><a href="/vi/hot-update/platforms">Nền tảng</a></li><li><a href="/vi/hot-update/store-policies">Chính sách của store</a></li><li><a href="/vi/hot-update/old-engines">Engine TV cũ</a></li><li><a href="/vi/hot-update/statuses">Trạng thái và lỗi</a></li><li><a href="/vi/hot-update/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/api</div><ul><li><a href="/vi/api/">Tổng quan</a></li><li><a href="/vi/api/requests">Request</a></li><li><a href="/vi/api/clients">Client</a></li><li><a href="/vi/api/errors">Lỗi</a></li><li><a href="/vi/api/auth">Auth</a></li><li><a href="/vi/api/solid">Solid</a></li><li><a href="/vi/api/runtimes">Runtime</a></li><li><a href="/vi/api/limits">Giới hạn</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/player</div><ul><li><a href="/vi/player/">Tổng quan</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/nativescript</div><ul><li><a href="/vi/nativescript/">Tổng quan</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/cli</div><ul><li><a href="/vi/cli/">Tổng quan</a></li><li><a href="/vi/cli/desktop">Ứng dụng desktop</a></li><li><a href="/vi/cli/mobile" aria-current="page">Ứng dụng điện thoại</a></li></ul></div></nav></details>
+<div class="kicker">@tv-stack/cli</div>
+<h1>Ứng dụng điện thoại</h1>
+<p class="standfirst">Cùng bản build web, thành ứng dụng Android và iOS trong một webview Tauri 2, với tvs build và tvs run, và các plugin native của @tv-stack/native.</p>
+<details class="mobile-toc"><summary>Trong trang này</summary><ul><li class="l2"><a href="#project">Dự án</a></li><li class="l2"><a href="#shell">Mọi ứng dụng điện thoại có gì</a></li><li class="l2"><a href="#config">Cấu hình</a></li><li class="l2"><a href="#tools">Công cụ</a></li><li class="l2"><a href="#run">Chạy</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#signing">Ký</a></li><li class="l2"><a href="#plugins">Plugin native</a></li><li class="l2"><a href="#example">Ví dụ</a></li><li class="l2"><a href="#limits">Đã kiểm thử, và giới hạn</a></li></ul></details>
+<p>Bản build web của một ứng dụng tv-stack cũng chạy được thành <strong>ứng dụng điện thoại</strong> trên Android và iOS. <code>tvs</code> đặt nó vào một webview <strong>Tauri 2</strong>: engine web của hệ thống (WebView của Android, WKWebView của iOS) trong một lớp vỏ Rust nhỏ, với dự án Android Studio và Xcode được tạo sẵn cho bạn. Bạn không viết Rust, Kotlin hay Swift: các thiết lập của lớp vỏ lấy từ <code>tvs.config.ts</code>, và các tính năng native là plugin tuỳ chọn.</p>
+<pre data-lang="bash"><code>pnpm add -D @tauri-apps/cli@^2
+pnpm exec tvs init mobile                  <span class="c"># tạo mobile/ cạnh src/</span>
+pnpm exec tvs doctor                       <span class="c"># target Rust, JDK, Android SDK và NDK, Xcode</span>
+pnpm exec tvs run android                  <span class="c"># ứng dụng trên emulator hoặc điện thoại, nạp từ dev server của web</span>
+pnpm exec tvs build android --debug        <span class="c"># một APK debug trong dist-tv/android/</span>
+pnpm exec tvs build ios --simulator        <span class="c"># một ứng dụng cho simulator trong dist-tv/ios/simulator/</span></code></pre>
+<div class="figure"><img src="/cli/mobile-android.jpg" alt="Renderer bench thành ứng dụng Android trên emulator: màn hình chính nằm ngang, bên trong các thanh hệ thống, mang màu theme tối của nó" width="1280" height="590" loading="lazy" style="height:auto"><div class="caption">Renderer bench, build bằng <code>tvs build android --debug</code>, trên emulator Android 12: nằm bên trong các thanh hệ thống, và các thanh mang màu theme của nó.</div></div>
+<h2 id="project"><a class="anchor" href="#project">Dự án</a></h2>
+<p>Dự án Tauri nằm <strong>cạnh <code>src/</code></strong>, giống dự án desktop. <code>tvs init mobile</code> (hoặc <code>tvs init android</code>, <code>tvs init ios</code>) tạo nó trong thư mục <code>mobile.project</code> (mặc định <code>mobile</code>), từ cùng mẫu với <a href="/vi/cli/desktop#project">dự án desktop</a>; lệnh giữ nguyên các file đã có (<code>--force</code> ghi lại chúng).</p>
+<pre data-lang="text"><code>app/
+  src/                     ứng dụng, dùng chung cho mọi nền tảng
+  mobile/
+    src-tauri/
+      Cargo.toml           gói Rust (tauri 2), với các dòng plugin do tvs ghi
+      src/lib.rs           ứng dụng: mở webview, với các plugin
+      src/main.rs          cho bản build desktop của cùng dự án
+      src/plugins.rs       do tvs ghi từ plugins
+      tauri.conf.json      do tvs ghi ở mỗi lần build và chạy trên điện thoại
+      Info.ios.plist       do tvs ghi: được gộp vào Info.plist của ứng dụng iOS
+      capabilities/tvs.json  quyền của các plugin, do tvs ghi
+      icons/               tạo từ icon ở lần build đầu, gồm cả icon điện thoại
+      gen/android, gen/apple  dự án Android Studio và Xcode (do Tauri CLI tạo, bị git bỏ qua)
+  tvs.config.ts</code></pre>
+<ul><li><strong><code>tauri.conf.json</code></strong> và <strong><code>Info.ios.plist</code></strong> được tạo từ <code>tvs.config.ts</code> ở mỗi lần <code>tvs build</code> và <code>tvs run</code> của <code>android</code> hoặc <code>ios</code>. Đừng sửa tay: hãy sửa cấu hình, và đặt mọi thiết lập Tauri khác vào <code>mobile.tauri</code>.</li><li><strong><code>gen/android</code></strong> và <strong><code>gen/apple</code></strong> được tạo bởi <code>tauri android init</code> và <code>tauri ios init</code> ở lần build đầu của mỗi nền tảng, và được tạo lại khi <code>mobile.identifier</code> đổi. Git bỏ qua chúng: chúng được dựng lại từ cấu hình và mẫu.</li><li>Commit <code>mobile/</code> cùng <code>Cargo.lock</code> và các icon.</li></ul>
+<h2 id="shell"><a class="anchor" href="#shell">Mọi ứng dụng điện thoại có gì</a></h2>
+<p>Mọi ứng dụng điện thoại có <strong>mobile shell</strong>, một plugin nhỏ của <code>@tv-stack/cli</code> (Rust, Kotlin và Swift), với các mặc định giống web:</p>
+<ul><li><strong>Cuộn</strong> như trong trình duyệt: trang cuộn được và, trên iOS, nảy như trong trình duyệt của hệ thống.</li><li><strong>Vùng an toàn</strong>: trang được bố trí bên trong thanh trạng thái, thanh điều hướng, tai thỏ và bàn phím ảo. Các vùng đó mang màu theme.</li><li><strong>Màu thanh trạng thái</strong> theo theme của ứng dụng: <code>mobile.themeColor</code>, nếu không có thì <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> của trang (theo cả khi trang đổi nó), nếu không có nữa thì màu nền của trang. Các icon trên thanh chuyển sang màu tối khi nền sáng.</li><li><strong>Nút Back của Android đi tới ứng dụng</strong>: trang nhận nó như phím <code>Escape</code> (<code>keyCode</code> 27), giống nút Back của remote TV, nên cùng một handler dùng được cho cả hai. Handler nào xử lý nó thì gọi <code>preventDefault()</code>. Khi không handler nào xử lý, webview lùi lại trong lịch sử, và ở trang đầu tiên thì ứng dụng đóng.</li><li><strong>Hướng màn hình</strong> theo <code>mobile.orientation</code>.</li></ul>
+<pre data-lang="ts"><code><span class="c">// Một handler Back cho remote TV và điện thoại Android.</span>
+addEventListener(<span class="s">&quot;keydown&quot;</span>, (e) =&gt; {
+  <span class="k">if</span> (e.keyCode === 27 || e.keyCode === 10009 || e.keyCode === 461) {
+    e.preventDefault(); <span class="c">// đã xử lý: trên Android ứng dụng vẫn mở</span>
+    router.back();
+  }
+});</code></pre>
+<h2 id="config"><a class="anchor" href="#config">Cấu hình</a></h2>
+<pre data-lang="ts"><code><span class="c">// tvs.config.ts</span>
+<span class="k">import</span> { defineConfig } <span class="k">from</span> <span class="s">&quot;@tv-stack/cli&quot;</span>;
+
+<span class="k">export</span> <span class="k">default</span> defineConfig({
+  id: <span class="s">&quot;com.example.news&quot;</span>,
+  name: <span class="s">&quot;News&quot;</span>,
+  version: <span class="s">&quot;1.0.0&quot;</span>,
+  icon: <span class="s">&quot;tv/icon.png&quot;</span>,
+  web: { command: <span class="s">&quot;vite build&quot;</span>, dir: <span class="s">&quot;dist&quot;</span> },
+  mobile: { themeColor: <span class="s">&quot;#0b0d12&quot;</span>, orientation: <span class="s">&quot;any&quot;</span> },
+  android: { minSdk: 24, signing: { keystore: <span class="s">&quot;keys/release.jks&quot;</span>, alias: <span class="s">&quot;news&quot;</span> } },
+  ios: { developmentTeam: <span class="s">&quot;ABCDE12345&quot;</span> },
+  plugins: [<span class="s">&quot;photos&quot;</span>, <span class="s">&quot;share&quot;</span>, <span class="s">&quot;pick&quot;</span>],
+});</code></pre>
+<div class="table"><table><thead><tr><th>Tuỳ chọn <code>mobile</code></th><th>Mặc định</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td data-label="Tuỳ chọn mobile"><code>project</code></td><td data-label="Mặc định"><code>&quot;mobile&quot;</code></td><td data-label="Ý nghĩa">Thư mục của dự án Tauri, cạnh <code>src/</code>.</td></tr><tr><td data-label="Tuỳ chọn mobile"><code>identifier</code></td><td data-label="Mặc định"><code>id</code></td><td data-label="Ý nghĩa">Tên gói Android và bundle id iOS: dạng DNS đảo ngược, mỗi phần bắt đầu bằng một chữ cái rồi chữ cái, chữ số hoặc <code>_</code> (không có <code>-</code>).</td></tr><tr><td data-label="Tuỳ chọn mobile"><code>themeColor</code></td><td data-label="Mặc định">của trang</td><td data-label="Ý nghĩa"><code>#rrggbb</code>: màu của thanh trạng thái và các vùng an toàn.</td></tr><tr><td data-label="Tuỳ chọn mobile"><code>orientation</code></td><td data-label="Mặc định"><code>&quot;any&quot;</code></td><td data-label="Ý nghĩa"><code>&quot;any&quot;</code>, <code>&quot;portrait&quot;</code> hoặc <code>&quot;landscape&quot;</code>.</td></tr><tr><td data-label="Tuỳ chọn mobile"><code>devCommand</code></td><td data-label="Mặc định"><code>&quot;vite --port 1420 --strictPort --host&quot;</code></td><td data-label="Ý nghĩa">Dev server mà <code>tvs run</code> khởi động trong thư mục của cấu hình (<code>--host</code>: điện thoại truy cập được qua mạng); <code>false</code> nếu bạn tự khởi động nó.</td></tr><tr><td data-label="Tuỳ chọn mobile"><code>devUrl</code></td><td data-label="Mặc định"><code>&quot;http://localhost:1420&quot;</code></td><td data-label="Ý nghĩa">Địa chỉ của dev server đó.</td></tr><tr><td data-label="Tuỳ chọn mobile"><code>tauri</code></td><td data-label="Mặc định"><code>{}</code></td><td data-label="Ý nghĩa">Các thiết lập <code>tauri.conf.json</code> khác, gộp đè lên các thiết lập được tạo.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Tuỳ chọn <code>android</code></th><th>Mặc định</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td data-label="Tuỳ chọn android"><code>minSdk</code></td><td data-label="Mặc định"><code>24</code></td><td data-label="Ý nghĩa">API level Android thấp nhất (21 trở lên).</td></tr><tr><td data-label="Tuỳ chọn android"><code>versionCode</code></td><td data-label="Mặc định">từ <code>version</code></td><td data-label="Ý nghĩa">Số phiên bản cho store.</td></tr><tr><td data-label="Tuỳ chọn android"><code>release</code></td><td data-label="Mặc định"><code>[&quot;aab&quot;, &quot;apk&quot;]</code></td><td data-label="Ý nghĩa">Bản build release tạo ra gì: <code>aab</code> cho store, <code>apk</code> để cài trực tiếp.</td></tr><tr><td data-label="Tuỳ chọn android"><code>signing.keystore</code></td><td data-label="Mặc định"><code>TVS_ANDROID_KEYSTORE</code></td><td data-label="Ý nghĩa">Keystore release, đường dẫn tính từ thư mục của cấu hình. Đừng đưa nó vào git.</td></tr><tr><td data-label="Tuỳ chọn android"><code>signing.alias</code></td><td data-label="Mặc định"><code>TVS_ANDROID_KEY_ALIAS</code></td><td data-label="Ý nghĩa">Alias của khoá trong đó.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Tuỳ chọn <code>ios</code></th><th>Mặc định</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td data-label="Tuỳ chọn ios"><code>developmentTeam</code></td><td data-label="Mặc định"><code>APPLE_DEVELOPMENT_TEAM</code></td><td data-label="Ý nghĩa">Team id Apple 10 ký tự dùng để ký bản build cho thiết bị. Bản build simulator không cần.</td></tr><tr><td data-label="Tuỳ chọn ios"><code>minimumSystemVersion</code></td><td data-label="Mặc định"><code>&quot;15.0&quot;</code></td><td data-label="Ý nghĩa">Phiên bản iOS thấp nhất.</td></tr><tr><td data-label="Tuỳ chọn ios"><code>exportMethod</code></td><td data-label="Mặc định"><code>&quot;app-store-connect&quot;</code></td><td data-label="Ý nghĩa">Cách xuất <code>.ipa</code> của bản build cho thiết bị: <code>app-store-connect</code>, <code>release-testing</code> hoặc <code>debugging</code>.</td></tr><tr><td data-label="Tuỳ chọn ios"><code>photoLibraryUsage</code></td><td data-label="Mặc định">một câu có <code>name</code></td><td data-label="Ý nghĩa">Lời iOS hiển thị khi plugin <code>photos</code> lần đầu xin thêm vào thư viện ảnh.</td></tr></tbody></table></div>
+<p><code>plugins</code> liệt kê các <a href="#plugins">plugin native</a> được build vào.</p>
+<h2 id="tools"><a class="anchor" href="#tools">Công cụ</a></h2>
+<p><code>tvs doctor</code> kiểm tra những gì mỗi nền tảng điện thoại cần, và nói cách cài những gì còn thiếu:</p>
+<div class="table"><table><thead><tr><th>Nền tảng</th><th><code>tvs doctor</code> kiểm tra gì</th></tr></thead><tbody><tr><td data-label="Nền tảng">Cả hai</td><td data-label="tvs doctor kiểm tra gì"><code>rustc</code>, <code>cargo</code> và Tauri CLI (như với <a href="/vi/cli/desktop#tools">desktop</a>).</td></tr><tr><td data-label="Nền tảng">Android</td><td data-label="tvs doctor kiểm tra gì">Các target Rust (<code>rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android</code>), JDK 17 trở lên (<code>JAVA_HOME</code>, hoặc JDK của Android Studio), Android SDK (<code>ANDROID_HOME</code>, hoặc SDK của Android Studio) với platform-tools, một platform và build-tools, NDK (<code>NDK_HOME</code>, hoặc bản mới nhất trong SDK), <code>adb</code>. Tuỳ chọn: emulator, <code>apksigner</code> và <code>zipalign</code>.</td></tr><tr><td data-label="Nền tảng">iOS</td><td data-label="tvs doctor kiểm tra gì">Các target Rust (<code>rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios</code>), Xcode (<code>xcodebuild</code>, không chỉ Command Line Tools), <code>simctl</code>, XcodeGen (<code>brew install xcodegen</code>). iOS chỉ build được trên máy Mac.</td></tr></tbody></table></div>
+<pre data-lang="text"><code>$ tvs doctor
+...
+Android (android): ready
+  ok       rustc: /Users/me/.cargo/bin/rustc
+  ok       cargo: /Users/me/.cargo/bin/cargo
+  ok       rustup: /Users/me/.cargo/bin/rustup
+  ok       tauri: /Users/me/app/node_modules/.bin/tauri
+  ok       java: /opt/homebrew/opt/openjdk@21/bin/java
+  ok       android-sdk: /Users/me/Library/Android/sdk
+  ok       android-ndk: /Users/me/Library/Android/sdk/ndk/27.2.12479018
+  ok       adb: /Users/me/Library/Android/sdk/platform-tools/adb
+  ok       emulator: /Users/me/Library/Android/sdk/emulator/emulator
+  ok       apksigner: /Users/me/Library/Android/sdk/build-tools/36.0.0/apksigner
+  ok       zipalign: /Users/me/Library/Android/sdk/build-tools/36.0.0/zipalign
+iOS (ios): not ready
+  ok       rustc: /Users/me/.cargo/bin/rustc
+  ok       cargo: /Users/me/.cargo/bin/cargo
+  broken   rustup: /Users/me/.cargo/bin/rustup
+           the Rust targets aarch64-apple-ios, aarch64-apple-ios-sim, x86_64-apple-ios are missing: run rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+  ok       tauri: /Users/me/app/node_modules/.bin/tauri
+  broken   xcodebuild: /usr/bin/xcodebuild
+           it needs Xcode, not only the Command Line Tools. Install Xcode from the App Store, open it once, then: sudo xcode-select -s /Applications/Xcode.app &amp;&amp; xcodebuild -runFirstLaunch.
+  broken   xcrun: /usr/bin/xcrun
+           xcrun has no simctl: it needs Xcode. Install Xcode from the App Store, open it once, then: sudo xcode-select -s /Applications/Xcode.app &amp;&amp; xcodebuild -runFirstLaunch.
+  missing  xcodegen: make the Xcode project (the Tauri CLI runs it)
+           Install XcodeGen: brew install xcodegen</code></pre>
+<h2 id="run"><a class="anchor" href="#run">Chạy</a></h2>
+<p><code>tvs run android</code> khởi động <code>mobile.devCommand</code>, rồi <code>tauri android dev</code>: ứng dụng mở trên emulator đang chạy hoặc trên chiếc điện thoại duy nhất đang cắm, và nạp từ dev server, trang tự tải lại mỗi khi có thay đổi. Khi không có thiết bị nào đang chạy, lệnh khởi động thiết bị ảo Android đầu tiên; khi có nhiều hơn một, truyền <code>--device &lt;serial&gt;</code> (lấy từ <code>tvs devices</code>).</p>
+<p><code>tvs run ios</code> làm tương tự trên simulator iOS đang bật (nếu không có thì simulator iPhone đầu tiên), hoặc trên <code>--device &lt;tên&gt;</code>.</p>
+<p><code>tvs install android</code> cài APK đã ký mới nhất mà <code>tvs build android</code> tạo, bằng <code>adb install -r</code> (<code>--device &lt;serial&gt;</code> để chọn thiết bị).</p>
+<h2 id="build"><a class="anchor" href="#build">Build</a></h2>
+<div class="table"><table><thead><tr><th>Lệnh</th><th>Tạo ra gì</th></tr></thead><tbody><tr><td data-label="Lệnh"><code>tvs build android --debug</code></td><td data-label="Tạo ra gì">Một APK debug, ký bằng khoá debug: <code>dist-tv/android/&lt;name&gt;-&lt;version&gt;-debug.apk</code> (<code>name</code> viết thường, các từ nối bằng <code>-</code>), sẵn sàng cho <code>tvs install android</code>.</td></tr><tr><td data-label="Lệnh"><code>tvs build android</code></td><td data-label="Tạo ra gì">AAB và APK release (<code>android.release</code>), được ký khi đã thiết lập <a href="#signing">ký</a>, nếu không thì là <code>-unsigned.aab</code> và <code>-unsigned.apk</code>.</td></tr><tr><td data-label="Lệnh"><code>tvs build ios --simulator</code></td><td data-label="Tạo ra gì">Một <code>.app</code> debug không ký cho simulator: <code>dist-tv/ios/simulator/</code>. Không cần tài khoản Apple.</td></tr><tr><td data-label="Lệnh"><code>tvs build ios</code></td><td data-label="Tạo ra gì">Một <code>.ipa</code> đã ký cho thiết bị, với <code>ios.developmentTeam</code> và <code>ios.exportMethod</code>: <code>dist-tv/ios/</code>.</td></tr></tbody></table></div>
+<ul><li><code>--target</code> giới hạn những gì được biên dịch: <code>aarch64</code>, <code>armv7</code>, <code>i686</code>, <code>x86_64</code> trên Android (mặc định cả bốn; <code>aarch64</code> cho điện thoại và emulator trên Apple Silicon, <code>x86_64</code> cho emulator trên Intel); <code>aarch64-sim</code> hoặc <code>x86_64</code> cho simulator iOS.</li><li><code>--skip-web</code> đóng gói những gì <code>web.dir</code> đang có, như với các nền tảng khác.</li><li>Điện thoại không nằm trong <code>tvs build all</code>: hãy build từng nền tảng riêng.</li></ul>
+<h2 id="signing"><a class="anchor" href="#signing">Ký</a></h2>
+<p><strong>Android.</strong> Đặt <code>android.signing</code> (hoặc <code>TVS_ANDROID_KEYSTORE</code>, <code>TVS_ANDROID_KEY_ALIAS</code>) và chỉ đưa mật khẩu qua biến môi trường: <code>TVS_ANDROID_KEYSTORE_PASSWORD</code>, và <code>TVS_ANDROID_KEY_PASSWORD</code> khi khoá có mật khẩu riêng. <code>tvs</code> căn chỉnh APK (<code>zipalign -P 16</code>, cho trang nhớ 16 KB) và ký nó bằng <code>apksigner</code>, và ký AAB bằng <code>jarsigner</code>; mật khẩu tới các công cụ đó dưới dạng tham chiếu biến môi trường, không bao giờ nằm trên dòng lệnh, và cấu hình có trường mật khẩu sẽ bị từ chối. Đừng đưa keystore vào git; chẳng hạn hãy giữ nó làm secret của CI.</p>
+<pre data-lang="bash"><code>TVS_ANDROID_KEYSTORE_PASSWORD=... pnpm exec tvs build android</code></pre>
+<p><strong>iOS.</strong> Bản build cho thiết bị được Xcode ký bằng các chứng chỉ của tài khoản Apple developer của bạn (Xcode, Settings, Accounts) và team id của <code>ios.developmentTeam</code> hoặc <code>APPLE_DEVELOPMENT_TEAM</code>. <code>tvs</code> không tự đọc chứng chỉ nào. Bản build simulator không cần những thứ đó.</p>
+<h2 id="plugins"><a class="anchor" href="#plugins">Plugin native</a></h2>
+<p><code>@tv-stack/native</code> thêm tính năng native cho ứng dụng desktop và điện thoại. Mỗi plugin <strong>phải bật ở hai chỗ</strong>: một subpath mà trang import, và một plugin (Rust cùng Kotlin và Swift) mà <code>tvs</code> chỉ build vào ứng dụng khi <code>plugins</code> liệt kê nó. Ứng dụng không dùng plugin nào thì không chứa mã nào của chúng.</p>
+<pre data-lang="bash"><code>pnpm add @tv-stack/native</code></pre>
+<pre data-lang="ts"><code><span class="k">import</span> { isNativeApp } <span class="k">from</span> <span class="s">&quot;@tv-stack/native&quot;</span>;
+<span class="k">import</span> { saveToPhotos } <span class="k">from</span> <span class="s">&quot;@tv-stack/native/photos&quot;</span>;
+<span class="k">import</span> { share } <span class="k">from</span> <span class="s">&quot;@tv-stack/native/share&quot;</span>;
+<span class="k">import</span> { pickMedia, pickedUrl } <span class="k">from</span> <span class="s">&quot;@tv-stack/native/pick&quot;</span>;
+
+<span class="k">if</span> (isNativeApp()) {
+  canvas.toBlob((blob) =&gt; blob &amp;&amp; saveToPhotos(blob, { album: <span class="s">&quot;Shots&quot;</span> }));
+  <span class="k">await</span> share({ title: <span class="s">&quot;Report&quot;</span>, text: <span class="s">&quot;This week&quot;</span>, files: [{ data: pdfBlob, name: <span class="s">&quot;report.pdf&quot;</span> }] });
+  <span class="k">const</span> [photo] = <span class="k">await</span> pickMedia({ kind: <span class="s">&quot;image&quot;</span> });
+  <span class="k">if</span> (photo) img.src = <span class="k">await</span> pickedUrl(photo);
+}</code></pre>
+<div class="table"><table><thead><tr><th>Plugin</th><th>Import</th><th>Làm gì</th><th>Kích thước (min+gzip)</th></tr></thead><tbody><tr><td data-label="Plugin"><code>photos</code></td><td data-label="Import"><code>@tv-stack/native/photos</code></td><td data-label="Làm gì"><code>saveToPhotos(source, { kind, name, album })</code>: một ảnh hoặc video từ <code>Blob</code>, byte, một file đã chọn (<code>{ path }</code>) hoặc một URL.</td><td data-label="Kích thước (min+gzip)">khoảng 1,4 KB</td></tr><tr><td data-label="Plugin"><code>share</code></td><td data-label="Import"><code>@tv-stack/native/share</code></td><td data-label="Làm gì"><code>share({ title, text, url, files })</code>: bảng chia sẻ của hệ thống; file dạng dữ liệu hoặc <code>{ path }</code>.</td><td data-label="Kích thước (min+gzip)">khoảng 1,3 KB</td></tr><tr><td data-label="Plugin"><code>pick</code></td><td data-label="Import"><code>@tv-stack/native/pick</code></td><td data-label="Làm gì"><code>pickFiles({ multiple, types })</code>, <code>pickMedia({ kind, multiple })</code>: bản sao trong cache của ứng dụng; <code>readPicked</code>, <code>pickedUrl</code>, <code>clearPicked</code>.</td><td data-label="Kích thước (min+gzip)">khoảng 0,9 KB</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Plugin</th><th>Android</th><th>iOS</th><th>macOS, Windows, Linux</th></tr></thead><tbody><tr><td data-label="Plugin"><code>photos</code></td><td data-label="Android">media store (Pictures, Movies)</td><td data-label="iOS">thư viện Ảnh, chỉ thêm vào</td><td data-label="macOS, Windows, Linux">thư mục Pictures hoặc Movies của người dùng</td></tr><tr><td data-label="Plugin"><code>share</code></td><td data-label="Android">trình chọn chia sẻ</td><td data-label="iOS">bảng chia sẻ</td><td data-label="macOS, Windows, Linux">không có: <code>UNSUPPORTED</code></td></tr><tr><td data-label="Plugin"><code>pick</code></td><td data-label="Android">trình chọn tài liệu, trình chọn ảnh</td><td data-label="iOS">trình chọn của Files và Ảnh</td><td data-label="macOS, Windows, Linux">hộp thoại mở file</td></tr></tbody></table></div>
+<ul><li>Bên ngoài một ứng dụng do <code>tvs</code> build (trình duyệt, TV), <code>isNativeApp()</code> là <code>false</code> và mọi lời gọi bị từ chối với <code>NOT_NATIVE</code>.</li><li>Lỗi là <code>NativeError</code> có <code>code</code>: <code>NOT_NATIVE</code>, <code>NOT_INCLUDED</code> (build không có plugin: thêm nó vào <code>plugins</code>), <code>UNSUPPORTED</code>, <code>DENIED</code> (quyền bị từ chối), <code>BAD_INPUT</code>, <code>FAILED</code>. Các trình chọn trả về <code>[]</code> khi người dùng huỷ.</li><li>Quyền: Android 10 trở lên không cần quyền nào để thêm vào thư viện, và các trình chọn cũng không cần. iOS hỏi một lần trước khi thêm vào thư viện, với lời của <code>ios.photoLibraryUsage</code>.</li><li>Trên Android, webview gửi dữ liệu tới ứng dụng dưới dạng JSON, nên một video lớn nên được lưu từ một file ứng dụng đang có (<code>{ path }</code>) hơn là từ một <code>Blob</code>.</li></ul>
+<p>Tài liệu tham khảo đầy đủ là README của gói: https://github.com/tv-stack/stack/tree/main/packages/native</p>
+<h2 id="example"><a class="anchor" href="#example">Ví dụ</a></h2>
+<p><code>examples/renderer-bench/mobile/</code> trong repository stack là renderer bench thành ứng dụng điện thoại: <code>src/</code> không đổi của nó, nằm ngang, với cả ba plugin được build vào. Các trang của bench gọi <code>preventDefault()</code> với các phím Back mà chúng xử lý, nên nút Back của Android đi từ một trang bench về launcher, và từ đó thì đóng ứng dụng.</p>
+<pre data-lang="bash"><code>pnpm build
+cd examples/renderer-bench
+pnpm exec tvs build android --debug --target aarch64
+pnpm exec tvs install android
+pnpm exec tvs run android</code></pre>
+<h2 id="limits"><a class="anchor" href="#limits">Đã kiểm thử, và giới hạn</a></h2>
+<ul><li>Unit test chạy mọi lệnh điện thoại với công cụ được giả lập: <code>tauri.conf.json</code>, <code>Info.ios.plist</code>, các plugin trong <code>Cargo.toml</code>, các kiểm tra của doctor, bản build Android debug, release và đã ký, bản build iOS cho simulator và cho thiết bị, và thiết bị mà mỗi lần chạy chọn. Phía trang của các plugin được kiểm thử trên một bản thay thế IPC của Tauri.</li><li>Chạy tay trên máy Mac (Apple Silicon) với emulator Android 12: <code>tvs doctor</code>, <code>tvs build android --debug</code>, <code>tvs install android</code>, <code>tvs run android</code>; lớp vỏ (vùng an toàn, màu thanh trạng thái, Back); cả ba plugin (một ảnh lưu vào Pictures, bảng chia sẻ với một file, một file đã chọn được đọc lại).</li><li>Trong CI của stack: APK debug Android của bench trên Linux, và ứng dụng iOS cho simulator của nó trên macOS, được mở trên một simulator.</li><li>Chưa kiểm thử: một điện thoại thật, bản release ký bằng keystore thật, bản build iOS cho thiết bị (cần tài khoản Apple developer), và các plugin iOS bằng tay.</li><li>Không tải lên store. iOS chỉ build được trên máy Mac. WebView là của chính điện thoại: hãy nhắm tới Chromium 68 trở lên, như trên TV.</li></ul>
+<nav class="pager" aria-label="Trang trước và trang sau"><a class="prev" href="/vi/cli/desktop"><span class="kicker">Trang trước</span><span>Ứng dụng desktop</span></a><span></span></nav>
+<p class="doc-foot"><a href="https://github.com/tv-stack/tv-stack.github.io/blob/main/docs/vi/cli/mobile.md">Sửa trang này</a> · <a href="https://github.com/tv-stack/stack">Mã nguồn</a></p>
+</article>
+<aside class="toc" aria-label="Trong trang này"><div class="kicker">Trong trang này</div><ul><li class="l2"><a href="#project">Dự án</a></li><li class="l2"><a href="#shell">Mọi ứng dụng điện thoại có gì</a></li><li class="l2"><a href="#config">Cấu hình</a></li><li class="l2"><a href="#tools">Công cụ</a></li><li class="l2"><a href="#run">Chạy</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#signing">Ký</a></li><li class="l2"><a href="#plugins">Plugin native</a></li><li class="l2"><a href="#example">Ví dụ</a></li><li class="l2"><a href="#limits">Đã kiểm thử, và giới hạn</a></li></ul></aside>
+</div></main>
+<footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
+<script>(function(d){var b=document.getElementById("theme");if(!b)return;b.hidden=false;b.addEventListener("click",function(){var c=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}})})(document.documentElement)</script>
+<script>(function(){var t=document.documentElement.getAttribute("data-copy")||"Copy",d=document.documentElement.getAttribute("data-copied")||"Copied";document.querySelectorAll(".doc pre").forEach(function(p){var b=document.createElement("button");b.type="button";b.className="copy";b.textContent=t;b.addEventListener("click",function(){var c=p.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.textContent=d;setTimeout(function(){b.textContent=t},1500)},function(){})});p.appendChild(b)})})()</script></body>
+</html>
