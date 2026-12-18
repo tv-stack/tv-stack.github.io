@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-copy="Copy" data-copied="Copied">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone apps · @tv-stack/cli · tv-stack</title>
+<meta name="description" content="The same web build as an Android and iOS app, in a Tauri 2 webview, with tvs build and tvs run, and native plugins from @tv-stack/native.">
+<link rel="canonical" href="https://tv-stack.github.io/cli/mobile"><link rel="alternate" hreflang="en" href="https://tv-stack.github.io/cli/mobile"><link rel="alternate" hreflang="vi" href="https://tv-stack.github.io/vi/cli/mobile">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script>(function(d){try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")d.setAttribute("data-theme",v)}catch(e){}})(document.documentElement)</script>
+<style>:root{--bg:oklch(1 0 0);--fg:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--mfg:oklch(0.556 0 0);--border:oklch(0.922 0 0);--canvas:oklch(0.979 0 0);--subtle:oklch(0.45 0 0);--frame:oklch(0.145 0 0 / 0.15);--blue:oklch(0.55 0.23 262);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}}
+:root[data-theme=dark]{--bg:oklch(0.145 0 0);--fg:oklch(0.985 0 0);--muted:oklch(0.235 0 0);--mfg:oklch(0.708 0 0);--border:oklch(1 0 0 / 0.1);--canvas:oklch(0.17 0 0);--subtle:oklch(0.72 0 0);--frame:oklch(0.985 0 0 / 0.15);--blue:oklch(0.7 0.15 255);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Geist Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:1.5rem}
+.top{position:sticky;top:0;z-index:10;height:56px;background:color-mix(in oklch,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;gap:1.5rem;height:100%}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:1.25rem;font-size:14px}
+.nav a{color:var(--subtle);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--fg)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:.75rem;font-size:14px}
+.lang{color:var(--subtle);text-decoration:none}
+.lang:hover{color:var(--fg)}
+.icon{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--border);background:transparent;color:var(--fg);cursor:pointer}
+.icon:hover{background:var(--muted)}
+.icon[hidden]{display:none}
+.kicker{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.hero>.wrap,.band>.wrap{padding-block:5rem}
+.band{border-top:1px solid var(--border)}
+h1{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:500;letter-spacing:-.045em;line-height:1.02;margin:1.25rem 0}
+.lead{color:var(--subtle);font-size:1.08rem;max-width:36rem;margin:0 0 2.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.25rem}
+.card{display:flex;flex-direction:column;gap:.85rem;border:1px solid var(--border);background:var(--bg)}
+.card p{margin:0;color:var(--subtle)}
+.stack{padding:1.5rem}
+.stack-head{display:flex;align-items:center;gap:.85rem}
+.logo{width:40px;height:40px;padding:6px;border:1px solid var(--border)}
+.logo.mono{display:grid;place-items:center;font-weight:600;text-transform:lowercase}
+.card h2,.card h3{margin:0;font-size:1.35rem;font-weight:500;letter-spacing:-.02em}
+.card h2 a,.card h3 a,.group h2 a{text-decoration:none}
+.card h2 a:hover,.card h3 a:hover,.group h2 a:hover{text-decoration:underline}
+.app{gap:0}
+.app img{display:block;width:100%;height:auto;border-bottom:1px solid var(--border)}
+.app-body{display:flex;flex-direction:column;gap:.85rem;padding:1.25rem}
+.group+.group{margin-top:3rem}
+.group h2{margin:0;font-size:1.6rem;font-weight:500;letter-spacing:-.03em}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{padding:.15rem .5rem;border:1px solid var(--border);color:var(--mfg);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.25rem}
+.btn{display:inline-flex;align-items:center;height:2.5rem;padding-inline:1.25rem;border:1px solid var(--fg);font-size:15px;text-decoration:none}
+.btn:hover{background:var(--muted)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.foot{border-top:1px solid var(--border)}
+.foot-in{display:flex;justify-content:space-between;padding-block:2rem;font-size:14px;color:var(--subtle)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:767px){.wrap{padding-inline:1rem}.hero>.wrap,.band>.wrap{padding-block:3rem}.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:.85rem}}
+@media (max-width:359px){.top-in{gap:.75rem}.tools{gap:.5rem}}
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr) 200px;gap:2.5rem}
+.side,.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-x:hidden;overflow-y:auto;padding-block:2rem;scrollbar-width:thin;overflow-wrap:anywhere}
+.side ul,.toc ul,.mobile-nav ul,.mobile-toc ul{list-style:none;margin:0;padding:0}
+.side-group+.side-group{margin-top:1.5rem}
+.side-group .kicker{margin-bottom:.5rem}
+.side a,.mobile-nav a{display:block;padding:4px 0;font-size:14px;line-height:20px;color:var(--subtle);text-decoration:none}
+.side a:hover,.mobile-nav a:hover,.toc a:hover,.mobile-toc a:hover{color:var(--fg)}
+.side a[aria-current],.mobile-nav a[aria-current]{color:var(--fg);font-weight:500}
+.toc .kicker{margin-bottom:.625rem}
+.toc ul,.mobile-toc ul{border-left:1px solid var(--border)}
+.toc a,.mobile-toc a{display:block;padding:3px 0 3px 12px;font-size:13px;line-height:20px;color:var(--subtle);text-decoration:none}
+.toc .l3 a,.mobile-toc .l3 a{padding-left:24px}
+.doc{min-width:0;max-width:46rem;padding-block:2.5rem 4rem;color:var(--subtle);font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.doc h1{color:var(--fg);font-size:2rem;font-weight:500;letter-spacing:-.025em;line-height:1.2;margin:.5rem 0 .75rem}
+.standfirst{font-size:1.05rem;margin:0 0 1.75rem;padding-bottom:1.75rem;border-bottom:1px solid var(--border)}
+.doc h2,.doc h3{color:var(--fg);font-weight:500;scroll-margin-top:72px}
+.doc h2{font-size:1.25rem;letter-spacing:-.01em;margin:3rem 0 .75rem}
+.doc h3{font-size:1rem;margin:2rem 0 .5rem}
+.doc .anchor{color:inherit;text-decoration:none}
+.doc .anchor:hover{text-decoration:underline;text-decoration-color:var(--border)}
+.doc strong{color:var(--fg)}
+.doc p a,.doc li a,.doc td a,.doc-foot a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.doc p a:hover,.doc li a:hover,.doc td a:hover,.doc-foot a:hover{text-decoration-color:currentColor}
+.doc code{font-family:"Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;font-size:.85em;padding:.15em .3em;background:var(--muted);color:var(--fg);overflow-wrap:anywhere}
+.doc ul,.doc ol{padding-left:1.25rem}
+.doc li+li{margin-top:.3rem}
+.doc li>ul,.doc li>ol{margin:.3rem 0}
+.doc pre{position:relative;margin:1.25rem 0;padding:14px 16px;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font:13px/1.7 "Geist Mono Variable",ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden}
+.doc pre code{padding:0;background:none;font-size:inherit}
+.doc pre .c{color:var(--mfg)}
+.doc pre .s{color:oklch(0.5 0.13 150)}
+.doc pre .k{color:var(--blue)}
+.doc .copy{position:absolute;top:.5rem;right:.5rem;padding:.15rem .5rem;border:1px solid var(--border);background:var(--bg);color:var(--subtle);font:12px/1.5 ui-sans-serif,system-ui,sans-serif;cursor:pointer;opacity:0}
+.doc pre:hover .copy,.doc .copy:focus-visible{opacity:1}
+.table{margin:1.25rem 0}
+.doc table{width:100%;border-collapse:collapse;border:1px solid var(--border);background:var(--bg);font-size:14px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 16px;border-bottom:1px solid var(--border);overflow-wrap:break-word}
+.doc td code{overflow-wrap:break-word}
+.doc th{font-size:13px;font-weight:400;color:var(--subtle)}
+.doc td{color:var(--fg)}
+.mobile-nav,.mobile-toc{display:none;margin:0 0 1.25rem;border:1px solid var(--border);background:var(--bg)}
+.mobile-nav summary,.mobile-toc summary{padding:.6rem .9rem;cursor:pointer;font-size:14px;color:var(--fg)}
+.mobile-nav nav{padding:0 .9rem .9rem}
+.mobile-toc ul{margin:0 .9rem .9rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3.5rem}
+.pager a{display:flex;flex-direction:column;gap:.25rem;padding:1rem;border:1px solid var(--border);color:var(--fg);text-decoration:none;min-width:0}
+.pager a:hover{border-color:var(--frame)}
+.pager .next{text-align:right}
+.doc-foot{margin-top:2rem;font-size:13px;color:var(--mfg)}
+.figure{margin:1.5rem 0;padding:1rem;border:1px solid var(--frame);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.5}
+.figure .caption{margin-top:.75rem;color:var(--mfg);font-size:13px}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.75rem;align-items:stretch}
+.lane{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lane-title{font:400 11px/1.5 "Geist Mono Variable",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg)}
+.box{padding:.6rem .75rem;border:1px solid var(--border);background:var(--canvas);min-width:0}
+.box b{display:block;font-weight:500;color:var(--fg)}
+.box span{color:var(--subtle);font-size:13px}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25rem;color:var(--mfg);font-size:12px;text-align:center;max-width:9rem}
+.arrow::before{content:"⇄";font-size:1.25rem;color:var(--fg)}
+.arrow.right::before{content:"→"}
+.arrow.left::before{content:"←"}
+.doc .steps,.steps{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:.5rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.6rem;align-items:start;margin:0}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid var(--frame);font:12px/1 "Geist Mono Variable",ui-monospace,monospace;color:var(--fg)}
+.steps li .box{margin:0}
+.steps .group-title{grid-column:1/-1;margin-top:.5rem}
+.steps .group-title::before{display:none}
+@media (max-width:1100px){.docs{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}.mobile-toc{display:block}}
+@media (max-width:800px){.docs{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobile-nav{display:block}.doc{padding-top:1.5rem}.lanes{grid-template-columns:minmax(0,1fr)}.arrow{max-width:none;flex-direction:row}.arrow::before{content:"⇅"}.arrow.right::before,.arrow.left::before{content:"↓"}}
+@media (max-width:640px){.doc pre{font-size:12px;padding:12px}.doc table,.doc thead,.doc tbody,.doc tr,.doc th,.doc td{display:block}.doc thead{display:none}.doc tr{border-bottom:1px solid var(--border)}.doc tr:last-child{border-bottom:0}.doc td{border-bottom:0;padding:4px 12px}.doc td:first-child{padding-top:10px}.doc td:last-child{padding-bottom:10px}.doc td::before{content:attr(data-label);display:block;font-size:12px;color:var(--mfg)}.doc td[data-label=""]::before{display:none}.pager{grid-template-columns:minmax(0,1fr)}.pager .next{text-align:left}.foot-in{flex-wrap:wrap;gap:.5rem}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">tv-stack</a>
+<nav class="nav" aria-label="Site"><a href="/">Stacks</a><a href="/apps">Apps</a></nav>
+<div class="tools">
+<a class="lang" href="/vi/cli/mobile" hreflang="vi" lang="vi">Tiếng Việt</a>
+<button id="theme" class="icon" type="button" aria-label="Switch between light and dark" title="Switch between light and dark" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+</div>
+</div></header>
+<main><div class="wrap docs">
+<aside class="side" aria-label="Pages"><nav><div class="side-group"><div class="kicker">@js-stack/micro</div><ul><li><a href="/micro/">Overview</a></li><li><a href="/micro/install">Install</a></li><li><a href="/micro/host">Host</a></li><li><a href="/micro/mini-app">Mini app</a></li><li><a href="/micro/build-preset">Build preset</a></li><li><a href="/micro/plugin-hooks">Plugin hooks</a></li><li><a href="/micro/compat">Compat rules</a></li><li><a href="/micro/errors">Errors</a></li><li><a href="/micro/old-engines">Running on TVs and old engines</a></li><li><a href="/micro/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/hot-update/">Overview</a></li><li><a href="/hot-update/how-it-works">How it fits together</a></li><li><a href="/hot-update/shell">Shell</a></li><li><a href="/hot-update/mini-app-build">Mini app build</a></li><li><a href="/hot-update/releases">Releases and the CLI</a></li><li><a href="/hot-update/keys">Keys and rotation</a></li><li><a href="/hot-update/channels">Channels, rollout and kill switch</a></li><li><a href="/hot-update/launch">Choosing the version at launch</a></li><li><a href="/hot-update/verification">How every chunk is verified</a></li><li><a href="/hot-update/signatures">Signatures and hashes</a></li><li><a href="/hot-update/storage">Storage</a></li><li><a href="/hot-update/platforms">Platforms</a></li><li><a href="/hot-update/store-policies">Store policies</a></li><li><a href="/hot-update/old-engines">Old TV engines</a></li><li><a href="/hot-update/statuses">Statuses and errors</a></li><li><a href="/hot-update/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/api</div><ul><li><a href="/api/">Overview</a></li><li><a href="/api/requests">Requests</a></li><li><a href="/api/clients">Clients</a></li><li><a href="/api/errors">Errors</a></li><li><a href="/api/auth">Auth</a></li><li><a href="/api/solid">Solid</a></li><li><a href="/api/runtimes">Runtimes</a></li><li><a href="/api/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/player</div><ul><li><a href="/player/">Overview</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/nativescript</div><ul><li><a href="/nativescript/">Overview</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/cli</div><ul><li><a href="/cli/">Overview</a></li><li><a href="/cli/desktop">Desktop apps</a></li><li><a href="/cli/mobile" aria-current="page">Phone apps</a></li></ul></div></nav></aside>
+<article class="doc">
+<details class="mobile-nav"><summary>Pages</summary><nav><div class="side-group"><div class="kicker">@js-stack/micro</div><ul><li><a href="/micro/">Overview</a></li><li><a href="/micro/install">Install</a></li><li><a href="/micro/host">Host</a></li><li><a href="/micro/mini-app">Mini app</a></li><li><a href="/micro/build-preset">Build preset</a></li><li><a href="/micro/plugin-hooks">Plugin hooks</a></li><li><a href="/micro/compat">Compat rules</a></li><li><a href="/micro/errors">Errors</a></li><li><a href="/micro/old-engines">Running on TVs and old engines</a></li><li><a href="/micro/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/hot-update</div><ul><li><a href="/hot-update/">Overview</a></li><li><a href="/hot-update/how-it-works">How it fits together</a></li><li><a href="/hot-update/shell">Shell</a></li><li><a href="/hot-update/mini-app-build">Mini app build</a></li><li><a href="/hot-update/releases">Releases and the CLI</a></li><li><a href="/hot-update/keys">Keys and rotation</a></li><li><a href="/hot-update/channels">Channels, rollout and kill switch</a></li><li><a href="/hot-update/launch">Choosing the version at launch</a></li><li><a href="/hot-update/verification">How every chunk is verified</a></li><li><a href="/hot-update/signatures">Signatures and hashes</a></li><li><a href="/hot-update/storage">Storage</a></li><li><a href="/hot-update/platforms">Platforms</a></li><li><a href="/hot-update/store-policies">Store policies</a></li><li><a href="/hot-update/old-engines">Old TV engines</a></li><li><a href="/hot-update/statuses">Statuses and errors</a></li><li><a href="/hot-update/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/api</div><ul><li><a href="/api/">Overview</a></li><li><a href="/api/requests">Requests</a></li><li><a href="/api/clients">Clients</a></li><li><a href="/api/errors">Errors</a></li><li><a href="/api/auth">Auth</a></li><li><a href="/api/solid">Solid</a></li><li><a href="/api/runtimes">Runtimes</a></li><li><a href="/api/limits">Limits</a></li></ul></div><div class="side-group"><div class="kicker">@js-stack/player</div><ul><li><a href="/player/">Overview</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/nativescript</div><ul><li><a href="/nativescript/">Overview</a></li></ul></div><div class="side-group"><div class="kicker">@tv-stack/cli</div><ul><li><a href="/cli/">Overview</a></li><li><a href="/cli/desktop">Desktop apps</a></li><li><a href="/cli/mobile" aria-current="page">Phone apps</a></li></ul></div></nav></details>
+<div class="kicker">@tv-stack/cli</div>
+<h1>Phone apps</h1>
+<p class="standfirst">The same web build as an Android and iOS app, in a Tauri 2 webview, with tvs build and tvs run, and native plugins from @tv-stack/native.</p>
+<details class="mobile-toc"><summary>On this page</summary><ul><li class="l2"><a href="#project">The project</a></li><li class="l2"><a href="#shell">What every phone app gets</a></li><li class="l2"><a href="#config">The config</a></li><li class="l2"><a href="#tools">Tools</a></li><li class="l2"><a href="#run">Run</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#signing">Signing</a></li><li class="l2"><a href="#plugins">Native plugins</a></li><li class="l2"><a href="#example">The example</a></li><li class="l2"><a href="#limits">Tested, and limits</a></li></ul></details>
+<p>A tv-stack app's web build also runs as a <strong>phone app</strong> on Android and iOS. <code>tvs</code> puts it in a <strong>Tauri 2</strong> webview: the system's web engine (Android's WebView, iOS's WKWebView) in a small Rust shell, with the Android Studio and Xcode projects made for you. You write no Rust, Kotlin or Swift: the shell's settings come from <code>tvs.config.ts</code>, and native features are opt-in plugins.</p>
+<pre data-lang="bash"><code>pnpm add -D @tauri-apps/cli@^2
+pnpm exec tvs init mobile                  <span class="c"># writes mobile/ beside src/</span>
+pnpm exec tvs doctor                       <span class="c"># Rust targets, JDK, Android SDK and NDK, Xcode</span>
+pnpm exec tvs run android                  <span class="c"># the app on an emulator or phone, on the web dev server</span>
+pnpm exec tvs build android --debug        <span class="c"># a debug APK in dist-tv/android/</span>
+pnpm exec tvs build ios --simulator        <span class="c"># a simulator app in dist-tv/ios/simulator/</span></code></pre>
+<div class="figure"><img src="/cli/mobile-android.jpg" alt="The renderer bench as an Android app on an emulator: the home screen in landscape, inside the system bars, which show its dark theme color" width="1280" height="590" loading="lazy" style="height:auto"><div class="caption">The renderer bench, built with <code>tvs build android --debug</code>, on an Android 12 emulator: laid out inside the system bars, which take its theme color.</div></div>
+<h2 id="project"><a class="anchor" href="#project">The project</a></h2>
+<p>The Tauri project sits <strong>beside <code>src/</code></strong>, as the desktop one does. <code>tvs init mobile</code> (or <code>tvs init android</code>, <code>tvs init ios</code>) writes it in the folder <code>mobile.project</code> (default <code>mobile</code>), from the same template as the <a href="/cli/desktop#project">desktop project</a>; it keeps the files that already exist (<code>--force</code> writes them again).</p>
+<pre data-lang="text"><code>app/
+  src/                     the app, shared with every platform
+  mobile/
+    src-tauri/
+      Cargo.toml           the Rust package (tauri 2), with the plugins' lines tvs writes
+      src/lib.rs           the app: opens the webview, with the plugins
+      src/main.rs          for a desktop build of the same project
+      src/plugins.rs       written by tvs from plugins
+      tauri.conf.json      written by tvs on every phone build and run
+      Info.ios.plist       written by tvs: merged into the iOS app's Info.plist
+      capabilities/tvs.json  the plugins' permissions, written by tvs
+      icons/               made from icon on the first build, phone icons included
+      gen/android, gen/apple  the Android Studio and Xcode projects (made by the Tauri CLI, git-ignored)
+  tvs.config.ts</code></pre>
+<ul><li><strong><code>tauri.conf.json</code></strong> and <strong><code>Info.ios.plist</code></strong> are generated from <code>tvs.config.ts</code> on every <code>tvs build</code> and <code>tvs run</code> of <code>android</code> or <code>ios</code>. Do not edit them: change the config, and put any other Tauri setting in <code>mobile.tauri</code>.</li><li><strong><code>gen/android</code></strong> and <strong><code>gen/apple</code></strong> are made by <code>tauri android init</code> and <code>tauri ios init</code> on the first build of each, and made again when <code>mobile.identifier</code> changes. They are git-ignored: they come back from the config and the template.</li><li>Commit <code>mobile/</code> with <code>Cargo.lock</code> and the icons.</li></ul>
+<h2 id="shell"><a class="anchor" href="#shell">What every phone app gets</a></h2>
+<p>Every phone app has the <strong>mobile shell</strong>, a small plugin of <code>@tv-stack/cli</code> (Rust, Kotlin and Swift), with web-like defaults:</p>
+<ul><li><strong>Scrolling</strong> as in a browser: the page scrolls and, on iOS, bounces as it does in the system browser.</li><li><strong>Safe areas</strong>: the page is laid out inside the status bar, the navigation bar, the notch and the on-screen keyboard. Those areas show the theme color.</li><li><strong>The status bar color</strong> follows the app's theme: <code>mobile.themeColor</code>, else the page's <code>&lt;meta name=&quot;theme-color&quot;&gt;</code> (followed when the page changes it), else the page's background. The bar's icons turn dark on a light color.</li><li><strong>Android's Back button goes to the app</strong>: the page gets it as an <code>Escape</code> key (<code>keyCode</code> 27), like a TV remote's Back, so the same handler serves both. A handler that takes it calls <code>preventDefault()</code>. When none does, the webview goes back in its history, and on the first page the app closes.</li><li><strong>The orientation</strong> of <code>mobile.orientation</code>.</li></ul>
+<pre data-lang="ts"><code><span class="c">// One Back handler for TV remotes and Android phones.</span>
+addEventListener(<span class="s">&quot;keydown&quot;</span>, (e) =&gt; {
+  <span class="k">if</span> (e.keyCode === 27 || e.keyCode === 10009 || e.keyCode === 461) {
+    e.preventDefault(); <span class="c">// handled: on Android the app stays open</span>
+    router.back();
+  }
+});</code></pre>
+<h2 id="config"><a class="anchor" href="#config">The config</a></h2>
+<pre data-lang="ts"><code><span class="c">// tvs.config.ts</span>
+<span class="k">import</span> { defineConfig } <span class="k">from</span> <span class="s">&quot;@tv-stack/cli&quot;</span>;
+
+<span class="k">export</span> <span class="k">default</span> defineConfig({
+  id: <span class="s">&quot;com.example.news&quot;</span>,
+  name: <span class="s">&quot;News&quot;</span>,
+  version: <span class="s">&quot;1.0.0&quot;</span>,
+  icon: <span class="s">&quot;tv/icon.png&quot;</span>,
+  web: { command: <span class="s">&quot;vite build&quot;</span>, dir: <span class="s">&quot;dist&quot;</span> },
+  mobile: { themeColor: <span class="s">&quot;#0b0d12&quot;</span>, orientation: <span class="s">&quot;any&quot;</span> },
+  android: { minSdk: 24, signing: { keystore: <span class="s">&quot;keys/release.jks&quot;</span>, alias: <span class="s">&quot;news&quot;</span> } },
+  ios: { developmentTeam: <span class="s">&quot;ABCDE12345&quot;</span> },
+  plugins: [<span class="s">&quot;photos&quot;</span>, <span class="s">&quot;share&quot;</span>, <span class="s">&quot;pick&quot;</span>],
+});</code></pre>
+<div class="table"><table><thead><tr><th><code>mobile</code> option</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td data-label="mobile option"><code>project</code></td><td data-label="Default"><code>&quot;mobile&quot;</code></td><td data-label="What it is">The folder of the Tauri project, beside <code>src/</code>.</td></tr><tr><td data-label="mobile option"><code>identifier</code></td><td data-label="Default"><code>id</code></td><td data-label="What it is">The Android package name and iOS bundle id: reverse-DNS, each part a letter then letters, digits or <code>_</code> (no <code>-</code>).</td></tr><tr><td data-label="mobile option"><code>themeColor</code></td><td data-label="Default">the page's</td><td data-label="What it is"><code>#rrggbb</code>: the status bar's and the safe areas' color.</td></tr><tr><td data-label="mobile option"><code>orientation</code></td><td data-label="Default"><code>&quot;any&quot;</code></td><td data-label="What it is"><code>&quot;any&quot;</code>, <code>&quot;portrait&quot;</code> or <code>&quot;landscape&quot;</code>.</td></tr><tr><td data-label="mobile option"><code>devCommand</code></td><td data-label="Default"><code>&quot;vite --port 1420 --strictPort --host&quot;</code></td><td data-label="What it is">The dev server <code>tvs run</code> starts in the config's folder (<code>--host</code>: a phone reaches it over the network); <code>false</code> if you start it yourself.</td></tr><tr><td data-label="mobile option"><code>devUrl</code></td><td data-label="Default"><code>&quot;http://localhost:1420&quot;</code></td><td data-label="What it is">The address of that dev server.</td></tr><tr><td data-label="mobile option"><code>tauri</code></td><td data-label="Default"><code>{}</code></td><td data-label="What it is">More <code>tauri.conf.json</code> settings, merged over the generated ones.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>android</code> option</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td data-label="android option"><code>minSdk</code></td><td data-label="Default"><code>24</code></td><td data-label="What it is">The lowest Android API level (21 or more).</td></tr><tr><td data-label="android option"><code>versionCode</code></td><td data-label="Default">from <code>version</code></td><td data-label="What it is">The store's version number.</td></tr><tr><td data-label="android option"><code>release</code></td><td data-label="Default"><code>[&quot;aab&quot;, &quot;apk&quot;]</code></td><td data-label="What it is">What a release build makes: <code>aab</code> for a store, <code>apk</code> to install directly.</td></tr><tr><td data-label="android option"><code>signing.keystore</code></td><td data-label="Default"><code>TVS_ANDROID_KEYSTORE</code></td><td data-label="What it is">The release keystore, a path from the config's folder. Keep it out of git.</td></tr><tr><td data-label="android option"><code>signing.alias</code></td><td data-label="Default"><code>TVS_ANDROID_KEY_ALIAS</code></td><td data-label="What it is">The key's alias in it.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th><code>ios</code> option</th><th>Default</th><th>What it is</th></tr></thead><tbody><tr><td data-label="ios option"><code>developmentTeam</code></td><td data-label="Default"><code>APPLE_DEVELOPMENT_TEAM</code></td><td data-label="What it is">The 10-character Apple team id that signs a device build. A simulator build needs none.</td></tr><tr><td data-label="ios option"><code>minimumSystemVersion</code></td><td data-label="Default"><code>&quot;15.0&quot;</code></td><td data-label="What it is">The lowest iOS version.</td></tr><tr><td data-label="ios option"><code>exportMethod</code></td><td data-label="Default"><code>&quot;app-store-connect&quot;</code></td><td data-label="What it is">How a device build's <code>.ipa</code> is exported: <code>app-store-connect</code>, <code>release-testing</code> or <code>debugging</code>.</td></tr><tr><td data-label="ios option"><code>photoLibraryUsage</code></td><td data-label="Default">a sentence with <code>name</code></td><td data-label="What it is">The text iOS shows when the <code>photos</code> plugin first asks to add to the library.</td></tr></tbody></table></div>
+<p><code>plugins</code> lists the <a href="#plugins">native plugins</a> to build in.</p>
+<h2 id="tools"><a class="anchor" href="#tools">Tools</a></h2>
+<p><code>tvs doctor</code> checks what each phone platform needs, and says how to get what is missing:</p>
+<div class="table"><table><thead><tr><th>Platform</th><th>What <code>tvs doctor</code> checks</th></tr></thead><tbody><tr><td data-label="Platform">Both</td><td data-label="What tvs doctor checks"><code>rustc</code>, <code>cargo</code> and the Tauri CLI (as for <a href="/cli/desktop#tools">desktops</a>).</td></tr><tr><td data-label="Platform">Android</td><td data-label="What tvs doctor checks">The Rust targets (<code>rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android</code>), a JDK 17 or later (<code>JAVA_HOME</code>, or Android Studio's), the Android SDK (<code>ANDROID_HOME</code>, or Android Studio's) with platform-tools, a platform and build-tools, the NDK (<code>NDK_HOME</code>, or the newest in the SDK), <code>adb</code>. Optional: the emulator, <code>apksigner</code> and <code>zipalign</code>.</td></tr><tr><td data-label="Platform">iOS</td><td data-label="What tvs doctor checks">The Rust targets (<code>rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios</code>), Xcode (<code>xcodebuild</code>, not only the Command Line Tools), <code>simctl</code>, XcodeGen (<code>brew install xcodegen</code>). iOS builds only on a Mac.</td></tr></tbody></table></div>
+<pre data-lang="text"><code>$ tvs doctor
+...
+Android (android): ready
+  ok       rustc: /Users/me/.cargo/bin/rustc
+  ok       cargo: /Users/me/.cargo/bin/cargo
+  ok       rustup: /Users/me/.cargo/bin/rustup
+  ok       tauri: /Users/me/app/node_modules/.bin/tauri
+  ok       java: /opt/homebrew/opt/openjdk@21/bin/java
+  ok       android-sdk: /Users/me/Library/Android/sdk
+  ok       android-ndk: /Users/me/Library/Android/sdk/ndk/27.2.12479018
+  ok       adb: /Users/me/Library/Android/sdk/platform-tools/adb
+  ok       emulator: /Users/me/Library/Android/sdk/emulator/emulator
+  ok       apksigner: /Users/me/Library/Android/sdk/build-tools/36.0.0/apksigner
+  ok       zipalign: /Users/me/Library/Android/sdk/build-tools/36.0.0/zipalign
+iOS (ios): not ready
+  ok       rustc: /Users/me/.cargo/bin/rustc
+  ok       cargo: /Users/me/.cargo/bin/cargo
+  broken   rustup: /Users/me/.cargo/bin/rustup
+           the Rust targets aarch64-apple-ios, aarch64-apple-ios-sim, x86_64-apple-ios are missing: run rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+  ok       tauri: /Users/me/app/node_modules/.bin/tauri
+  broken   xcodebuild: /usr/bin/xcodebuild
+           it needs Xcode, not only the Command Line Tools. Install Xcode from the App Store, open it once, then: sudo xcode-select -s /Applications/Xcode.app &amp;&amp; xcodebuild -runFirstLaunch.
+  broken   xcrun: /usr/bin/xcrun
+           xcrun has no simctl: it needs Xcode. Install Xcode from the App Store, open it once, then: sudo xcode-select -s /Applications/Xcode.app &amp;&amp; xcodebuild -runFirstLaunch.
+  missing  xcodegen: make the Xcode project (the Tauri CLI runs it)
+           Install XcodeGen: brew install xcodegen</code></pre>
+<h2 id="run"><a class="anchor" href="#run">Run</a></h2>
+<p><code>tvs run android</code> starts <code>mobile.devCommand</code>, then <code>tauri android dev</code>: the app opens on the running emulator or the one connected phone, and loads the dev server, which reloads on every change. With no device running, it starts the first Android virtual device; with more than one, pass <code>--device &lt;serial&gt;</code> (from <code>tvs devices</code>).</p>
+<p><code>tvs run ios</code> does the same on the booted iOS simulator (else the first iPhone simulator), or on <code>--device &lt;name&gt;</code>.</p>
+<p><code>tvs install android</code> installs the newest signed APK <code>tvs build android</code> wrote, with <code>adb install -r</code> (<code>--device &lt;serial&gt;</code> to pick one).</p>
+<h2 id="build"><a class="anchor" href="#build">Build</a></h2>
+<div class="table"><table><thead><tr><th>Command</th><th>What it makes</th></tr></thead><tbody><tr><td data-label="Command"><code>tvs build android --debug</code></td><td data-label="What it makes">A debug APK, signed with the debug key: <code>dist-tv/android/&lt;name&gt;-&lt;version&gt;-debug.apk</code> (<code>name</code> in lowercase, with <code>-</code> between words), ready for <code>tvs install android</code>.</td></tr><tr><td data-label="Command"><code>tvs build android</code></td><td data-label="What it makes">The release AAB and APK (<code>android.release</code>), signed when <a href="#signing">signing</a> is set, else <code>-unsigned.aab</code> and <code>-unsigned.apk</code>.</td></tr><tr><td data-label="Command"><code>tvs build ios --simulator</code></td><td data-label="What it makes">An unsigned debug <code>.app</code> for the simulator: <code>dist-tv/ios/simulator/</code>. No Apple account needed.</td></tr><tr><td data-label="Command"><code>tvs build ios</code></td><td data-label="What it makes">A signed <code>.ipa</code> for devices, with <code>ios.developmentTeam</code> and <code>ios.exportMethod</code>: <code>dist-tv/ios/</code>.</td></tr></tbody></table></div>
+<ul><li><code>--target</code> limits what is compiled: <code>aarch64</code>, <code>armv7</code>, <code>i686</code>, <code>x86_64</code> on Android (default all four; <code>aarch64</code> for phones and Apple Silicon emulators, <code>x86_64</code> for Intel ones); <code>aarch64-sim</code> or <code>x86_64</code> for the iOS simulator.</li><li><code>--skip-web</code> packages what <code>web.dir</code> holds, as for the other platforms.</li><li>Phones are not part of <code>tvs build all</code>: build each on its own.</li></ul>
+<h2 id="signing"><a class="anchor" href="#signing">Signing</a></h2>
+<p><strong>Android.</strong> Set <code>android.signing</code> (or <code>TVS_ANDROID_KEYSTORE</code>, <code>TVS_ANDROID_KEY_ALIAS</code>) and give the passwords in the environment only: <code>TVS_ANDROID_KEYSTORE_PASSWORD</code>, and <code>TVS_ANDROID_KEY_PASSWORD</code> when the key has its own. <code>tvs</code> aligns the APK (<code>zipalign -P 16</code>, for 16 KB pages) and signs it with <code>apksigner</code>, and signs the AAB with <code>jarsigner</code>; the passwords reach those tools as environment references, never on a command line, and a config with a password field is refused. Keep the keystore out of git, as a CI secret for example.</p>
+<pre data-lang="bash"><code>TVS_ANDROID_KEYSTORE_PASSWORD=... pnpm exec tvs build android</code></pre>
+<p><strong>iOS.</strong> A device build is signed by Xcode with the certificates of your Apple developer account (Xcode, Settings, Accounts) and the team id of <code>ios.developmentTeam</code> or <code>APPLE_DEVELOPMENT_TEAM</code>. <code>tvs</code> reads no certificate itself. A simulator build needs none of it.</p>
+<h2 id="plugins"><a class="anchor" href="#plugins">Native plugins</a></h2>
+<p><code>@tv-stack/native</code> adds native features to the desktop and phone apps. Each is <strong>opt in twice</strong>: a subpath the page imports, and a plugin (Rust with Kotlin and Swift) that <code>tvs</code> builds into the app only when <code>plugins</code> lists it. An app that uses none has none of their code.</p>
+<pre data-lang="bash"><code>pnpm add @tv-stack/native</code></pre>
+<pre data-lang="ts"><code><span class="k">import</span> { isNativeApp } <span class="k">from</span> <span class="s">&quot;@tv-stack/native&quot;</span>;
+<span class="k">import</span> { saveToPhotos } <span class="k">from</span> <span class="s">&quot;@tv-stack/native/photos&quot;</span>;
+<span class="k">import</span> { share } <span class="k">from</span> <span class="s">&quot;@tv-stack/native/share&quot;</span>;
+<span class="k">import</span> { pickMedia, pickedUrl } <span class="k">from</span> <span class="s">&quot;@tv-stack/native/pick&quot;</span>;
+
+<span class="k">if</span> (isNativeApp()) {
+  canvas.toBlob((blob) =&gt; blob &amp;&amp; saveToPhotos(blob, { album: <span class="s">&quot;Shots&quot;</span> }));
+  <span class="k">await</span> share({ title: <span class="s">&quot;Report&quot;</span>, text: <span class="s">&quot;This week&quot;</span>, files: [{ data: pdfBlob, name: <span class="s">&quot;report.pdf&quot;</span> }] });
+  <span class="k">const</span> [photo] = <span class="k">await</span> pickMedia({ kind: <span class="s">&quot;image&quot;</span> });
+  <span class="k">if</span> (photo) img.src = <span class="k">await</span> pickedUrl(photo);
+}</code></pre>
+<div class="table"><table><thead><tr><th>Plugin</th><th>Import</th><th>What it does</th><th>Size (min+gzip)</th></tr></thead><tbody><tr><td data-label="Plugin"><code>photos</code></td><td data-label="Import"><code>@tv-stack/native/photos</code></td><td data-label="What it does"><code>saveToPhotos(source, { kind, name, album })</code>: an image or a video from a <code>Blob</code>, bytes, a picked file (<code>{ path }</code>) or a URL.</td><td data-label="Size (min+gzip)">about 1.4 KB</td></tr><tr><td data-label="Plugin"><code>share</code></td><td data-label="Import"><code>@tv-stack/native/share</code></td><td data-label="What it does"><code>share({ title, text, url, files })</code>: the system share sheet; files as data or <code>{ path }</code>.</td><td data-label="Size (min+gzip)">about 1.3 KB</td></tr><tr><td data-label="Plugin"><code>pick</code></td><td data-label="Import"><code>@tv-stack/native/pick</code></td><td data-label="What it does"><code>pickFiles({ multiple, types })</code>, <code>pickMedia({ kind, multiple })</code>: copies in the app's cache; <code>readPicked</code>, <code>pickedUrl</code>, <code>clearPicked</code>.</td><td data-label="Size (min+gzip)">about 0.9 KB</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Plugin</th><th>Android</th><th>iOS</th><th>macOS, Windows, Linux</th></tr></thead><tbody><tr><td data-label="Plugin"><code>photos</code></td><td data-label="Android">the media store (Pictures, Movies)</td><td data-label="iOS">the Photos library, add only</td><td data-label="macOS, Windows, Linux">the user's Pictures or Movies folder</td></tr><tr><td data-label="Plugin"><code>share</code></td><td data-label="Android">the share chooser</td><td data-label="iOS">the share sheet</td><td data-label="macOS, Windows, Linux">none: <code>UNSUPPORTED</code></td></tr><tr><td data-label="Plugin"><code>pick</code></td><td data-label="Android">the document picker, the photo picker</td><td data-label="iOS">the Files and Photos pickers</td><td data-label="macOS, Windows, Linux">the open dialog</td></tr></tbody></table></div>
+<ul><li>Outside an app <code>tvs</code> built (a browser, a TV), <code>isNativeApp()</code> is <code>false</code> and every call rejects with <code>NOT_NATIVE</code>.</li><li>Errors are <code>NativeError</code> with a <code>code</code>: <code>NOT_NATIVE</code>, <code>NOT_INCLUDED</code> (built without the plugin: add it to <code>plugins</code>), <code>UNSUPPORTED</code>, <code>DENIED</code> (a permission refused), <code>BAD_INPUT</code>, <code>FAILED</code>. Pickers resolve with <code>[]</code> when the user cancels.</li><li>Permissions: Android 10 and later need none to add to the library, and the pickers need none. iOS asks once before adding to the library, with the text of <code>ios.photoLibraryUsage</code>.</li><li>On Android the webview sends data to the app as JSON, so a large video is better saved from a file the app has (<code>{ path }</code>) than from a <code>Blob</code>.</li></ul>
+<p>The full reference is the package README: https://github.com/tv-stack/stack/tree/main/packages/native</p>
+<h2 id="example"><a class="anchor" href="#example">The example</a></h2>
+<p><code>examples/renderer-bench/mobile/</code> in the stack repository is the renderer bench as a phone app: its unchanged <code>src/</code> in landscape, with the three plugins built in. The bench's pages call <code>preventDefault()</code> on the Back keys they handle, so Android's Back button goes from a bench page to the launcher, and closes the app from there.</p>
+<pre data-lang="bash"><code>pnpm build
+cd examples/renderer-bench
+pnpm exec tvs build android --debug --target aarch64
+pnpm exec tvs install android
+pnpm exec tvs run android</code></pre>
+<h2 id="limits"><a class="anchor" href="#limits">Tested, and limits</a></h2>
+<ul><li>Unit tests run every phone command with the tools mocked: <code>tauri.conf.json</code>, <code>Info.ios.plist</code>, the plugins in <code>Cargo.toml</code>, the doctor's checks, the debug, release and signed Android builds, the simulator and device iOS builds, and the device each run picks. The plugins' page side is tested on a stand-in of Tauri's IPC.</li><li>By hand on a Mac (Apple Silicon) with an Android 12 emulator: <code>tvs doctor</code>, <code>tvs build android --debug</code>, <code>tvs install android</code>, <code>tvs run android</code>; the shell (insets, status bar color, Back); the three plugins (an image saved to Pictures, the share sheet with a file, a picked file read back).</li><li>In the stack's CI: the bench's Android debug APK on Linux, and its iOS simulator app on macOS, started on a simulator.</li><li>Not tested yet: a physical phone, a release signed with a real keystore, an iOS device build (it needs an Apple developer account), the iOS plugins by hand.</li><li>No store upload. iOS builds only on a Mac. The WebView is the phone's own: aim at Chromium 68 and newer, as on TVs.</li></ul>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="/cli/desktop"><span class="kicker">Previous</span><span>Desktop apps</span></a><span></span></nav>
+<p class="doc-foot"><a href="https://github.com/tv-stack/tv-stack.github.io/blob/main/docs/en/cli/mobile.md">Edit this page</a> · <a href="https://github.com/tv-stack/stack">Source</a></p>
+</article>
+<aside class="toc" aria-label="On this page"><div class="kicker">On this page</div><ul><li class="l2"><a href="#project">The project</a></li><li class="l2"><a href="#shell">What every phone app gets</a></li><li class="l2"><a href="#config">The config</a></li><li class="l2"><a href="#tools">Tools</a></li><li class="l2"><a href="#run">Run</a></li><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#signing">Signing</a></li><li class="l2"><a href="#plugins">Native plugins</a></li><li class="l2"><a href="#example">The example</a></li><li class="l2"><a href="#limits">Tested, and limits</a></li></ul></aside>
+</div></main>
+<footer class="foot"><div class="wrap foot-in"><span>tv-stack</span><a href="https://github.com/tv-stack">github.com/tv-stack</a></div></footer>
+<script>(function(d){var b=document.getElementById("theme");if(!b)return;b.hidden=false;b.addEventListener("click",function(){var c=d.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}})})(document.documentElement)</script>
+<script>(function(){var t=document.documentElement.getAttribute("data-copy")||"Copy",d=document.documentElement.getAttribute("data-copied")||"Copied";document.querySelectorAll(".doc pre").forEach(function(p){var b=document.createElement("button");b.type="button";b.className="copy";b.textContent=t;b.addEventListener("click",function(){var c=p.querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.textContent=d;setTimeout(function(){b.textContent=t},1500)},function(){})});p.appendChild(b)})})()</script></body>
+</html>

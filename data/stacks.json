@@ -132,8 +132,8 @@
     "docs": true,
     "logo": "/logos/cli.svg",
     "description": {
-      "en": "@tv-stack/cli is tvs: one CLI to build, package, install and run tv-stack apps on Samsung Tizen (signed .wgt) and LG webOS (.ipk), with devices and a doctor for the SDK tools; on Apple TV it runs the @tv-stack/nativescript project (experimental).",
-      "vi": "@tv-stack/cli là tvs: một CLI để build, đóng gói, cài và chạy ứng dụng tv-stack trên Samsung Tizen (.wgt đã ký) và LG webOS (.ipk), kèm danh sách thiết bị và lệnh doctor cho các công cụ SDK; trên Apple TV nó chạy dự án @tv-stack/nativescript (thử nghiệm)."
+      "en": "@tv-stack/cli is tvs: one CLI to build, package, install and run tv-stack apps on Samsung Tizen (signed .wgt) and LG webOS (.ipk), as desktop apps (macOS, Windows, Linux) and phone apps (Android, iOS) through Tauri 2, with devices and a doctor for the SDK tools; on Apple TV it runs the @tv-stack/nativescript project (experimental).",
+      "vi": "@tv-stack/cli là tvs: một CLI để build, đóng gói, cài và chạy ứng dụng tv-stack trên Samsung Tizen (.wgt đã ký) và LG webOS (.ipk), thành ứng dụng desktop (macOS, Windows, Linux) và điện thoại (Android, iOS) qua Tauri 2, kèm danh sách thiết bị và lệnh doctor cho các công cụ SDK; trên Apple TV nó chạy dự án @tv-stack/nativescript (thử nghiệm)."
     },
     "tags": [
       "Tizen · webOS",
