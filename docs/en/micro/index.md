@@ -13,7 +13,7 @@ Micro-frontends on Module Federation for any JavaScript app. A **host** (the app
 - **Host API**: register mini apps by name and manifest URL, load them, mount and unmount them (framework-free), or render them inside a Solid tree (`@js-stack/micro/solid`). See [Host](/micro/host).
 - **Compat check**: a mini app that needs newer shared singletons than the host has is refused with a clear error, before any of its code is fetched. See [Compat rules](/micro/compat).
 - **Errors and fallbacks**: typed errors (`MicroError` with a `code`), a fallback entry per mini app or for the whole host, an `onError` hook. See [Errors](/micro/errors).
-- **Plugins**: one object carries the host's own hooks around a mini app load and any hook of the federation runtime (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), so another package can rewrite URLs, serve from a local cache, verify signatures or roll back. [`@tv-stack/hot-update`](/hot-update/) is such a plugin. See [Plugin hooks](/micro/plugin-hooks).
+- **Plugins**: one object carries the host's own hooks around a mini app load and any hook of the federation runtime (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), so another package can rewrite URLs, serve from a local cache, verify signatures or roll back. [`@js-stack/hot-update`](/hot-update/) is such a plugin. See [Plugin hooks](/micro/plugin-hooks).
 - **Mini app convention**: `defineMiniApp` and an exposed `./entry` (`@js-stack/micro/remote`). See [Mini app](/micro/mini-app).
 - **Build preset**: `@module-federation/vite` with the singletons filled in from package.json and a manifest (`@js-stack/micro/vite`). `preset: "tv"` adds output for Chromium 68 and polyfills. See [Build preset](/micro/build-preset).
 
@@ -23,9 +23,9 @@ Use it when an app (a web app, a TV app, a packaged desktop app) is made of part
 
 You may not need it for a single app built and released as one bundle: then the federation runtime (about 21 KB min+gzip) and the extra requests buy nothing.
 
-## With @tv-stack/hot-update {#with-hot-update}
+## With @js-stack/hot-update {#with-hot-update}
 
-A TV app installed from a store is a **shell**: a page with a little code of its own. With `@js-stack/micro` the shell becomes a **host** that loads **mini apps** (the news screen, the player, the settings) at runtime, each built and deployed on its own. With `@tv-stack/hot-update` on top, each mini app can get new versions from a CDN between store releases, safely: signed, verified, and rolled back when a version does not start.
+A TV app installed from a store is a **shell**: a page with a little code of its own. With `@js-stack/micro` the shell becomes a **host** that loads **mini apps** (the news screen, the player, the settings) at runtime, each built and deployed on its own. With `@js-stack/hot-update` on top, each mini app can get new versions from a CDN between store releases, safely: signed, verified, and rolled back when a version does not start.
 
 <div class="figure"><div class="lanes">
 <div class="lane"><div class="lane-title">Store package</div><div class="box"><b>Shell (host)</b><span><code>createMicroHost</code> + the <code>createHotUpdate</code> plugin</span></div><div class="box"><b>Built-in copies</b><span>one release of each mini app, so the app starts offline</span></div></div>
@@ -33,7 +33,7 @@ A TV app installed from a store is a **shell**: a page with a little code of its
 <div class="lane"><div class="lane-title">Static CDN</div><div class="box"><b>Channel manifests</b><span><code>production.json</code>, <code>beta.json</code>, signed with ECDSA P-256</span></div><div class="box"><b>Files by SHA-256</b><span>every chunk, CSS file and asset of every version</span></div></div>
 </div><div class="caption">The shell ships with the store; mini apps update from the CDN.</div></div>
 
-Use `@js-stack/micro` alone when you want mini apps deployed from your own servers and loaded live (no offline copy, no signatures). Add `@tv-stack/hot-update` when the app must start offline, every byte that runs must be verified, and a bad version must roll itself back.
+Use `@js-stack/micro` alone when you want mini apps deployed from your own servers and loaded live (no offline copy, no signatures). Add `@js-stack/hot-update` when the app must start offline, every byte that runs must be verified, and a bad version must roll itself back.
 
 ## How it fits together
 
@@ -77,7 +77,7 @@ pnpm dev
 
 `pnpm dev` builds the packages, publishes the hello mini app's example releases and starts:
 
-- http://localhost:5180: the shell. It shows hello twice (inside its Solid tree with `MiniApp`, and with `host.mount` into a plain element); its "missing" button shows the fallback. hello comes through `@tv-stack/hot-update`: the built-in copy (1.0.0) on the first start, then 2.0.0 from the example CDN after a reload. `?channel=beta` gets 3.0.0, which never reports ready and is rolled back; `?channel=next` needs a store update; `?channel=kill` turns the kill switch on. Clear the site's data to start over as a new TV.
+- http://localhost:5180: the shell. It shows hello twice (inside its Solid tree with `MiniApp`, and with `host.mount` into a plain element); its "missing" button shows the fallback. hello comes through `@js-stack/hot-update`: the built-in copy (1.0.0) on the first start, then 2.0.0 from the example CDN after a reload. `?channel=beta` gets 3.0.0, which never reports ready and is rolled back; `?channel=next` needs a store update; `?channel=kill` turns the kill switch on. Clear the site's data to start over as a new TV.
 - http://localhost:5182: the example CDN.
 - http://localhost:5181: the hello mini app's own server. The shell loads it from there, without hot-update, with `?direct`.
 

@@ -1,12 +1,12 @@
 ---
-title: "@tv-stack/hot-update"
+title: "@js-stack/hot-update"
 description: Updates the web part of a TV app without a store release, as a plugin of the @js-stack/micro host.
 order: 2
-nav: "@tv-stack/hot-update"
+nav: "@js-stack/hot-update"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/hot-update` updates the **web part** of a TV app (its JavaScript, CSS and assets) without a store release. It is a plugin of the [`@js-stack/micro`](/micro/) host: each mini app (a Module Federation remote) can get new versions from a static CDN, while the shell that the store installed stays the same.
+`@js-stack/hot-update` updates the **web part** of a TV app (its JavaScript, CSS and assets) without a store release. It is a plugin of the [`@js-stack/micro`](/micro/) host: each mini app (a Module Federation remote) can get new versions from a static CDN, while the shell that the store installed stays the same.
 
 ## What it does
 
@@ -25,7 +25,7 @@ The native shell (the store package's own code: the host page, its federation ru
 ## Install
 
 ```bash
-pnpm add @tv-stack/hot-update @js-stack/micro
+pnpm add @js-stack/hot-update @js-stack/micro
 ```
 
 The `hot-update` CLI comes with the package (`pnpm exec hot-update --help`).
@@ -36,9 +36,9 @@ Each optional part is its own subpath, so an app pays only for what it imports:
 
 | Import | For | Size (min+gzip) |
 | --- | --- | --- |
-| `@tv-stack/hot-update` | the shell (host) | about 6.4 KB on top of the `@js-stack/micro` host |
-| `@tv-stack/hot-update/js-crypto` | engines or pages without `crypto.subtle` | about 1.9 KB more |
-| `@tv-stack/hot-update/node` | release scripts and the `hot-update` CLI (Node) | not shipped to the browser |
+| `@js-stack/hot-update` | the shell (host) | about 6.4 KB on top of the `@js-stack/micro` host |
+| `@js-stack/hot-update/js-crypto` | engines or pages without `crypto.subtle` | about 1.9 KB more |
+| `@js-stack/hot-update/node` | release scripts and the `hot-update` CLI (Node) | not shipped to the browser |
 
 `pnpm size` in the repository measures the numbers above.
 
@@ -49,4 +49,4 @@ Each optional part is its own subpath, so an app pays only for what it imports:
 3. Make a [key](/hot-update/keys) and publish a [release](/hot-update/releases).
 4. Set up the [platform](/hot-update/platforms) config of your store package.
 
-To see it run, start the repository's [example](/micro/#example): its shell takes the hello mini app through `@tv-stack/hot-update`, with channels that show an update, a rollback, a store update and the kill switch.
+To see it run, start the repository's [example](/micro/#example): its shell takes the hello mini app through `@js-stack/hot-update`, with channels that show an update, a rollback, a store update and the kill switch.

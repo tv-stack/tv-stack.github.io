@@ -46,4 +46,4 @@ Thứ tự sau một lần tải lỗi: `loadAppError` của từng plugin, rồ
 
 Với `MiniApp`, lỗi không có bản dự phòng nào che được ném tới `<Errored>` gần nhất.
 
-Khi dùng `@tv-stack/hot-update`, nó có lớp lỗi riêng cho phần cập nhật: xem [Trạng thái và lỗi](/hot-update/statuses).
+Khi dùng `@js-stack/hot-update`, nó có lớp lỗi riêng cho phần cập nhật: xem [Trạng thái và lỗi](/hot-update/statuses).

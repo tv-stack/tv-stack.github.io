@@ -52,7 +52,7 @@ export default defineConfig({
 });
 ```
 
-Mini app được cập nhật bằng [`@tv-stack/hot-update`](/hot-update/mini-app-build) thì được build với `base: "./"` và hai thiết lập nữa.
+Mini app được cập nhật bằng [`@js-stack/hot-update`](/hot-update/mini-app-build) thì được build với `base: "./"` và hai thiết lập nữa.
 
 ## Triển khai {#deploying}
 

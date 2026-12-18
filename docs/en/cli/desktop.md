@@ -146,7 +146,7 @@ Signing and notarizing use Tauri's own environment variables (`APPLE_SIGNING_IDE
 
 ## The example {#example}
 
-`examples/renderer-bench/desktop/` in the stack repository is the renderer bench as a desktop app: its unchanged `src/` in a Tauri window that opens the home screen of `@tv-stack/renderer` (`tvstack.html`; Escape goes to the launcher with the other pages).
+`examples/renderer-bench/desktop/` in the stack repository is the renderer bench as a desktop app: its unchanged `src/` in a Tauri window that opens the home screen of `@js-stack/renderer` (`tvstack.html`; Escape goes to the launcher with the other pages).
 
 ```bash
 pnpm build

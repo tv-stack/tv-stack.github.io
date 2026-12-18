@@ -6,8 +6,8 @@ order: 2
 
 ```ts
 import { createMicroHost } from "@js-stack/micro";
-import { createHotUpdate, webCrypto } from "@tv-stack/hot-update";
-import { jsCrypto } from "@tv-stack/hot-update/js-crypto";
+import { createHotUpdate, webCrypto } from "@js-stack/hot-update";
+import { jsCrypto } from "@js-stack/hot-update/js-crypto";
 
 const updates = createHotUpdate({
   app: "news", // the mini app's federation name
@@ -62,7 +62,7 @@ if (updates.status().state === "ready" && userIsOnTheHomeScreen) {
 | `readyTimeout` | `number` | Số mili giây một phiên bản đã lưu có để gọi `markReady()`; nếu không, lần mở sau quay lại. Mặc định `30000`; `0` tắt bộ đếm giờ. |
 | `maxFailedStarts` | `number` | Số lần mở liên tiếp không có `markReady()` sau đó phiên bản đã lưu bị quay lại. Mặc định `2`. |
 | `checkOnStart` | `boolean \| number` | Kiểm tra cập nhật ngay sau `start()` (`true`), sau ngần ấy mili giây, hoặc chỉ khi bạn gọi `check()` (`false`). Mặc định `true`. |
-| `crypto` | `HotCrypto` | Kiểm tra SHA-256 và chữ ký. Mặc định `webCrypto()` (`crypto.subtle` của engine); `jsCrypto` từ `@tv-stack/hot-update/js-crypto` khi không có nó. |
+| `crypto` | `HotCrypto` | Kiểm tra SHA-256 và chữ ký. Mặc định `webCrypto()` (`crypto.subtle` của engine); `jsCrypto` từ `@js-stack/hot-update/js-crypto` khi không có nó. |
 | `store` | `HotStore` | Nơi giữ các phiên bản. Mặc định `indexedDbStore()` (database `tv-stack-hot-update`). |
 | `read` | `(url) => Promise<Uint8Array>` | Đọc một URL. Mặc định `readUrl`: `fetch` (`cache: "no-store"`), hoặc `XMLHttpRequest` cho URL `file:` (ứng dụng đóng gói). |
 | `verifyOnLaunch` | `boolean` | Băm lại mọi file đã lưu ở mỗi lần mở trước khi chạy (bắt được kho lưu bị hỏng). Mặc định `true`. |

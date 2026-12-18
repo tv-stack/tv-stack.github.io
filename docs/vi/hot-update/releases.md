@@ -77,10 +77,10 @@ Phục vụ nó với **CORS** (`Access-Control-Allow-Origin`) cho origin của 
 
 ## Từ script của bạn
 
-Các hàm tương tự có trong `@tv-stack/hot-update/node`: `buildRelease`, `publishChannel`, `signPayload`, `generateKeys`, `writeKeys`, `loadPrivateKey`, `findLinks`, `contentSecurityPolicy`, `main`.
+Các hàm tương tự có trong `@js-stack/hot-update/node`: `buildRelease`, `publishChannel`, `signPayload`, `generateKeys`, `writeKeys`, `loadPrivateKey`, `findLinks`, `contentSecurityPolicy`, `main`.
 
 ```js
-import { buildRelease, loadPrivateKey, publishChannel } from "@tv-stack/hot-update/node";
+import { buildRelease, loadPrivateKey, publishChannel } from "@js-stack/hot-update/node";
 
 const privateKey = loadPrivateKey("keys/2026-01.private.pem", {});
 buildRelease({ dir: "dist", out: "release/news", version: "1.5.0" });

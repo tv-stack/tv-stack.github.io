@@ -41,4 +41,4 @@ Three places hold a mini app's versions:
 | Manifest check | signature, shape, app, channel, `seq` |
 | Loading | the plugin's `beforeLoadApp`, `fetch` and `loadEntry` hooks |
 | Storage | `indexedDbStore()` (database `tv-stack-hot-update`) |
-| Release tooling | `hot-update` CLI and `@tv-stack/hot-update/node` |
+| Release tooling | `hot-update` CLI and `@js-stack/hot-update/node` |

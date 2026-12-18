@@ -77,10 +77,10 @@ Serve it with **CORS** (`Access-Control-Allow-Origin`) for the shell's origin. `
 
 ## From your own scripts
 
-The same functions are in `@tv-stack/hot-update/node`: `buildRelease`, `publishChannel`, `signPayload`, `generateKeys`, `writeKeys`, `loadPrivateKey`, `findLinks`, `contentSecurityPolicy`, `main`.
+The same functions are in `@js-stack/hot-update/node`: `buildRelease`, `publishChannel`, `signPayload`, `generateKeys`, `writeKeys`, `loadPrivateKey`, `findLinks`, `contentSecurityPolicy`, `main`.
 
 ```js
-import { buildRelease, loadPrivateKey, publishChannel } from "@tv-stack/hot-update/node";
+import { buildRelease, loadPrivateKey, publishChannel } from "@js-stack/hot-update/node";
 
 const privateKey = loadPrivateKey("keys/2026-01.private.pem", {});
 buildRelease({ dir: "dist", out: "release/news", version: "1.5.0" });

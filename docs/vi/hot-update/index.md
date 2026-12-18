@@ -1,12 +1,12 @@
 ---
-title: "@tv-stack/hot-update"
+title: "@js-stack/hot-update"
 description: Cập nhật phần web của ứng dụng TV mà không cần phát hành lại trên store, dưới dạng một plugin của host @js-stack/micro.
 order: 2
-nav: "@tv-stack/hot-update"
+nav: "@js-stack/hot-update"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/hot-update` cập nhật **phần web** của một ứng dụng TV (JavaScript, CSS và tài nguyên của nó) mà không cần phát hành lại trên store. Nó là một plugin của host [`@js-stack/micro`](/micro/): mỗi mini app (một remote của Module Federation) có thể nhận phiên bản mới từ một CDN tĩnh, trong khi shell mà store đã cài giữ nguyên.
+`@js-stack/hot-update` cập nhật **phần web** của một ứng dụng TV (JavaScript, CSS và tài nguyên của nó) mà không cần phát hành lại trên store. Nó là một plugin của host [`@js-stack/micro`](/micro/): mỗi mini app (một remote của Module Federation) có thể nhận phiên bản mới từ một CDN tĩnh, trong khi shell mà store đã cài giữ nguyên.
 
 ## Nó làm gì
 
@@ -25,7 +25,7 @@ Shell gốc (code riêng của gói trên store: trang host, runtime federation 
 ## Cài đặt
 
 ```bash
-pnpm add @tv-stack/hot-update @js-stack/micro
+pnpm add @js-stack/hot-update @js-stack/micro
 ```
 
 CLI `hot-update` đi kèm package (`pnpm exec hot-update --help`).
@@ -36,9 +36,9 @@ Mỗi phần tuỳ chọn là một subpath riêng, nên ứng dụng chỉ tr�
 
 | Import | Dùng cho | Kích thước (min+gzip) |
 | --- | --- | --- |
-| `@tv-stack/hot-update` | shell (host) | khoảng 6.4 KB, cộng thêm vào host `@js-stack/micro` |
-| `@tv-stack/hot-update/js-crypto` | engine hoặc trang không có `crypto.subtle` | thêm khoảng 1.9 KB |
-| `@tv-stack/hot-update/node` | script phát hành và CLI `hot-update` (Node) | không gửi xuống trình duyệt |
+| `@js-stack/hot-update` | shell (host) | khoảng 6.4 KB, cộng thêm vào host `@js-stack/micro` |
+| `@js-stack/hot-update/js-crypto` | engine hoặc trang không có `crypto.subtle` | thêm khoảng 1.9 KB |
+| `@js-stack/hot-update/node` | script phát hành và CLI `hot-update` (Node) | không gửi xuống trình duyệt |
 
 `pnpm size` trong repository đo các con số trên.
 
@@ -49,4 +49,4 @@ Mỗi phần tuỳ chọn là một subpath riêng, nên ứng dụng chỉ tr�
 3. Tạo một [khoá](/hot-update/keys) và phát hành một [bản phát hành](/hot-update/releases).
 4. Thiết lập config [nền tảng](/hot-update/platforms) cho gói trên store.
 
-Để xem nó chạy, hãy chạy [ví dụ](/micro/#example) của repository: shell của nó nhận mini app hello qua `@tv-stack/hot-update`, với các kênh cho thấy một lần cập nhật, một lần quay lại, một lần cần cập nhật store và công tắc ngắt.
+Để xem nó chạy, hãy chạy [ví dụ](/micro/#example) của repository: shell của nó nhận mini app hello qua `@js-stack/hot-update`, với các kênh cho thấy một lần cập nhật, một lần quay lại, một lần cần cập nhật store và công tắc ngắt.

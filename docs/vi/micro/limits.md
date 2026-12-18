@@ -9,7 +9,7 @@ order: 9
 - **Mỗi trang một host.** Instance federation là toàn cục trên trang.
 - **CORS.** Host tải manifest và module của từng mini app từ origin khác.
 - **Không có manifest thì không kiểm tra tương thích.** URL `remoteEntry.js` bỏ qua bước này.
-- **Hook không thấy mọi chunk** của một remote dạng ES module (xem [Hook của plugin](/micro/plugin-hooks#what-hooks-cannot-see)); `@tv-stack/hot-update` giải quyết điều này.
+- **Hook không thấy mọi chunk** của một remote dạng ES module (xem [Hook của plugin](/micro/plugin-hooks#what-hooks-cannot-see)); `@js-stack/hot-update` giải quyết điều này.
 
 ## Phiên bản
 

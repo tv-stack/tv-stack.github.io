@@ -14,11 +14,11 @@ In the app, `webCrypto()` uses `crypto.subtle`. Chromium has it only in **secure
 
 ## The JavaScript fallback
 
-Pass `crypto: jsCrypto` from `@tv-stack/hot-update/js-crypto`: SHA-256 and P-256 verification in JavaScript, about 1.9 KB. It needs `BigInt`, which Chromium 67 and newer have. `webCrypto() || jsCrypto` takes the engine's when there is one:
+Pass `crypto: jsCrypto` from `@js-stack/hot-update/js-crypto`: SHA-256 and P-256 verification in JavaScript, about 1.9 KB. It needs `BigInt`, which Chromium 67 and newer have. `webCrypto() || jsCrypto` takes the engine's when there is one:
 
 ```ts
-import { createHotUpdate, webCrypto } from "@tv-stack/hot-update";
-import { jsCrypto } from "@tv-stack/hot-update/js-crypto";
+import { createHotUpdate, webCrypto } from "@js-stack/hot-update";
+import { jsCrypto } from "@js-stack/hot-update/js-crypto";
 
 const updates = createHotUpdate({
   // …

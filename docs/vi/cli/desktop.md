@@ -146,7 +146,7 @@ Việc ký và notarize dùng các biến môi trường riêng của Tauri (`AP
 
 ## Ví dụ {#example}
 
-`examples/renderer-bench/desktop/` trong repository stack là renderer bench ở dạng ứng dụng desktop: `src/` không đổi của nó trong một cửa sổ Tauri mở màn hình chính của `@tv-stack/renderer` (`tvstack.html`; phím Escape về trang chọn với các trang khác).
+`examples/renderer-bench/desktop/` trong repository stack là renderer bench ở dạng ứng dụng desktop: `src/` không đổi của nó trong một cửa sổ Tauri mở màn hình chính của `@js-stack/renderer` (`tvstack.html`; phím Escape về trang chọn với các trang khác).
 
 ```bash
 pnpm build

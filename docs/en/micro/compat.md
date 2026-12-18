@@ -42,6 +42,6 @@ Its `issues` lists `{ name, required, host }` for each. The fallbacks run as for
 
 ## Checking in your own scripts
 
-`checkShared(host, remote)` and `satisfies(version, range)` are exported for your own checks, in a deploy script for example: refuse to publish a mini app that the hosts in the field cannot run. `@tv-stack/hot-update` uses `checkShared` the same way before it downloads a release (see [Compat: what needs a store update](/hot-update/channels#compat)).
+`checkShared(host, remote)` and `satisfies(version, range)` are exported for your own checks, in a deploy script for example: refuse to publish a mini app that the hosts in the field cannot run. `@js-stack/hot-update` uses `checkShared` the same way before it downloads a release (see [Compat: what needs a store update](/hot-update/channels#compat)).
 
 A mini app registered with a `remoteEntry.js` URL (no manifest) is not checked.

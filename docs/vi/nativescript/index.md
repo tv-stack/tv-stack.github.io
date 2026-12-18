@@ -1,12 +1,12 @@
 ---
 title: "@tv-stack/nativescript"
-description: Chạy một ứng dụng @tv-stack/renderer trên Apple TV qua NativeScript, từ cùng thư mục src/ với bản web, với Siri Remote thành sự kiện phím.
+description: Chạy một ứng dụng @js-stack/renderer trên Apple TV qua NativeScript, từ cùng thư mục src/ với bản web, với Siri Remote thành sự kiện phím.
 order: 5
 nav: "@tv-stack/nativescript"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/nativescript` chạy một ứng dụng `@tv-stack/renderer` trên **Apple TV** (tvOS). tvOS không có trình duyệt và không có WebView, nên ứng dụng chạy trong NativeScript: JavaScript trên V8 bên trong một ứng dụng native, renderer vẽ WebGL1 vào một view `@nativescript/canvas`. Ứng dụng giữ một thư mục `src/`: bản web vẫn build bằng Vite, và một project nhỏ `nativescript/` bên cạnh build ứng dụng Apple TV. Không có gì trong `src/` phải viết riêng cho nó.
+`@tv-stack/nativescript` chạy một ứng dụng `@js-stack/renderer` trên **Apple TV** (tvOS). tvOS không có trình duyệt và không có WebView, nên ứng dụng chạy trong NativeScript: JavaScript trên V8 bên trong một ứng dụng native, renderer vẽ WebGL1 vào một view `@nativescript/canvas`. Ứng dụng giữ một thư mục `src/`: bản web vẫn build bằng Vite, và một project nhỏ `nativescript/` bên cạnh build ứng dụng Apple TV. Không có gì trong `src/` phải viết riêng cho nó.
 
 Gói này còn **thử nghiệm**: hỗ trợ tvOS của NativeScript chỉ có trên các dist-tag `tvos` của npm, và `@nativescript/canvas` có bản tvOS trong các bản alpha 3.0.0.
 
@@ -64,7 +64,7 @@ overrides:
   webpack: 5.111.0
 ```
 
-`package.json` của nó liệt kê `@tv-stack/nativescript`, các gói trong bảng, `@solidjs/compiler` và các dependency lúc chạy của chính ứng dụng (`@tv-stack/renderer`, `solid-js`, `@solidjs/universal`, và những gì `src/` import). `examples/renderer-bench/nativescript/` trong repository stack là một project đầy đủ quanh `src/` không đổi của bản benchmark renderer.
+`package.json` của nó liệt kê `@tv-stack/nativescript`, các gói trong bảng, `@solidjs/compiler` và các dependency lúc chạy của chính ứng dụng (`@js-stack/renderer`, `solid-js`, `@solidjs/universal`, và những gì `src/` import). `examples/renderer-bench/nativescript/` trong repository stack là một project đầy đủ quanh `src/` không đổi của bản benchmark renderer.
 
 ## Phần khởi động {#boot}
 
@@ -98,7 +98,7 @@ module.exports = (env) => {
 };
 ```
 
-`withTvStack` biên dịch `.tsx` và `.jsx` bằng compiler của Solid ở chế độ universal cho `@tv-stack/renderer/solid`, phân giải gói với điều kiện `browser` (cấu hình gốc nhắm Node, sẽ cho bản server của Solid), lấy gói từ `node_modules` của chính project trước (một bản `solid-js` duy nhất), định nghĩa `import.meta.env` như Vite, chép `public/` vào ứng dụng, và biến mỗi gói trong `stubs` (gói không có bản Apple TV) thành một module rỗng. Nó cần Node 22.12 trở lên.
+`withTvStack` biên dịch `.tsx` và `.jsx` bằng compiler của Solid ở chế độ universal cho `@js-stack/renderer/solid`, phân giải gói với điều kiện `browser` (cấu hình gốc nhắm Node, sẽ cho bản server của Solid), lấy gói từ `node_modules` của chính project trước (một bản `solid-js` duy nhất), định nghĩa `import.meta.env` như Vite, chép `public/` vào ứng dụng, và biến mỗi gói trong `stubs` (gói không có bản Apple TV) thành một module rỗng. Nó cần Node 22.12 trở lên.
 
 ## Siri Remote {#remote}
 

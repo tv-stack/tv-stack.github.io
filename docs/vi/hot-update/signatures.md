@@ -14,11 +14,11 @@ Trong ứng dụng, `webCrypto()` dùng `crypto.subtle`. Chromium chỉ có nó 
 
 ## Bản dự phòng bằng JavaScript
 
-Truyền `crypto: jsCrypto` từ `@tv-stack/hot-update/js-crypto`: SHA-256 và kiểm tra P-256 bằng JavaScript, khoảng 1.9 KB. Nó cần `BigInt`, có từ Chromium 67. `webCrypto() || jsCrypto` dùng của engine khi có:
+Truyền `crypto: jsCrypto` từ `@js-stack/hot-update/js-crypto`: SHA-256 và kiểm tra P-256 bằng JavaScript, khoảng 1.9 KB. Nó cần `BigInt`, có từ Chromium 67. `webCrypto() || jsCrypto` dùng của engine khi có:
 
 ```ts
-import { createHotUpdate, webCrypto } from "@tv-stack/hot-update";
-import { jsCrypto } from "@tv-stack/hot-update/js-crypto";
+import { createHotUpdate, webCrypto } from "@js-stack/hot-update";
+import { jsCrypto } from "@js-stack/hot-update/js-crypto";
 
 const updates = createHotUpdate({
   // …

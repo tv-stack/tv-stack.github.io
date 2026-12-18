@@ -13,7 +13,7 @@ Micro-frontend trên Module Federation cho mọi ứng dụng JavaScript. Một 
 - **API của host**: đăng ký mini app theo tên và URL manifest, tải, mount và unmount chúng (không phụ thuộc framework), hoặc render chúng trong một cây Solid (`@js-stack/micro/solid`). Xem [Host](/micro/host).
 - **Kiểm tra tương thích**: một mini app cần singleton dùng chung mới hơn bản host có sẽ bị từ chối với lỗi rõ ràng, trước khi tải bất kỳ code nào của nó. Xem [Quy tắc tương thích](/micro/compat).
 - **Lỗi và bản dự phòng**: lỗi có kiểu (`MicroError` với `code`), một entry dự phòng cho từng mini app hoặc cho cả host, hook `onError`. Xem [Lỗi](/micro/errors).
-- **Plugin**: một object mang cả các hook riêng của host quanh việc tải một mini app và bất kỳ hook nào của runtime federation (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), để một package khác có thể đổi URL, phục vụ từ cache cục bộ, kiểm tra chữ ký hoặc quay lại phiên bản cũ. [`@tv-stack/hot-update`](/hot-update/) là một plugin như vậy. Xem [Hook của plugin](/micro/plugin-hooks).
+- **Plugin**: một object mang cả các hook riêng của host quanh việc tải một mini app và bất kỳ hook nào của runtime federation (`beforeRequest`, `fetch`, `loadEntry`, `createScript`, `errorLoadRemote`, ...), để một package khác có thể đổi URL, phục vụ từ cache cục bộ, kiểm tra chữ ký hoặc quay lại phiên bản cũ. [`@js-stack/hot-update`](/hot-update/) là một plugin như vậy. Xem [Hook của plugin](/micro/plugin-hooks).
 - **Quy ước mini app**: `defineMiniApp` và một module `./entry` được expose (`@js-stack/micro/remote`). Xem [Mini app](/micro/mini-app).
 - **Preset build**: `@module-federation/vite` với các singleton lấy từ package.json và một manifest (`@js-stack/micro/vite`). `preset: "tv"` thêm output cho Chromium 68 và polyfill. Xem [Preset build](/micro/build-preset).
 
@@ -23,9 +23,9 @@ Dùng khi một ứng dụng (ứng dụng web, ứng dụng TV, ứng dụng de
 
 Có thể bạn không cần nó cho một ứng dụng duy nhất được build và phát hành thành một bundle: khi đó runtime federation (khoảng 21 KB min+gzip) và các request thêm không mang lại gì.
 
-## Cùng với @tv-stack/hot-update {#with-hot-update}
+## Cùng với @js-stack/hot-update {#with-hot-update}
 
-Một ứng dụng TV cài từ store là một **shell**: một trang với một ít code riêng. Với `@js-stack/micro`, shell trở thành **host** tải các **mini app** (màn tin tức, trình phát, phần cài đặt) lúc chạy, mỗi mini app được build và triển khai riêng. Thêm `@tv-stack/hot-update`, mỗi mini app có thể nhận phiên bản mới từ CDN giữa hai lần phát hành trên store, một cách an toàn: đã ký, đã kiểm tra, và tự quay lại khi một phiên bản không khởi động được.
+Một ứng dụng TV cài từ store là một **shell**: một trang với một ít code riêng. Với `@js-stack/micro`, shell trở thành **host** tải các **mini app** (màn tin tức, trình phát, phần cài đặt) lúc chạy, mỗi mini app được build và triển khai riêng. Thêm `@js-stack/hot-update`, mỗi mini app có thể nhận phiên bản mới từ CDN giữa hai lần phát hành trên store, một cách an toàn: đã ký, đã kiểm tra, và tự quay lại khi một phiên bản không khởi động được.
 
 <div class="figure"><div class="lanes">
 <div class="lane"><div class="lane-title">Gói trên store</div><div class="box"><b>Shell (host)</b><span><code>createMicroHost</code> + plugin <code>createHotUpdate</code></span></div><div class="box"><b>Bản có sẵn</b><span>một bản phát hành của mỗi mini app, để ứng dụng mở được khi không có mạng</span></div></div>
@@ -33,7 +33,7 @@ Một ứng dụng TV cài từ store là một **shell**: một trang với m�
 <div class="lane"><div class="lane-title">CDN tĩnh</div><div class="box"><b>Manifest của các kênh</b><span><code>production.json</code>, <code>beta.json</code>, ký bằng ECDSA P-256</span></div><div class="box"><b>File theo SHA-256</b><span>mọi chunk, file CSS và tài nguyên của mọi phiên bản</span></div></div>
 </div><div class="caption">Shell đi kèm store; mini app cập nhật từ CDN.</div></div>
 
-Dùng riêng `@js-stack/micro` khi bạn muốn mini app triển khai từ máy chủ của mình và tải trực tiếp (không có bản offline, không có chữ ký). Thêm `@tv-stack/hot-update` khi ứng dụng phải mở được khi không có mạng, mọi byte chạy trên TV phải được kiểm tra, và một phiên bản hỏng phải tự quay lại.
+Dùng riêng `@js-stack/micro` khi bạn muốn mini app triển khai từ máy chủ của mình và tải trực tiếp (không có bản offline, không có chữ ký). Thêm `@js-stack/hot-update` khi ứng dụng phải mở được khi không có mạng, mọi byte chạy trên TV phải được kiểm tra, và một phiên bản hỏng phải tự quay lại.
 
 ## Các phần khớp với nhau thế nào
 
@@ -77,7 +77,7 @@ pnpm dev
 
 `pnpm dev` build các package, phát hành các bản ví dụ của mini app hello và khởi động:
 
-- http://localhost:5180: shell. Nó hiện hello hai lần (trong cây Solid của nó bằng `MiniApp`, và bằng `host.mount` vào một phần tử thường); nút "missing" cho thấy bản dự phòng. hello đi qua `@tv-stack/hot-update`: bản có sẵn (1.0.0) ở lần mở đầu, rồi 2.0.0 từ CDN ví dụ sau khi tải lại trang. `?channel=beta` nhận 3.0.0, bản không bao giờ báo sẵn sàng nên bị quay lại; `?channel=next` cần cập nhật store; `?channel=kill` bật công tắc ngắt. Xoá dữ liệu của trang để bắt đầu lại như một TV mới.
+- http://localhost:5180: shell. Nó hiện hello hai lần (trong cây Solid của nó bằng `MiniApp`, và bằng `host.mount` vào một phần tử thường); nút "missing" cho thấy bản dự phòng. hello đi qua `@js-stack/hot-update`: bản có sẵn (1.0.0) ở lần mở đầu, rồi 2.0.0 từ CDN ví dụ sau khi tải lại trang. `?channel=beta` nhận 3.0.0, bản không bao giờ báo sẵn sàng nên bị quay lại; `?channel=next` cần cập nhật store; `?channel=kill` bật công tắc ngắt. Xoá dữ liệu của trang để bắt đầu lại như một TV mới.
 - http://localhost:5182: CDN ví dụ.
 - http://localhost:5181: máy chủ riêng của mini app hello. Shell tải nó từ đây, không qua hot-update, với `?direct`.
 

@@ -6,8 +6,8 @@ order: 2
 
 ```ts
 import { createMicroHost } from "@js-stack/micro";
-import { createHotUpdate, webCrypto } from "@tv-stack/hot-update";
-import { jsCrypto } from "@tv-stack/hot-update/js-crypto";
+import { createHotUpdate, webCrypto } from "@js-stack/hot-update";
+import { jsCrypto } from "@js-stack/hot-update/js-crypto";
 
 const updates = createHotUpdate({
   app: "news", // the mini app's federation name
@@ -62,7 +62,7 @@ if (updates.status().state === "ready" && userIsOnTheHomeScreen) {
 | `readyTimeout` | `number` | Milliseconds a stored version has to call `markReady()`; if it does not, the next launch rolls back. Default `30000`; `0` turns the timer off. |
 | `maxFailedStarts` | `number` | Launches in a row without `markReady()` after which a stored version is rolled back. Default `2`. |
 | `checkOnStart` | `boolean \| number` | Check for an update right after `start()` (`true`), that many milliseconds after it, or only when you call `check()` (`false`). Default `true`. |
-| `crypto` | `HotCrypto` | SHA-256 and signature checks. Default `webCrypto()` (the engine's `crypto.subtle`); `jsCrypto` from `@tv-stack/hot-update/js-crypto` without it. |
+| `crypto` | `HotCrypto` | SHA-256 and signature checks. Default `webCrypto()` (the engine's `crypto.subtle`); `jsCrypto` from `@js-stack/hot-update/js-crypto` without it. |
 | `store` | `HotStore` | Where versions are kept. Default `indexedDbStore()` (database `tv-stack-hot-update`). |
 | `read` | `(url) => Promise<Uint8Array>` | Reads a URL. Default `readUrl`: `fetch` (`cache: "no-store"`), or `XMLHttpRequest` for `file:` URLs (packaged apps). |
 | `verifyOnLaunch` | `boolean` | Hash every stored file again at each launch before it runs (catches a corrupted store). Default `true`. |

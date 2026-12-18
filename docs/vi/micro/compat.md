@@ -42,6 +42,6 @@ Update the host app, or build the mini app against the host's versions.
 
 ## Kiểm tra trong script của bạn
 
-`checkShared(host, remote)` và `satisfies(version, range)` được export để bạn tự kiểm tra, ví dụ trong script triển khai: từ chối phát hành một mini app mà các host ngoài thực tế không chạy được. `@tv-stack/hot-update` dùng `checkShared` theo cùng cách trước khi tải một bản phát hành (xem [Tương thích: khi nào cần cập nhật store](/hot-update/channels#compat)).
+`checkShared(host, remote)` và `satisfies(version, range)` được export để bạn tự kiểm tra, ví dụ trong script triển khai: từ chối phát hành một mini app mà các host ngoài thực tế không chạy được. `@js-stack/hot-update` dùng `checkShared` theo cùng cách trước khi tải một bản phát hành (xem [Tương thích: khi nào cần cập nhật store](/hot-update/channels#compat)).
 
 Mini app đăng ký bằng URL `remoteEntry.js` (không có manifest) không được kiểm tra.

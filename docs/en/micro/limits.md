@@ -9,7 +9,7 @@ order: 9
 - **One host per page.** The federation instance is global to the page.
 - **CORS.** The host fetches each mini app's manifest and modules across origins.
 - **No manifest, no compat check.** A `remoteEntry.js` URL skips it.
-- **Hooks do not see every chunk** of an ES module remote (see [Plugin hooks](/micro/plugin-hooks#what-hooks-cannot-see)); `@tv-stack/hot-update` works around it.
+- **Hooks do not see every chunk** of an ES module remote (see [Plugin hooks](/micro/plugin-hooks#what-hooks-cannot-see)); `@js-stack/hot-update` works around it.
 
 ## Versions
 

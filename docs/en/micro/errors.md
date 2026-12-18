@@ -46,4 +46,4 @@ The order after a failed load: each plugin's `loadAppError`, then the mini app's
 
 With `MiniApp`, an error that no fallback covers is thrown to the nearest `<Errored>`.
 
-When `@tv-stack/hot-update` is in use, it has its own error class for the update side: see [Statuses and errors](/hot-update/statuses).
+When `@js-stack/hot-update` is in use, it has its own error class for the update side: see [Statuses and errors](/hot-update/statuses).

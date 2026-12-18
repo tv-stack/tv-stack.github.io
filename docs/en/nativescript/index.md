@@ -1,12 +1,12 @@
 ---
 title: "@tv-stack/nativescript"
-description: Run a @tv-stack/renderer app on Apple TV through NativeScript, from the same src/ as its web build, with the Siri Remote as key events.
+description: Run a @js-stack/renderer app on Apple TV through NativeScript, from the same src/ as its web build, with the Siri Remote as key events.
 order: 5
 nav: "@tv-stack/nativescript"
 source: https://github.com/tv-stack/stack
 ---
 
-`@tv-stack/nativescript` runs a `@tv-stack/renderer` app on **Apple TV** (tvOS). tvOS has no browser and no WebView, so the app runs in NativeScript instead: JavaScript on V8 inside a native app, with the renderer drawing WebGL1 into an `@nativescript/canvas` view. The app keeps one `src/`: the web build stays on Vite, and a small `nativescript/` project beside it builds the Apple TV app. Nothing in `src/` is written for it.
+`@tv-stack/nativescript` runs a `@js-stack/renderer` app on **Apple TV** (tvOS). tvOS has no browser and no WebView, so the app runs in NativeScript instead: JavaScript on V8 inside a native app, with the renderer drawing WebGL1 into an `@nativescript/canvas` view. The app keeps one `src/`: the web build stays on Vite, and a small `nativescript/` project beside it builds the Apple TV app. Nothing in `src/` is written for it.
 
 It is **experimental**: NativeScript's tvOS support ships on the `tvos` npm dist-tags only, and `@nativescript/canvas` has tvOS builds in its 3.0.0 alphas.
 
@@ -64,7 +64,7 @@ overrides:
   webpack: 5.111.0
 ```
 
-Its `package.json` lists `@tv-stack/nativescript`, the packages of the table, `@solidjs/compiler` and the app's own runtime dependencies (`@tv-stack/renderer`, `solid-js`, `@solidjs/universal`, whatever `src/` imports). `examples/renderer-bench/nativescript/` in the stack repository is a complete project around the renderer bench's unchanged `src/`.
+Its `package.json` lists `@tv-stack/nativescript`, the packages of the table, `@solidjs/compiler` and the app's own runtime dependencies (`@js-stack/renderer`, `solid-js`, `@solidjs/universal`, whatever `src/` imports). `examples/renderer-bench/nativescript/` in the stack repository is a complete project around the renderer bench's unchanged `src/`.
 
 ## The boot {#boot}
 
@@ -98,7 +98,7 @@ module.exports = (env) => {
 };
 ```
 
-`withTvStack` compiles `.tsx` and `.jsx` with the Solid compiler in universal mode for `@tv-stack/renderer/solid`, resolves packages with the `browser` conditions (the base config targets Node, which would give Solid's server build), takes them from the project's own `node_modules` first (one copy of `solid-js`), defines `import.meta.env` as Vite does, copies `public/` into the app, and turns each package in `stubs` (one with no Apple TV build) into an empty module. It needs Node 22.12 or newer.
+`withTvStack` compiles `.tsx` and `.jsx` with the Solid compiler in universal mode for `@js-stack/renderer/solid`, resolves packages with the `browser` conditions (the base config targets Node, which would give Solid's server build), takes them from the project's own `node_modules` first (one copy of `solid-js`), defines `import.meta.env` as Vite does, copies `public/` into the app, and turns each package in `stubs` (one with no Apple TV build) into an empty module. It needs Node 22.12 or newer.
 
 ## The Siri Remote {#remote}
 
